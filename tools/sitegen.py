@@ -5,7 +5,7 @@ Change URL when the custom domain goes live.
 """
 import html, json, re, sys
 
-URL = 'https://chrisgrigg.github.io/own-patch/'
+URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 TEL = '<a href="tel:+447424059650"'
 TODAY = '2026-11-30'

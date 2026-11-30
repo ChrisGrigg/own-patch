@@ -9,20 +9,24 @@ gh repo create ChrisGrigg/own-patch --public --source=. --push
 gh api -X POST repos/ChrisGrigg/own-patch/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
-Live in a minute or two at https://chrisgrigg.github.io/own-patch/
+Live in a minute or two at https://ownsearch.co.uk/
 
-## Custom domain (optional)
+## Custom domain
 
-1. `echo ownsearch.co.uk > CNAME && git add CNAME && git commit -m "Add custom domain" && git push`
-2. At your DNS provider: `A` records for the apex → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, and a `CNAME` for `www` → `chrisgrigg.github.io`.
-3. Repo → Settings → Pages → tick **Enforce HTTPS** once the certificate is issued.
+The site is served at https://ownsearch.co.uk (set by the `CNAME` file). DNS at the registrar:
+
+- `A` records for the apex (`@`) to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153
+- a `CNAME` record for `www` to `chrisgrigg.github.io`
+
+Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate is issued.
 
 ## Files
 
 - `index.html` — the page (both the Home and Free video audit views)
 - `seo-for-tradesmen.html`, `google-business-profile-optimisation.html`, `free-local-seo-audit.html`, `how-to-rank-higher-on-google-maps.html`, `local-seo-cost.html` — guide pages, served without the `.html` (e.g. `/local-seo-cost`)
-- `sitemap.xml` — list of pages for Google Search Console
-- `tools/sitegen.py` — builds the guide pages and site head tags from the design's home page; change `URL` at the top when the custom domain goes live
+- `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers
+- `CNAME` — the custom domain
+- `tools/sitegen.py` — builds the guide pages and site head tags from the design's home page
 - `chris-grigg.jpg` — About section photo
 - `support.js`, `image-slot.js` — page runtime
 - `vendor/` — React 18.3.1 served locally (same files the runtime would fetch from unpkg)
