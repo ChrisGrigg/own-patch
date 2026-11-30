@@ -83,7 +83,7 @@ a:hover{color:var(--color-accent-700)}
         <p style="font-size:13px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 70%,transparent);margin:10px 0 0">Video teardown of your Google Business Profile</p>
       </div>
       <div>
-        <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,3.4vw,48px);line-height:56px;color:var(--color-accent);margin:0 0 0 -0.045em">{{ turnaround }}</p>
+        <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,3.4vw,48px);line-height:56px;color:var(--color-accent);margin:0 0 0 -0.045em">72 hrs</p>
         <p style="font-size:13px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 70%,transparent);margin:10px 0 0">In your inbox, recorded by a human, not a tool</p>
       </div>
       <div>
@@ -348,21 +348,81 @@ a:hover{color:var(--color-accent-700)}
         <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 18px">Free · no email needed</span>
         <h2 style="font-family:var(--font-heading);font-weight:800;font-size:32px;line-height:40px;letter-spacing:-0.015em;margin:0">The 5-point self-check</h2>
         <p style="font-size:15.5px;line-height:28px;margin:20px 0 0;color:color-mix(in srgb,var(--color-text) 78%,transparent)">Tick everything that is true of your business today. Five out of five and you are in good shape. Anything less is a call you are not getting.</p>
-        <div style="border-top:2px solid var(--color-divider);margin-top:28px;padding-top:20px">
-          <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">{{ score }}<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
-          <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">{{ verdict }}</p>
+        <div aria-live="polite" style="border-top:2px solid var(--color-divider);margin-top:28px;padding-top:20px">
+          <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">0<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
+            <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">Nothing ticked. The good news: these are the five cheapest wins in local SEO, and the video tells you the order to do them in.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">1<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
+            <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">One of five. There is almost certainly a competitor two streets away taking the calls you should be getting.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">2<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
+            <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">Two of five. The basics are half there. The gap is usually reviews and town pages, in that order.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">3<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
+            <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">Three of five. You are close enough that the map pack is a matter of months, not years.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">4<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
+            <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">Four of five. One loose end left, and at this level the loose end is what is costing you.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--color-accent);margin:0">5<span style="font-size:24px;color:color-mix(in srgb,var(--color-text) 45%,transparent)"> / 5</span></p>
+            <p style="font-size:15.5px;line-height:26px;margin:16px 0 0;max-width:34ch">Five of five, better than most businesses we audit. The video's job here is the non-obvious: the competitor grid and the categories.</p>
+          </div>
+          </sc-if>
         </div>
       </div>
       <div>
-        <sc-for list="{{ checks }}" as="c" hint-placeholder-count="5">
-          <button type="button" onClick="{{ c.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
-            <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;font-family:var(--font-heading);font-weight:800;font-size:13px;line-height:1;background:{{ c.bg }};color:{{ c.fg }};border-color:{{ c.border }}">{{ c.mark }}</span>
-            <span>
-              <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">{{ c.q }}</span>
-              <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">{{ c.hint }}</span>
-            </span>
-          </button>
-        </sc-for>
+        <button type="button" aria-pressed="{{ c0.on }}" onClick="{{ c0.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
+          <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;background:{{ c0.bg }};border-color:{{ c0.border }}"><span style="display:block;width:6px;height:11px;margin-top:-3px;border-style:solid;border-color:{{ c0.fg }};border-width:0 2.5px 2.5px 0;transform:rotate(45deg)"></span></span>
+          <span>
+            <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">Your profile has the right primary category</span>
+            <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">Not "contractor" when the searches say "boiler repair". The primary category decides which searches you are even eligible for.</span>
+          </span>
+        </button>
+        <button type="button" aria-pressed="{{ c1.on }}" onClick="{{ c1.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
+          <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;background:{{ c1.bg }};border-color:{{ c1.border }}"><span style="display:block;width:6px;height:11px;margin-top:-3px;border-style:solid;border-color:{{ c1.fg }};border-width:0 2.5px 2.5px 0;transform:rotate(45deg)"></span></span>
+          <span>
+            <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">You have 40+ Google reviews and the newest is under 14 days old</span>
+            <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">Volume gets you considered; recency is what moves you up. A wall of five-year-old fives counts for very little.</span>
+          </span>
+        </button>
+        <button type="button" aria-pressed="{{ c2.on }}" onClick="{{ c2.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
+          <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;background:{{ c2.bg }};border-color:{{ c2.border }}"><span style="display:block;width:6px;height:11px;margin-top:-3px;border-style:solid;border-color:{{ c2.fg }};border-width:0 2.5px 2.5px 0;transform:rotate(45deg)"></span></span>
+          <span>
+            <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">Your site has a page for each town you serve, or each thing you sell</span>
+            <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">One "areas covered" or "what we do" list is not a page. Each town, service or product needs its own, with real detail and prices on it.</span>
+          </span>
+        </button>
+        <button type="button" aria-pressed="{{ c3.on }}" onClick="{{ c3.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
+          <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;background:{{ c3.bg }};border-color:{{ c3.border }}"><span style="display:block;width:6px;height:11px;margin-top:-3px;border-style:solid;border-color:{{ c3.fg }};border-width:0 2.5px 2.5px 0;transform:rotate(45deg)"></span></span>
+          <span>
+            <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">Your name, address and phone match exactly everywhere</span>
+            <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">Google, Bing, Yell, Facebook, your invoices. "Ltd" in one place and not another is enough to blur you.</span>
+          </span>
+        </button>
+        <button type="button" aria-pressed="{{ c4.on }}" onClick="{{ c4.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
+          <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;background:{{ c4.bg }};border-color:{{ c4.border }}"><span style="display:block;width:6px;height:11px;margin-top:-3px;border-style:solid;border-color:{{ c4.fg }};border-width:0 2.5px 2.5px 0;transform:rotate(45deg)"></span></span>
+          <span>
+            <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">You appear in the map pack when you search from two miles away</span>
+            <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">Check on a phone off your wifi. Ranking at your own front door is not the same as ranking across your patch.</span>
+          </span>
+        </button>
       </div>
     </div>
   </section>
@@ -448,7 +508,7 @@ a:hover{color:var(--color-accent-700)}
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
         <div role="status">
           <h2 style="font-family:var(--font-heading);font-weight:800;font-size:32px;line-height:40px;letter-spacing:-0.015em;margin:0 0 18px">Got it. Your video is on its way.</h2>
-          <p style="font-size:17px;line-height:28px;margin:0;max-width:52ch">Thanks {{ firstName }}. I'll record your audit and email it to {{ sentTo }} within {{ turnaround }}. If your trade is already taken in your town, I'll tell you straight away.</p>
+          <p style="font-size:17px;line-height:28px;margin:0;max-width:52ch">Thanks. I'll record your audit and email it to you within 72 hours. If your trade is already taken in your town, I'll tell you straight away.</p>
           <p style="font-size:15px;line-height:24px;margin:18px 0 0">Anything to add? Ring Chris on <a href="tel:+447424059650" style="font-weight:600;white-space:nowrap">07424 059650</a>.</p>
         </div>
         </sc-if>
@@ -469,11 +529,17 @@ a:hover{color:var(--color-accent-700)}
           </div>
         </div>
         <div style="margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">{{ sendLabel }}</button>
+          <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Send me my free video →</button>
+          <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
           <span style="font-size:13px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">No card, no call booked, no drip sequence.</span>
         </div>
         <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
-        <p role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">{{ formError }}</p>
+        <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
+          <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span>Please add your name.</span></sc-if>
+          <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span>Please add an email address so I know where to send the video.</span></sc-if>
+          <sc-if value="{{ errBiz }}" hint-placeholder-val="{{ false }}"><span>Please add your business name and town, or your Google Business Profile link.</span></sc-if>
+          <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or ring Chris on 07424 059650.</span></sc-if>
+        </div>
         </sc-if>
         <p style="font-size:15px;line-height:24px;margin:22px 0 0">Rather talk it through? Ring Chris on <a href="tel:+447424059650" style="font-weight:600;white-space:nowrap">07424 059650</a>.</p>
         </div>
@@ -495,7 +561,7 @@ a:hover{color:var(--color-accent-700)}
         </div>
         <div style="display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--color-divider);padding-top:18px">
           <span style="font-family:var(--font-heading);font-weight:800;font-size:20px">Turnaround</span>
-          <span style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--color-accent)">{{ turnaround }}</span>
+          <span style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--color-accent)">72 hrs</span>
         </div>
         <p style="font-size:13px;line-height:22px;color:color-mix(in srgb,var(--color-text) 70%,transparent);margin:18px 0 0">We record eight of these a week, one trade per town. If yours is already taken we will tell you straight away rather than film it.</p>
       </div>
@@ -529,7 +595,7 @@ a:hover{color:var(--color-accent-700)}
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;page&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Home&quot;,&quot;Audit&quot;],&quot;default&quot;:&quot;Home&quot;,&quot;tsType&quot;:&quot;'Home' | 'Audit'&quot;,&quot;section&quot;:&quot;Mockup&quot;},&quot;turnaroundHours&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:72,&quot;min&quot;:12,&quot;max&quot;:168,&quot;step&quot;:12,&quot;unit&quot;:&quot;hrs&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Offer&quot;},&quot;showBundle&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Offer&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;page&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Home&quot;,&quot;Audit&quot;],&quot;default&quot;:&quot;Home&quot;,&quot;tsType&quot;:&quot;'Home' | 'Audit'&quot;,&quot;section&quot;:&quot;Mockup&quot;},&quot;showBundle&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Offer&quot;}}">
 class Component extends DCLogic {
   state = { page: null, biz: "", fName: "", fEmail: "", focus: 0, sending: false, sent: false, formError: "", ticks: [false, false, false, false, false] };
 
@@ -556,9 +622,9 @@ class Component extends DCLogic {
     const name = this.state.fName.trim(), email = this.state.fEmail.trim(), biz = this.state.biz.trim();
     const focus = ["Map pack ranking", "Reviews", "My competitors"][this.state.focus];
     let formError = "";
-    if (!name) formError = "Please add your name.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) formError = "Please add an email address so I know where to send the video.";
-    else if (!biz) formError = "Please add your business name and town, or your Google Business Profile link.";
+    if (!name) formError = "name";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) formError = "email";
+    else if (!biz) formError = "biz";
     if (formError) { this.setState({ formError }); return; }
     this.setState({ sending: true, formError: "" });
     fetch("https://formspree.io/f/xkjrkqpo", {
@@ -569,25 +635,16 @@ class Component extends DCLogic {
       if (!r.ok) throw new Error("send failed");
       this.setState({ sending: false, sent: true });
     }).catch(() => {
-      this.setState({ sending: false, formError: "Sorry, that did not send. Please try again, or ring Chris on 07424 059650." });
+      this.setState({ sending: false, formError: "send" });
     });
   }
 
   renderVals() {
-    const turnaround = (this.props.turnaroundHours ?? 72) + " hrs";
     const page = this.page;
-    const qs = [
-      { q: "Your profile has the right primary category", hint: "Not \"contractor\" when the searches say \"boiler repair\". The primary category decides which searches you are even eligible for." },
-      { q: "You have 40+ Google reviews and the newest is under 14 days old", hint: "Volume gets you considered; recency is what moves you up. A wall of five-year-old fives counts for very little." },
-      { q: "Your site has a page for each town you serve, or each thing you sell", hint: "One \"areas covered\" or \"what we do\" list is not a page. Each town, service or product needs its own, with real detail and prices on it." },
-      { q: "Your name, address and phone match exactly everywhere", hint: "Google, Bing, Yell, Facebook, your invoices. \"Ltd\" in one place and not another is enough to blur you." },
-      { q: "You appear in the map pack when you search from two miles away", hint: "Check on a phone off your wifi. Ranking at your own front door is not the same as ranking across your patch." }
-    ];
-    const checks = qs.map((c, i) => {
+    const check = (i) => {
       const on = this.state.ticks[i];
       return {
-        q: c.q, hint: c.hint,
-        mark: on ? "✓" : "",
+        on,
         bg: on ? "var(--color-accent)" : "transparent",
         fg: on ? "var(--color-bg)" : "transparent",
         border: on ? "var(--color-accent)" : "var(--color-divider)",
@@ -597,18 +654,11 @@ class Component extends DCLogic {
           return { ticks };
         })
       };
-    });
+    };
     const score = this.state.ticks.filter(Boolean).length;
-    const verdicts = [
-      "Nothing ticked. The good news: these are the five cheapest wins in local SEO, and the video tells you the order to do them in.",
-      "One of five. There is almost certainly a competitor two streets away taking the calls you should be getting.",
-      "Two of five. The basics are half there. The gap is usually reviews and town pages, in that order.",
-      "Three of five. You are close enough that the map pack is a matter of months, not years.",
-      "Four of five. One loose end left, and at this level the loose end is what is costing you.",
-      "Five of five, better than most businesses we audit. The video's job here is the non-obvious: the competitor grid and the categories."
-    ];
+    const err = this.state.formError;
     return {
-      turnaround, home: page === "Home", audit: page === "Audit",
+      home: page === "Home", audit: page === "Audit",
       homeInk: page === "Home" ? "var(--color-accent)" : "var(--color-text)",
       auditInk: page === "Audit" ? "var(--color-accent)" : "var(--color-text)",
       goHome: () => this.go("Home"),
@@ -622,14 +672,14 @@ class Component extends DCLogic {
       focus0: this.state.focus === 0, focus1: this.state.focus === 1, focus2: this.state.focus === 2,
       pick0: () => this.setState({ focus: 0 }), pick1: () => this.setState({ focus: 1 }), pick2: () => this.setState({ focus: 2 }),
       send: () => this.send(),
-      sending: this.state.sending, sendLabel: this.state.sending ? "Sending…" : "Send me my free video →",
+      sending: this.state.sending,
       sent: this.state.sent, notSent: !this.state.sent,
-      hasError: !!this.state.formError, formError: this.state.formError,
-      firstName: this.state.fName.trim().split(/\s+/)[0], sentTo: this.state.fEmail.trim(),
+      hasError: !!err, errName: err === "name", errEmail: err === "email", errBiz: err === "biz", errSend: err === "send",
       setBiz: (e) => this.setState({ biz: e.target.value }),
       bizKey: (e) => { if (e.key === "Enter") this.go("Audit", "book"); },
       goCheck: () => this.go("Audit", "self-check"),
-      checks, score, verdict: verdicts[score],
+      c0: check(0), c1: check(1), c2: check(2), c3: check(3), c4: check(4),
+      s0: score === 0, s1: score === 1, s2: score === 2, s3: score === 3, s4: score === 4, s5: score === 5,
       showBundle: this.props.showBundle ?? true
     };
   }
