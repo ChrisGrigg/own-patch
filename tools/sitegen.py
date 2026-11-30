@@ -247,7 +247,7 @@ def footer(current=None):
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
             f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n'
-            f'    <p style="margin:0">Own Search — ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")}</p>\n'
+            f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")}</p>\n'
             '  </footer>\n</div>\n')
 
 
