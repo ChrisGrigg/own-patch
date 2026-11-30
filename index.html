@@ -519,7 +519,8 @@ a:hover{color:var(--color-accent-700)}
 </section>
 
 <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
-  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between">
+  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between">
+    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> <a href="seo-for-tradesmen">SEO for tradesmen</a> · <a href="google-business-profile-optimisation">Google Business Profile optimisation</a> · <a href="free-local-seo-audit">Free local SEO audit</a> · <a href="how-to-rank-higher-on-google-maps">How to rank higher on Google Maps</a> · <a href="local-seo-cost">How much local SEO costs</a></span>
     <span>Own Patch — ownpatch.co.uk · Local SEO for small business across the UK · <a href="tel:+447424059650">07424 059650</a></span>
     <span><a href="https://reviewsproai.com" target="_blank" rel="noopener">Reviews Pro AI</a> automated review management included with every package · Privacy · Terms</span>
   </footer>
@@ -531,6 +532,13 @@ a:hover{color:var(--color-accent-700)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;page&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Home&quot;,&quot;Audit&quot;],&quot;default&quot;:&quot;Home&quot;,&quot;tsType&quot;:&quot;'Home' | 'Audit'&quot;,&quot;section&quot;:&quot;Mockup&quot;},&quot;turnaroundHours&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:72,&quot;min&quot;:12,&quot;max&quot;:168,&quot;step&quot;:12,&quot;unit&quot;:&quot;hrs&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Offer&quot;},&quot;showBundle&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Offer&quot;}}">
 class Component extends DCLogic {
   state = { page: null, biz: "", fName: "", fEmail: "", focus: 0, sending: false, sent: false, formError: "", ticks: [false, false, false, false, false] };
+
+  componentDidMount() {
+    const id = (window.location.hash || "").slice(1);
+    if (id === "book" || id === "self-check") this.go("Audit", id);
+    else if (id === "audit") this.go("Audit");
+    else if (id === "pricing" || id === "about" || id === "faq") this.go("Home", id);
+  }
 
   get page() { return this.state.page ?? (this.props.page || "Home"); }
 
