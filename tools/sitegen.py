@@ -1,4 +1,4 @@
-"""Builds the Own Patch design pages (.dc.html) and the GitHub Pages site files.
+"""Builds the Own Search design pages (.dc.html) and the GitHub Pages site files.
 
 Usage: python3 sitegen.py <home.dc.html from the design> <design-out-dir> <repo-out-dir>
 Change URL when the custom domain goes live.
@@ -16,10 +16,10 @@ MUTED = 'color-mix(in srgb,var(--color-text) 70%,transparent)'
 BODY = 'color-mix(in srgb,var(--color-text) 82%,transparent)'
 EYEBROW = 'display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700)'
 
-BUSINESS = {"@type": "ProfessionalService", "@id": URL + "#business", "name": "Own Patch", "url": URL,
+BUSINESS = {"@type": "ProfessionalService", "@id": URL + "#business", "name": "Own Search", "url": URL,
             "telephone": "+447424059650", "areaServed": {"@type": "Country", "name": "United Kingdom"}}
 CHRIS = {"@type": "Person", "@id": URL + "#chris", "name": "Chris Grigg",
-         "description": "Software engineer and entrepreneur; founder of Own Patch and Reviews Pro AI."}
+         "description": "Software engineer and entrepreneur; founder of Own Search and Reviews Pro AI."}
 
 GUIDES = [  # slug, short label
     ('seo-for-tradesmen', 'SEO for tradesmen'),
@@ -73,7 +73,7 @@ def faq_block(faqs):
 PAGES = {}
 
 PAGES['seo-for-tradesmen'] = dict(
-    title='SEO for Tradesmen UK | More Calls from Google Maps | Own Patch',
+    title='SEO for Tradesmen UK | More Calls from Google Maps | Own Search',
     desc='SEO for tradesmen in the UK: get into the Google Maps top three for your trade in your town. One trade per town. Start with a free video audit.',
     eyebrow='Local SEO for trades', h1='SEO for tradesmen: get the calls from Google Maps',
     lead='When someone searches “plumber near me” or “electrician in” your town, Google shows three businesses on a map before anything else. SEO for tradesmen is the work of becoming one of those three.',
@@ -89,7 +89,7 @@ PAGES['seo-for-tradesmen'] = dict(
             '<strong>Matching details everywhere.</strong> Your name, address and phone number should be identical on Google, Bing, Yell, Facebook and your own site.',
             '<strong>Local links and listings.</strong> Trade bodies, suppliers and local directories that mention you.']) +
         h2('One trade per town') +
-        p('Own Patch works with one business per trade in each town. If you are the heating engineer we work with in your town, we will not take on another one there. Only three businesses fit in the map pack, so working for two competitors would mean working against one of them.') +
+        p('Own Search works with one business per trade in each town. If you are the heating engineer we work with in your town, we will not take on another one there. Only three businesses fit in the map pack, so working for two competitors would mean working against one of them.') +
         h2('Which trades this suits') +
         p('Any trade that travels to its customers: plumbers, heating engineers, electricians, roofers, builders, locksmiths, landscapers, decorators, drainage, pest control and similar. Sole traders and firms are treated the same way by Google Maps, because it ranks the profile and not the size of the business.') +
         h2('What it costs') +
@@ -101,7 +101,7 @@ PAGES['seo-for-tradesmen'] = dict(
           ('Is SEO better than paying for leads?', 'They work differently. Lead sites and directories charge for each lead or a membership, and the customer often sees other trades alongside you. Calls from Google Maps come to you directly and do not carry a cost per lead. Many trades use both.')])
 
 PAGES['google-business-profile-optimisation'] = dict(
-    title='Google Business Profile Optimisation UK | Own Patch',
+    title='Google Business Profile Optimisation UK | Own Search',
     desc='Google Business Profile optimisation for UK small businesses: categories, services, service area, photos and listings fixed once, properly. £495 one-off.',
     eyebrow='Google Business Profile', h1='Google Business Profile optimisation',
     lead='Google Business Profile optimisation means filling in and correcting your free Google listing so that Google shows it for the right searches, and customers choose it when it appears.',
@@ -115,7 +115,7 @@ PAGES['google-business-profile-optimisation'] = dict(
             '<strong>A steady flow of reviews</strong>, with replies.',
             '<strong>The same name, address and phone number</strong> as your website and other listings.',
             '<strong>No duplicates</strong>: old or second listings for the same business split your reviews and confuse Google.']) +
-        h2('What the Own Patch setup covers') +
+        h2('What the Own Search setup covers') +
         p('The one-off Profile & reviews setup is £495. It covers your Google Business Profile optimisation (categories, services, service area and photos) and cleaning up duplicate and wrong listings. It is done once, properly, so that any monthly work has something to build on.') +
         p(f'It starts with a <a href="free-local-seo-audit.dc.html">free video audit</a>, so you see what is wrong before you pay for anything. {home_link("pricing", "See all prices")}.') +
         h2('Why the category matters so much') +
@@ -128,7 +128,7 @@ PAGES['google-business-profile-optimisation'] = dict(
           ('Is Google Business Profile the same as Google My Business?', 'Yes. Google renamed Google My Business to Google Business Profile. It is the same free listing.')])
 
 PAGES['free-local-seo-audit'] = dict(
-    title='Free Local SEO Audit on Video | Own Patch',
+    title='Free Local SEO Audit on Video | Own Search',
     desc='A free local SEO audit for UK small businesses: a five-minute video of your Google Business Profile with the fixes in order. No card, no sales call.',
     eyebrow='Free · no card · no sales call', h1='Free local SEO audit, on video',
     lead='Send your business name and town, and Chris records a five-minute video of your Google Business Profile: where you rank, what is holding you back, and the fixes in the order to do them. It arrives within 72 hours and is yours to keep.',
@@ -155,12 +155,12 @@ PAGES['free-local-seo-audit'] = dict(
         h2('Prefer to check yourself first?') +
         p(f'The {home_link("self-check", "free 5-point check")} takes a couple of minutes and needs no email address. The <a href="how-to-rank-higher-on-google-maps.dc.html">guide to ranking higher on Google Maps</a> explains each point.')),
     faqs=[('Is the local SEO audit really free?', 'Yes. There is no charge, no card and no obligation. The video is yours to keep whether or not you ever reply.'),
-          ('Who records the audit?', 'Chris Grigg, who runs Own Patch. He is a software engineer and records every audit video himself.'),
+          ('Who records the audit?', 'Chris Grigg, who runs Own Search. He is a software engineer and records every audit video himself.'),
           ('What do you need from me?', 'Your name, an email address to send the video to, and either your Google Business Profile link or your business name and town.'),
-          ('What happens after the audit?', 'Nothing unless you want it to. The video ends with a recommendation, and you can do the fixes yourself or ask Own Patch to do them.')])
+          ('What happens after the audit?', 'Nothing unless you want it to. The video ends with a recommendation, and you can do the fixes yourself or ask Own Search to do them.')])
 
 PAGES['how-to-rank-higher-on-google-maps'] = dict(
-    title='How to Rank Higher on Google Maps (7 Steps) | Own Patch',
+    title='How to Rank Higher on Google Maps (7 Steps) | Own Search',
     desc='How to rank higher on Google Maps: seven steps a small business can take, in order, from the right category to reviews and website pages.',
     eyebrow='Guide', h1='How to rank higher on Google Maps',
     lead='To rank higher on Google Maps, choose the right primary category, complete your Google Business Profile, earn a steady flow of recent reviews, give each service or town its own page on your website, and keep your business details identical everywhere. The seven steps below are in the order to do them.',
@@ -187,13 +187,13 @@ PAGES['how-to-rank-higher-on-google-maps'] = dict(
           ('Why does a competitor outrank me with fewer reviews?', 'Usually because they are closer to the person searching, their category matches the search better, or their website supports their profile with pages about that service or place.')])
 
 PAGES['local-seo-cost'] = dict(
-    title='How Much Does Local SEO Cost in the UK? | Own Patch',
-    desc='How much local SEO costs in the UK, what you should get for the money, and Own Patch prices: free audit, £495 setup, £495 a month, no contract.',
+    title='How Much Does Local SEO Cost in the UK? | Own Search',
+    desc='How much local SEO costs in the UK, what you should get for the money, and Own Search prices: free audit, £495 setup, £495 a month, no contract.',
     eyebrow='Guide', h1='How much does local SEO cost in the UK?',
-    lead='Own Patch charges £495 for a one-off Google Business Profile setup and £495 a month for ongoing local SEO, with a free video audit first and no contract. Across the UK, one agency guide puts typical local SEO packages at roughly £400 to £2,500 a month.',
+    lead='Own Search charges £495 for a one-off Google Business Profile setup and £495 a month for ongoing local SEO, with a free video audit first and no contract. Across the UK, one agency guide puts typical local SEO packages at roughly £400 to £2,500 a month.',
     kind='Article',
     body=lambda: (
-        h2('Own Patch prices') +
+        h2('Own Search prices') +
         table(['Service', 'Price', 'What it is'],
               [['Free video audit', '£0', 'A five-minute video of your Google Business Profile with the fixes in order'],
                ['Profile &amp; reviews setup', '£495 one-off', 'Google Business Profile optimisation and listings clean-up'],
@@ -213,7 +213,7 @@ PAGES['local-seo-cost'] = dict(
             'A named person who does the work and answers your questions.',
             'Honest timescales: local SEO takes around three months to show its full benefit.']) +
         h2('Contracts') +
-        p('Many agencies ask for a six or twelve month minimum. Own Patch does not: the monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.') +
+        p('Many agencies ask for a six or twelve month minimum. Own Search does not: the monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.') +
         h2('Find out what yours needs') +
         p('The <a href="free-local-seo-audit.dc.html">free video audit</a> shows what is wrong and what it would take to fix, before you spend anything.')),
     faqs=[('Is local SEO a one-off cost or monthly?', 'Both exist. Fixing your Google Business Profile is a one-off job. Earning reviews, adding website pages and building links is ongoing, which is why most local SEO is charged monthly.'),
@@ -224,7 +224,7 @@ PAGES['local-seo-cost'] = dict(
 def nav():
     link = 'font-family:var(--font-heading);font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text)'
     return ('<nav class="nav" style="padding:14px clamp(20px,5vw,72px);position:sticky;top:0;background:var(--band-white);border-bottom:1px solid color-mix(in srgb,var(--color-text) 12%,transparent);z-index:5">\n'
-            f'  <a class="nav-brand" href="{HOME_DC}" data-to="" style="margin-right:auto;font-size:18px;color:var(--color-text)">Own Patch</a>\n'
+            f'  <a class="nav-brand" href="{HOME_DC}" data-to="" style="margin-right:auto;font-size:18px;color:var(--color-text)">Own Search</a>\n'
             '  <div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px">\n'
             f'    {home_link("", "Home", link)}\n    {home_link("pricing", "Pricing", link)}\n'
             f'    {TEL} style="font-family:var(--font-heading);font-weight:800;font-size:15px;white-space:nowrap;color:var(--color-text)">07424 059650</a>\n'
@@ -247,7 +247,7 @@ def footer(current=None):
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
             f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n'
-            f'    <p style="margin:0">Own Patch — ownpatch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")}</p>\n'
+            f'    <p style="margin:0">Own Search — ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")}</p>\n'
             '  </footer>\n</div>\n')
 
 
@@ -282,7 +282,7 @@ def page_dc(slug, pg, helmet):
 
 <div style="background:var(--band-white)">
   <article style="max-width:820px;margin:0 auto;padding:20px clamp(20px,5vw,72px) 72px">
-{pg["body"]()}{faq_block(pg["faqs"])}      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Patch. Last updated 30 November 2026.</p>
+{pg["body"]()}{faq_block(pg["faqs"])}      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated 30 November 2026.</p>
   </article>
 </div>
 
@@ -321,7 +321,7 @@ def head(title, desc, url, ld):
     t, d = html.escape(title), html.escape(desc)
     return (f'<meta name="description" content="{d}">\n<link rel="canonical" href="{url}">\n'
             '<meta name="robots" content="index, follow, max-image-preview:large">\n'
-            '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Patch">\n<meta property="og:locale" content="en_GB">\n'
+            '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{URL}honey-and-pearls-shopfront.jpg">\n<meta name="twitter:card" content="summary">\n'
             f'<script type="application/ld+json">{j}</script>\n{RES}')

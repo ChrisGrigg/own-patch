@@ -1,6 +1,6 @@
-# Own Patch — landing page
+# Own Search — landing page
 
-Static landing page for **ownpatch.co.uk**, exported from the Claude Design project and served with GitHub Pages.
+Static landing page for **ownsearch.co.uk**, exported from the Claude Design project and served with GitHub Pages.
 
 ## Publish
 
@@ -13,7 +13,7 @@ Live in a minute or two at https://chrisgrigg.github.io/own-patch/
 
 ## Custom domain (optional)
 
-1. `echo ownpatch.co.uk > CNAME && git add CNAME && git commit -m "Add custom domain" && git push`
+1. `echo ownsearch.co.uk > CNAME && git add CNAME && git commit -m "Add custom domain" && git push`
 2. At your DNS provider: `A` records for the apex → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153, and a `CNAME` for `www` → `chrisgrigg.github.io`.
 3. Repo → Settings → Pages → tick **Enforce HTTPS** once the certificate is issued.
 
