@@ -8,7 +8,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 TEL = '<a href="tel:+447424059650"'
-TODAY = '2026-11-30'
+TODAY = '2026-12-01'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -27,6 +27,7 @@ GUIDES = [  # slug, short label
     ('free-local-seo-audit', 'Free local SEO audit'),
     ('how-to-rank-higher-on-google-maps', 'How to rank higher on Google Maps'),
     ('local-seo-cost', 'How much local SEO costs'),
+    ('best-value-local-seo-services', 'Best-value local SEO services'),
 ]
 
 
@@ -49,6 +50,26 @@ def h2(t):
     return f'      <h2 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-0.015em;margin:44px 0 16px">{t}</h2>\n'
 
 
+def h3(t):
+    return f'      <h3 style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:28px;letter-spacing:-0.01em;margin:30px 0 10px">{t}</h3>\n'
+
+
+def ext(url, label):
+    return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+
+
+def steps(items):
+    lis = ''.join(f'        <li style="border:2px solid var(--color-divider);padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px"><span aria-hidden="true" style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1;color:var(--color-accent)">{n}</span><span style="font-family:var(--font-heading);font-weight:800;font-size:16px;line-height:22px">{i}</span></li>\n' for n, i in enumerate(items, 1))
+    return f'      <ol style="list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px">\n{lis}      </ol>\n'
+
+
+def takeaways(items):
+    lis = ''.join(f'        <li style="margin:0 0 10px"><strong>{a}</strong> {b}</li>\n' for a, b in items)
+    return ('      <div style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:24px 26px 16px;margin:32px 0 8px">\n'
+            '        <h2 style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:26px;margin:0 0 14px">Key takeaways</h2>\n'
+            f'        <ul style="font-size:16.5px;line-height:27px;margin:0;padding-left:22px;color:{BODY}">\n{lis}        </ul>\n      </div>\n')
+
+
 def ul(items, ordered=False):
     tag = 'ol' if ordered else 'ul'
     lis = ''.join(f'        <li style="margin:0 0 10px">{i}</li>\n' for i in items)
@@ -61,8 +82,8 @@ def table(head, rows):
     return f'      <div style="overflow-x:auto;margin:0 0 18px"><table style="width:100%;border-collapse:collapse;font-size:16px;line-height:24px"><thead><tr>{th}</tr></thead><tbody>\n{trs}</tbody></table></div>\n'
 
 
-def faq_block(faqs):
-    out = h2('Common questions')
+def faq_block(faqs, title='Common questions'):
+    out = h2(title)
     for q, a in faqs:
         out += (f'      <div style="border-top:1px solid var(--color-divider);padding:20px 0">\n'
                 f'        <h3 style="font-family:var(--font-heading);font-weight:800;font-size:18px;line-height:26px;margin:0">{esc(q)}</h3>\n'
@@ -220,6 +241,97 @@ PAGES['local-seo-cost'] = dict(
           ('Can I do local SEO myself for free?', 'Yes. A Google Business Profile is free and most of the basics need time, not money. Paying someone makes sense when you do not have the time or the profile is not improving.'),
           ('Is cheap local SEO worth it?', 'Be careful with very cheap monthly packages. Ask exactly what is done each month and how results are reported. Bought reviews or bulk low-quality links can get a profile suspended.')])
 
+PAGES['best-value-local-seo-services'] = dict(
+    title='Which Local SEO Services Offer the Best Value? | Own Search',
+    desc='Which local SEO services give a single-location business the best value: what to buy first, what UK agencies charge, and what to check before you sign.',
+    eyebrow='Blog', h1='Which Local SEO Services Offer the Best Value for a Single-Location Business?',
+    lead='For most single-location businesses, the best value comes from Google Business Profile optimisation, review management and consistent business listings. Local landing pages and ongoing agency support are worth paying for too, but usually once those foundations are fixed.',
+    kind='Article', date='2026-12-01', updated='1 December 2026', faq_title='Frequently asked questions',
+    body=lambda: (
+        p('According to Get-Found, UK local SEO typically costs £300 to £1,500 a month, and £500 to £1,000 is the realistic budget for hands-on work.') +
+        p('Your priorities shift with your existing gaps and how tough your local competition is. A plumber in a quiet town needs different work from a dentist in a major city. This article ends with a way to find your own gaps before you spend anything.') +
+        takeaways([('Foundations first:', 'Profile optimisation, reviews and listings are a sensible place to start, because they target the basics that local searchers see first.'),
+                   ('Retainers need a reason:', 'Pay for ongoing support when competition or a lack of time justifies it.'),
+                   ('Scope beats price:', 'Compare what each package includes, not the headline monthly fee.'),
+                   ('Check the exit:', 'Own your accounts and know your cancellation terms before you sign.'),
+                   ('Audit before spending:', "Find your actual gaps first, so you don't pay for the wrong service.")]) +
+        h2('Which local SEO services give a single-location business the most for its money?') +
+        p('Three services usually give the most for the money: Google Business Profile optimisation, review management and listings clean-up. They target high-intent local searches and are relatively cheap to maintain.') +
+        h3('Start with Google Business Profile optimisation') +
+        p('Your profile is usually the most important local visibility asset you have. Get the primary category right, complete the services list, keep hours current, add quality photos and update it regularly. Our guide to <a href="google-business-profile-optimisation.dc.html">Google Business Profile optimisation</a> covers each part.') +
+        p("Prominent placement in the Google Maps top three can bring you more calls and direction requests. Sitting lower doesn't shut you out, since organic results and other channels also generate leads, but a weak profile does hand attention to competitors.") +
+        h3('Review management comes next') +
+        p('Ask all your customers for honest reviews consistently, rather than only those you expect to be happy, and respond professionally to every one. Never incentivise or fabricate reviews. It damages trust and puts your profile at risk.') +
+        p('If competitors above you have noticeably more reviews, closing that gap may be a useful priority, because the fix is a process rather than a project.') +
+        h3('Consistent business listings protect the foundations') +
+        p('Your name, address and phone number should match across directories, industry sites and local organisations. Cleaning up inconsistent listings beats paying for mass-produced directory submissions, which add volume rather than accuracy.') +
+        h3('The recommended order of spend') +
+        p('Work through this sequence, and skip ahead only with a good reason:') +
+        steps(['Google Business Profile', 'Reviews', 'Citation clean-up', 'Core service and location pages', 'Local links and ongoing measurement']) +
+        p('Skipping ahead to link building while your profile has the wrong category is how budgets get wasted.') +
+        h2('How do local landing pages and ongoing agency support compare?') +
+        p("Both add value, but they tend to pay off later than the foundations. Useful service pages can be a strong investment, and they work best alongside a well-maintained profile. A retainer works when you can't, or shouldn't, do the work yourself.") +
+        h3('What local landing pages actually add') +
+        p('Service and location pages give Google and customers distinct, useful content about what you do and where. Build them only for areas you genuinely serve, and avoid near-duplicate city pages that swap one place name for another.') +
+        h3('When ongoing agency support earns its fee') +
+        p('A retainer pays off in competitive markets, or where you lack the time for regular profile management, local content, link building and reporting. If your market is quiet and your gaps are small, a one-off fix is an option worth considering before you commit to a monthly fee.') +
+        h3('Comparison table: where each service sits on value') +
+        p('The cost levels, speeds and risks below are general guides to help you prioritise. They are not guarantees, and results vary by market and provider.') +
+        table(['Service', 'Typical cost level', 'Speed of impact', 'Best suited to', 'Risk of wasted spend'],
+              [['Google Business Profile optimisation', 'Low', 'Often quicker', 'Almost every single-location business', 'Low'],
+               ['Review management', 'Low to medium', 'Varies', 'Businesses with fewer or weaker reviews than rivals', 'Low'],
+               ['Listings clean-up', 'Low', 'Varies', 'Businesses with inconsistent details', 'Low, unless it becomes bulk submissions'],
+               ['Local landing pages', 'Medium', 'Often slower', 'Firms with several services or genuine service areas', 'Medium, high if pages are duplicates'],
+               ['Ongoing agency support', 'Highest', 'Gradual', 'Competitive markets or time-poor owners', 'Medium to high without clear deliverables']]) +
+        h2('What does local SEO cost in the UK and what should be included?') +
+        p('According to Get-Found, expect £300 to £1,500 a month depending on competition and scope. What the fee includes matters more than the number itself. Our own prices are in the guide to <a href="local-seo-cost.dc.html">what local SEO costs</a>.') +
+        h3('Typical UK pricing models') +
+        p('According to Maps SEO, £300 to £600 a month covers basic profile work, citations, review support and reporting. Nexranking puts regular management, local content, website improvements and some link building at £500 to £1,000.') +
+        p("Grwthhub says major cities and competitive sectors such as legal, dental or healthcare can reach £1,000 to £1,500 or more. Boltclicks gives freelancer rates of roughly £30 to £100 an hour. These figures come from each provider's published information, so check current prices and whether VAT applies before you compare quotes.") +
+        h3('What published packages include') +
+        p('The difference lies in whether profile management, reviews, service pages, citations, link building, call tracking and reporting are included or charged extra. Line up two quotes against that list and the real price gap appears. For a single-location business with a weak profile and few reviews, an entry package that covers those basics is likely to be better value than a larger plan. A firm in a competitive market that needs fresh pages and links is more likely to see the extra work in a growth-level package pay off.') +
+        h3('Why very cheap packages disappoint') +
+        p('Maps SEO says packages of around £50 to £200 a month often mean automated directory submissions and basic reporting rather than substantial work. You pay little, but you also buy little. If a price looks very low, ask what specific work is done each month and what the report will show.') +
+        h2('How can you judge whether a local SEO service will pay for itself?') +
+        p('Run a break-even calculation, track outcomes that reflect real business, and check the evidence behind any provider.') +
+        h3('Work out a simple return calculation') +
+        p("Break-even depends on the profit you make from each job, not the job's full value. Take the job price and subtract the direct costs of doing it, such as materials, labour and travel. What remains is the contribution each extra job adds. Then divide your monthly fee by that figure.") +
+        p(f'Then ask whether your improved visibility could realistically bring you that many extra enquiries. Acute SEO says {ext("https://www.getrankonmap.com/blog/how-long-to-rank-in-the-map-pack", "reaching the top three")} usually takes about three to six months of consistent work, though timelines vary by competition and rankings are never guaranteed, so judge the fee over a sensible period.') +
+        h3('Track outcomes that matter') +
+        p("Rankings alone don't pay the bills. Agree these measures at the start:") +
+        ul(['Phone calls and form submissions', 'Direction requests and bookings', 'Google Business Profile interactions',
+            'Rankings for agreed service-and-location searches, measured from several points across your service area']) +
+        h3('Check reviews and evidence properly') +
+        p("Give more weight to independent platforms such as Clutch, Google and G2 than to testimonials on an agency's own site. Value can vary widely by provider, and some reviewers on those platforms allege billing problems after cancellation. Treat those as reviewers' claims rather than verified findings, and read several reviews before drawing conclusions. A useful way to test a provider is to look for measurable results over around six months, although the right timeframe depends on your market.") +
+        h2('What contract terms and hidden fees should you check before you sign?') +
+        p('Insist on a written scope, clear ownership of your accounts and a straightforward exit. Treat vague deliverables and guaranteed rankings as warning signs.') +
+        h3('Scope, term and cancellation') +
+        p(f'Ask for specific monthly deliverables rather than “SEO services”. Find out whether the agreement is month to month or fixed term, and check the {ext("https://localpanda.ai/blog/how-to-choose-a-local-seo-agency/", "notice period, auto-renewal and any early-termination fee")}. No one can guarantee rankings, so walk away from anyone who does. Also ask whether they work with competitors in your area.') +
+        h3('Ownership and access') +
+        p('You should own the domain, website, Google Business Profile, Analytics and Search Console, with the provider holding delegated access only. Confirm what you keep if you cancel: content, account access, listings, data and website changes.') +
+        h3('Reporting and extra costs') +
+        p('Require a monthly report with a work log and business outcomes, and ask for a sample before signing. Then ask for an itemised list of extras. Common ones are setup fees, content and photography, web development, software and call tracking, link building and ad spend.') +
+        p('Use this as your test question: “What will we receive each month, what costs extra, what will the report show, and what do we keep if we cancel?”') +
+        h2('Where should you start? A free video audit from Own Search') +
+        p('Start with an audit. It shows which of the services above you need before you pay for any of them.') +
+        h3('Why an audit comes before any retainer') +
+        p("The cheapest way to avoid paying for the wrong service is to find your actual gaps first. Your priorities depend on your existing profile and on who you're competing against.") +
+        h3('What the Own Search video audit covers') +
+        p('We record a <a href="free-local-seo-audit.dc.html">free, personalised five-minute video teardown</a> of your Google Business Profile and deliver it within 72 hours. It covers three things:') +
+        ul(['A local ranking comparison of your visibility across town against the top three competitors',
+            'A review of your categories, services and review gaps',
+            'A prioritised list of fixes, in the order you should implement them']) +
+        h3('Flexible support if you want it') +
+        p("You can fix things yourself using the list. If you'd rather have help, we offer flexible local SEO support with no long-term contract. Either way, the audit needs no contract, so you can request it and decide afterwards.") +
+        h2('Conclusion: spend on the foundations first, then scale') +
+        p(f'The best value for a single-location business is Google Business Profile optimisation, {ext("https://www.pinnacles.ai/blog/local-seo-for-small-business", "review management and consistent listings")} first. Add landing pages and ongoing support where your competition justifies the cost.') +
+        p(f'Before you sign anything, run three checks: an itemised scope, measurable outcomes and a clean exit. Then {home_link("book", "claim your free Own Search video audit")} and see which fixes will move the needle for your business.')),
+    faqs=[('Can I improve my local SEO without signing a long-term contract?', 'Yes, you can fix your local SEO gaps yourself or choose flexible support without a long-term contract. We offer a free video audit with a prioritised list of fixes, so you can decide what to do afterwards.'),
+          ('How long does local SEO take to show results?', 'Local SEO timelines vary by competition, and rankings are never guaranteed. Acute SEO says reaching the top three usually takes about three to six months of consistent work.'),
+          ('Should I offer customers an incentive to leave a review?', 'No, you should never incentivise or fabricate reviews. Ask all your customers for honest reviews consistently and respond professionally to every one.'),
+          ('How do I calculate how many extra jobs I need to cover my SEO fee?', 'Divide your monthly SEO fee by the contribution from each extra job. To find that contribution, subtract direct costs such as materials, labour and travel from the job price.')])
+
+
 
 def nav():
     link = 'font-family:var(--font-heading);font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text)'
@@ -282,7 +394,7 @@ def page_dc(slug, pg, helmet):
 
 <div style="background:var(--band-white)">
   <article style="max-width:820px;margin:0 auto;padding:20px clamp(20px,5vw,72px) 72px">
-{pg["body"]()}{faq_block(pg["faqs"])}      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated 30 November 2026.</p>
+{pg["body"]()}{faq_block(pg["faqs"], pg.get("faq_title", "Common questions"))}      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated {pg.get("updated", "30 November 2026")}.</p>
   </article>
 </div>
 
@@ -312,7 +424,7 @@ def page_ld(slug, pg):
                       "provider": {"@id": URL + "#business"}, "areaServed": {"@type": "Country", "name": "United Kingdom"}})
     else:
         graph.append({"@type": "Article", "headline": pg['h1'], "description": pg['desc'], "url": url, "inLanguage": "en-GB",
-                      "datePublished": TODAY, "dateModified": TODAY, "author": {"@id": URL + "#chris"}, "publisher": {"@id": URL + "#business"}})
+                      "datePublished": pg.get("date", "2026-11-30"), "dateModified": pg.get("date", "2026-11-30"), "author": {"@id": URL + "#chris"}, "publisher": {"@id": URL + "#business"}})
     return {"@context": "https://schema.org", "@graph": graph}
 
 
@@ -340,6 +452,7 @@ def one(s, old, new):
 
 def build_home(home):
     """Home-page changes that belong in the design: guide links and opening at a #section."""
+    home = re.sub(r'    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n', f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n', home, flags=re.S)
     if 'Guides:' not in home:
         home = one(home, '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between">\n',
                    '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between">\n'
