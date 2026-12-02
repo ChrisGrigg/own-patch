@@ -31,6 +31,41 @@ GUIDES = [  # slug, short label
     ('google-my-business-is-now-google-business-profile', 'Google My Business is now Google Business Profile'),
 ]
 
+# Visitor tracking (Gojiberry) loads only after the visitor accepts the banner.
+CONSENT = """<script>
+(function(){
+  var KEY='os-consent';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function start(){
+    if(window.__osTracking)return;window.__osTracking=true;
+    window.GojiberryVisitors=window.GojiberryVisitors||{init:function(){window.GojiberryVisitors.initCalled=true}};
+    var s=document.createElement('script');s.async=true;
+    s.src='https://visitor.wv.gojiberry.ai/wv.js?uid=2392&aid=47141';
+    document.head.appendChild(s);
+    window.GojiberryVisitors.init();
+  }
+  function banner(){
+    var b=document.createElement('div');
+    b.setAttribute('role','region');b.setAttribute('aria-label','Visitor analytics consent');
+    b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:#fff;color:#201e1d;border:2px solid #201e1d;padding:16px 18px;font:15px/22px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)';
+    var p=document.createElement('p');p.style.cssText='margin:0 0 12px';
+    p.textContent='We would like to use a visitor analytics tool (Gojiberry) to see which companies visit this site. It only switches on if you accept.';
+    function btn(label,primary,fn){var x=document.createElement('button');x.type='button';x.textContent=label;
+      x.style.cssText='font:700 14px/1.2 system-ui,sans-serif;padding:10px 16px;margin-right:10px;cursor:pointer;border:2px solid #201e1d;background:'+(primary?'#201e1d':'#fff')+';color:'+(primary?'#fff':'#201e1d');
+      x.onclick=function(){fn();b.remove()};return x}
+    b.appendChild(p);
+    b.appendChild(btn('Accept',true,function(){set('yes');start()}));
+    b.appendChild(btn('Decline',false,function(){set('no')}));
+    document.body.appendChild(b);
+  }
+  var c=get();
+  if(c==='yes')start();
+  else if(c!=='no'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();}
+})();
+</script>
+"""
+
 
 def esc(t):
     return html.escape(t, quote=False)
@@ -531,7 +566,7 @@ def head(title, desc, url, ld):
             '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{URL}honey-and-pearls-shopfront.jpg">\n<meta name="twitter:card" content="summary">\n'
-            f'<script type="application/ld+json">{j}</script>\n{RES}')
+            f'<script type="application/ld+json">{j}</script>\n{CONSENT}{RES}')
 
 
 def to_site(dc):
@@ -572,6 +607,8 @@ def main(home_path, design_dir, repo_dir):
     # home page of the site keeps the head built earlier; only the body comes from the design
     old_index = open(f'{repo_dir}/index.html').read()
     old_head = old_index[old_index.index(VIEWPORT) + len(VIEWPORT):old_index.index('<script src="./support.js">')]
+    if 'os-consent' not in old_head:
+        old_head = one(old_head, RES, CONSENT + RES)
     open(f'{repo_dir}/index.html', 'w').write(to_site(one(home, VIEWPORT, VIEWPORT + old_head)))
 
     urls = [URL]

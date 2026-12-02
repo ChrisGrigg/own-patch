@@ -16,6 +16,38 @@
 <meta property="og:image" content="https://ownsearch.co.uk/honey-and-pearls-shopfront.jpg">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://ownsearch.co.uk/#business","name":"Own Search","url":"https://ownsearch.co.uk/","telephone":"+447424059650","areaServed":{"@type":"Country","name":"United Kingdom"}},{"@type":"Person","@id":"https://ownsearch.co.uk/#chris","name":"Chris Grigg","description":"Software engineer and entrepreneur; founder of Own Search and Reviews Pro AI."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ownsearch.co.uk/"},{"@type":"ListItem","position":2,"name":"Free local SEO audit, on video","item":"https://ownsearch.co.uk/free-local-seo-audit"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the local SEO audit really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no charge, no card and no obligation. The video is yours to keep whether or not you ever reply."}},{"@type":"Question","name":"Who records the audit?","acceptedAnswer":{"@type":"Answer","text":"Chris Grigg, who runs Own Search. He is a software engineer and records every audit video himself."}},{"@type":"Question","name":"What do you need from me?","acceptedAnswer":{"@type":"Answer","text":"Your name, an email address to send the video to, and either your Google Business Profile link or your business name and town."}},{"@type":"Question","name":"What happens after the audit?","acceptedAnswer":{"@type":"Answer","text":"Nothing unless you want it to. The video ends with a recommendation, and you can do the fixes yourself or ask Own Search to do them."}}]},{"@type":"Service","name":"Free local SEO audit","serviceType":"Free local SEO audit","url":"https://ownsearch.co.uk/free-local-seo-audit","description":"A free local SEO audit for UK small businesses: a five-minute video of your Google Business Profile with the fixes in order. No card, no sales call.","provider":{"@id":"https://ownsearch.co.uk/#business"},"areaServed":{"@type":"Country","name":"United Kingdom"}}]}</script>
+<script>
+(function(){
+  var KEY='os-consent';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function start(){
+    if(window.__osTracking)return;window.__osTracking=true;
+    window.GojiberryVisitors=window.GojiberryVisitors||{init:function(){window.GojiberryVisitors.initCalled=true}};
+    var s=document.createElement('script');s.async=true;
+    s.src='https://visitor.wv.gojiberry.ai/wv.js?uid=2392&aid=47141';
+    document.head.appendChild(s);
+    window.GojiberryVisitors.init();
+  }
+  function banner(){
+    var b=document.createElement('div');
+    b.setAttribute('role','region');b.setAttribute('aria-label','Visitor analytics consent');
+    b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:#fff;color:#201e1d;border:2px solid #201e1d;padding:16px 18px;font:15px/22px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)';
+    var p=document.createElement('p');p.style.cssText='margin:0 0 12px';
+    p.textContent='We would like to use a visitor analytics tool (Gojiberry) to see which companies visit this site. It only switches on if you accept.';
+    function btn(label,primary,fn){var x=document.createElement('button');x.type='button';x.textContent=label;
+      x.style.cssText='font:700 14px/1.2 system-ui,sans-serif;padding:10px 16px;margin-right:10px;cursor:pointer;border:2px solid #201e1d;background:'+(primary?'#201e1d':'#fff')+';color:'+(primary?'#fff':'#201e1d');
+      x.onclick=function(){fn();b.remove()};return x}
+    b.appendChild(p);
+    b.appendChild(btn('Accept',true,function(){set('yes');start()}));
+    b.appendChild(btn('Decline',false,function(){set('no')}));
+    document.body.appendChild(b);
+  }
+  var c=get();
+  if(c==='yes')start();
+  else if(c!=='no'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();}
+})();
+</script>
 <script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>
 <script src="./support.js"></script>
 </head>

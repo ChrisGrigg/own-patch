@@ -16,6 +16,38 @@
 <meta property="og:image" content="https://ownsearch.co.uk/honey-and-pearls-shopfront.jpg">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://ownsearch.co.uk/#business","name":"Own Search","url":"https://ownsearch.co.uk/","telephone":"+447424059650","areaServed":{"@type":"Country","name":"United Kingdom"}},{"@type":"Person","@id":"https://ownsearch.co.uk/#chris","name":"Chris Grigg","description":"Software engineer and entrepreneur; founder of Own Search and Reviews Pro AI."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ownsearch.co.uk/"},{"@type":"ListItem","position":2,"name":"SEO for tradesmen: get the calls from Google Maps","item":"https://ownsearch.co.uk/seo-for-tradesmen"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a website as a tradesman?","acceptedAnswer":{"@type":"Answer","text":"You can appear on Google Maps with only a Google Business Profile. A website helps, because Google reads its pages when deciding who is relevant for a search, and a page for each town you cover is one of the strongest signals you can add."}},{"@type":"Question","name":"How long does SEO take for a trade business?","acceptedAnswer":{"@type":"Answer","text":"Allow around three months to see the full benefit. Fixes to your profile tend to show first, and reviews and website pages build up over the following months."}},{"@type":"Question","name":"Is SEO better than paying for leads?","acceptedAnswer":{"@type":"Answer","text":"They work differently. Lead sites and directories charge for each lead or a membership, and the customer often sees other trades alongside you. Calls from Google Maps come to you directly and do not carry a cost per lead. Many trades use both."}}]},{"@type":"Service","name":"SEO for tradesmen","serviceType":"SEO for tradesmen","url":"https://ownsearch.co.uk/seo-for-tradesmen","description":"SEO for tradesmen in the UK: get into the Google Maps top three for your trade in your town. One trade per town. Start with a free video audit.","provider":{"@id":"https://ownsearch.co.uk/#business"},"areaServed":{"@type":"Country","name":"United Kingdom"}}]}</script>
+<script>
+(function(){
+  var KEY='os-consent';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function start(){
+    if(window.__osTracking)return;window.__osTracking=true;
+    window.GojiberryVisitors=window.GojiberryVisitors||{init:function(){window.GojiberryVisitors.initCalled=true}};
+    var s=document.createElement('script');s.async=true;
+    s.src='https://visitor.wv.gojiberry.ai/wv.js?uid=2392&aid=47141';
+    document.head.appendChild(s);
+    window.GojiberryVisitors.init();
+  }
+  function banner(){
+    var b=document.createElement('div');
+    b.setAttribute('role','region');b.setAttribute('aria-label','Visitor analytics consent');
+    b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:#fff;color:#201e1d;border:2px solid #201e1d;padding:16px 18px;font:15px/22px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)';
+    var p=document.createElement('p');p.style.cssText='margin:0 0 12px';
+    p.textContent='We would like to use a visitor analytics tool (Gojiberry) to see which companies visit this site. It only switches on if you accept.';
+    function btn(label,primary,fn){var x=document.createElement('button');x.type='button';x.textContent=label;
+      x.style.cssText='font:700 14px/1.2 system-ui,sans-serif;padding:10px 16px;margin-right:10px;cursor:pointer;border:2px solid #201e1d;background:'+(primary?'#201e1d':'#fff')+';color:'+(primary?'#fff':'#201e1d');
+      x.onclick=function(){fn();b.remove()};return x}
+    b.appendChild(p);
+    b.appendChild(btn('Accept',true,function(){set('yes');start()}));
+    b.appendChild(btn('Decline',false,function(){set('no')}));
+    document.body.appendChild(b);
+  }
+  var c=get();
+  if(c==='yes')start();
+  else if(c!=='no'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();}
+})();
+</script>
 <script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>
 <script src="./support.js"></script>
 </head>
