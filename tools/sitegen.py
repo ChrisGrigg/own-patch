@@ -46,7 +46,8 @@ CONSENT = """<script>
     window.GojiberryVisitors.init();
   }
   function banner(){
-    var b=document.createElement('div');
+    if(document.getElementById('os-consent-banner'))return;
+    var b=document.createElement('div');b.id='os-consent-banner';
     b.setAttribute('role','region');b.setAttribute('aria-label','Visitor analytics consent');
     b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:#fff;color:#201e1d;border:2px solid #201e1d;padding:16px 18px;font:15px/22px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)';
     var p=document.createElement('p');p.style.cssText='margin:0 0 12px';
@@ -56,9 +57,10 @@ CONSENT = """<script>
       x.onclick=function(){fn();b.remove()};return x}
     b.appendChild(p);
     b.appendChild(btn('Accept',true,function(){set('yes');start()}));
-    b.appendChild(btn('Decline',false,function(){set('no')}));
+    b.appendChild(btn('Decline',false,function(){set('no');if(window.__osTracking)location.reload()}));
     document.body.appendChild(b);
   }
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-privacy-choices]');if(t){e.preventDefault();banner()}});
   var c=get();
   if(c==='yes')start();
   else if(c!=='no'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();}
@@ -462,6 +464,87 @@ PAGES['google-my-business-is-now-google-business-profile'] = dict(
           ('Do I need to pay for help with my profile?', 'No, you can claim, verify and manage your profile yourself for free. If you would like a prioritised list of fixes, our free personalised video audit comes with no contract or lock-in.')])
 
 
+COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'
+MAIL = '<a href="mailto:hello@reviewsproai.com">hello@reviewsproai.com</a>'
+
+PAGES['privacy-policy'] = dict(
+    title='Privacy Policy | Own Search',
+    desc='How Own Search collects, uses and shares personal information, including audit requests and visitor analytics.',
+    eyebrow='Last updated 2 December 2026', h1='Privacy Policy',
+    lead='This policy explains what information Own Search collects through ownsearch.co.uk and its services, how it is used and who it is shared with.',
+    kind='Legal', legal=True, faqs=[],
+    body=lambda: (
+        p(f'Own Search is owned and operated by {COMPANY}. “We”, “us” and “our” mean CAG Software Ltd. You can contact us at {MAIL} or on {TEL}>07424 059650</a>.') +
+        h2('1. Information we collect') +
+        ul(['<strong>Audit requests.</strong> When you ask for a free video audit we collect your name, your email address, your business name and town or Google Business Profile link, and what you would like us to look at.',
+            '<strong>Client information.</strong> If you become a client we collect the business details, contact details and billing details we need to do the work and invoice you. With your permission we are given access to accounts such as your Google Business Profile and website.',
+            '<strong>Messages.</strong> If you phone or email us, we keep the details you give us so we can reply.',
+            '<strong>Visitor analytics, with your consent.</strong> If you accept the banner on this site, a visitor analytics tool called Gojiberry collects technical information such as your IP address, browser and device type and the pages you view, and uses it to identify which companies visit the site. If you decline, it does not load.',
+            '<strong>Technical logs.</strong> The site is hosted on GitHub Pages, which records IP addresses in its server logs for security.']) +
+        h2('2. How we use it') +
+        ul(['To record and send the video audit you asked for.',
+            'To provide the services you have bought, to invoice you and to give you support.',
+            'To reply to your enquiries.',
+            'To understand which companies visit the site and how the site is used, where you have consented.']) +
+        p('We rely on your consent for visitor analytics, on taking steps at your request and performing our contract with you for audits and client work, and on our legitimate interest in running and improving our business for everything else.') +
+        h2('3. Sharing') +
+        p('We do not sell, trade or rent your personal information. We share it only with the providers we rely on to run the site and deliver our services. Each handles it under its own privacy policy:') +
+        ul(['<strong>Formspree</strong>, which delivers the audit request form to us.',
+            '<strong>Gojiberry</strong>, for visitor analytics, only if you accept.',
+            '<strong>GitHub</strong>, which hosts the site.',
+            '<strong>Google</strong>, when we work on your Google Business Profile at your request.',
+            f'<strong>Reviews Pro AI</strong>, our own review management service, if you choose to use it. It has its own {ext("https://www.reviewsproai.com/privacy-policy", "privacy policy")}.']) +
+        h2('4. Cookies and your privacy choices') +
+        p('The site stores your answer to the analytics banner in your browser so that it does not ask again. Gojiberry may use cookies or similar technologies, and only runs if you accept. You can change your answer at any time using the <a href="#privacy-choices" data-privacy-choices>Privacy choices</a> link at the bottom of every page.') +
+        h2('5. How long we keep it') +
+        p('We keep audit requests and enquiries for as long as we need them to deal with your request and any work that follows. We keep client and billing records for as long as the law requires. You can ask us to delete your information at any time.') +
+        h2('6. Your rights') +
+        p(f'Under UK data protection law you can ask to see the personal information we hold about you, and ask us to correct it, delete it or stop using it. To do so, email {MAIL}. If you are unhappy with how we have handled your information you can complain to the Information Commissioner\'s Office at {ext("https://ico.org.uk", "ico.org.uk")}.') +
+        h2('7. Children') +
+        p('Our services are for businesses. They are not intended for anyone under 13, and we do not knowingly collect information from children.') +
+        h2('8. Changes to this policy') +
+        p('We may update this policy. Changes will be posted on this page, and we may email clients about significant changes.') +
+        h2('9. Consent') +
+        p('By using this site and our services you agree to this policy. If you do not agree, please do not use them.')))
+
+PAGES['terms'] = dict(
+    title='Terms and Conditions | Own Search',
+    desc='The terms that apply to Own Search local SEO services: fees, cancellation, the 30-day guarantee, your responsibilities and liability.',
+    eyebrow='Last updated 2 December 2026', h1='Terms and Conditions',
+    lead='These terms apply when you use ownsearch.co.uk or buy services from Own Search.',
+    kind='Legal', legal=True, faqs=[],
+    body=lambda: (
+        p(f'Own Search is owned and operated by {COMPANY}. “We”, “us” and “our” mean CAG Software Ltd. You can contact us at {MAIL}.') +
+        h2('1. The service') +
+        p('Own Search provides local SEO services for UK businesses: a free video audit of your Google Business Profile, a one-off profile setup, ongoing monthly local SEO and local websites. The current services and prices are shown on the <a href="' + HOME_DC + '" data-to="pricing">pricing section</a> of this site.') +
+        h2('2. Fees, cancellation and refunds') +
+        ul(['The video audit is free and carries no obligation.',
+            'The monthly plan is billed on a recurring monthly basis. There is no minimum term. You can cancel at any time, and cancellation takes effect at the end of the current billing period.',
+            'The monthly plan has a 30-day money-back guarantee: if you are not happy in your first 30 days, tell us within that time and we will refund your first payment in full.',
+            'Apart from that guarantee, we do not offer refunds for part of a billing period, except where the law requires.',
+            'The price and payment terms for one-off work, such as the profile setup or a website, are agreed in writing before the work starts.']) +
+        h2('3. Results') +
+        p('We will carry out the work with reasonable care and skill. Search rankings are decided by Google and other platforms, so we cannot and do not guarantee any ranking, position or number of enquiries. Timescales on this site are estimates.') +
+        h2('4. Your responsibilities') +
+        ul(['Give us accurate information about your business and the access we need to do the work.',
+            'You keep ownership of your own accounts, including your domain, website and Google Business Profile. We hold delegated access only, and you can remove it at any time.',
+            "Do not ask us to create fake, incentivised or misleading reviews, to ask only customers you expect to be happy for reviews, or to break the rules of any third-party platform, including Google's. We may stop work for a client who does."]) +
+        h2('5. Third-party platforms') +
+        p('Our work depends on platforms such as Google. They have their own terms, and we are not responsible for their outages, suspensions or changes to their features, rules or policies.') +
+        h2('6. Reviews Pro AI') +
+        p(f'Reviews Pro AI is a separate service operated by the same company. If you use it, its own {ext("https://www.reviewsproai.com/tos", "terms of service")} apply to that use.') +
+        h2('7. Your information') +
+        p('We store the information needed to provide our services. Our <a href="privacy-policy.dc.html">Privacy Policy</a> explains how we handle it.') +
+        h2('8. This website') +
+        p('The guides and articles on this site are general information, not advice for your particular business, and we do not promise that they are complete or up to date.') +
+        h2('9. Disclaimer and liability') +
+        p('Our services and this site are provided “as is”. To the extent the law allows, we are not liable for indirect or consequential losses, including lost profit or lost business. Nothing in these terms limits any liability that cannot be limited by law.') +
+        h2('10. Governing law') +
+        p('These terms are governed by the laws of England and Wales.') +
+        h2('11. Changes to these terms') +
+        p('We may update these terms. We will tell clients about material changes by email.')))
+
+
 
 def nav():
     link = 'font-family:var(--font-heading);font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text)'
@@ -473,6 +556,9 @@ def nav():
             f'    {home_link("book", "Get my free video audit", "color:var(--color-bg);font-size:14px", "btn btn-primary")}\n'
             '  </div>\n</nav>\n')
 
+
+LEGAL_LINKS = ('<a href="privacy-policy.dc.html">Privacy</a> · <a href="terms.dc.html">Terms</a> · '
+               '<a href="#privacy-choices" data-privacy-choices>Privacy choices</a>')
 
 def guide_links(current=None, sep=' · '):
     return sep.join(f'<a href="{slug}.dc.html">{label}</a>' for slug, label in GUIDES if slug != current)
@@ -489,11 +575,18 @@ def footer(current=None):
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
             f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n'
-            f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")}</p>\n'
+            f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")} · {LEGAL_LINKS}</p>\n'
             '  </footer>\n</div>\n')
 
 
 def page_dc(slug, pg, helmet):
+    legal = pg.get('legal')
+    BUTTONS = '' if legal else f'''    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      {home_link("book", "Get my free video audit", "color:var(--color-bg)", "btn btn-primary")}
+      {home_link("pricing", "See prices", "color:var(--color-text)", "btn btn-secondary")}
+    </div>
+'''
+    TAIL = '' if legal else faq_block(pg["faqs"], pg.get("faq_title", "Common questions")) + f'      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated {pg.get("updated", "30 November 2026")}.</p>\n'
     crumbs = f'{home_link("", "Home", "color:inherit")} / {esc(pg["h1"].split(":")[0])}'
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -515,17 +608,12 @@ def page_dc(slug, pg, helmet):
     <span style="{EYEBROW};margin:0 0 18px">{esc(pg["eyebrow"])}</span>
     <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-0.02em;margin:0">{esc(pg["h1"])}</h1>
     <p style="font-size:19px;line-height:31px;margin:26px 0 0">{esc(pg["lead"])}</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
-      {home_link("book", "Get my free video audit", "color:var(--color-bg)", "btn btn-primary")}
-      {home_link("pricing", "See prices", "color:var(--color-text)", "btn btn-secondary")}
-    </div>
-  </header>
+{BUTTONS}  </header>
 </div>
 
 <div style="background:var(--band-white)">
   <article style="max-width:820px;margin:0 auto;padding:20px clamp(20px,5vw,72px) 72px">
-{pg["body"]()}{faq_block(pg["faqs"], pg.get("faq_title", "Common questions"))}      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated {pg.get("updated", "30 November 2026")}.</p>
-  </article>
+{pg["body"]()}{TAIL}  </article>
 </div>
 
 {footer(slug)}
@@ -548,8 +636,12 @@ def page_ld(slug, pg):
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": 1, "name": "Home", "item": URL},
                  {"@type": "ListItem", "position": 2, "name": pg['h1'], "item": url}]},
-             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pg['faqs']]}]
-    if pg['kind'] == 'Service':
+             ]
+    if pg['faqs']:
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pg['faqs']]})
+    if pg['kind'] == 'Legal':
+        graph.append({"@type": "WebPage", "name": pg['h1'], "url": url, "description": pg['desc'], "inLanguage": "en-GB", "publisher": {"@id": URL + "#business"}})
+    elif pg['kind'] == 'Service':
         graph.append({"@type": "Service", "name": pg['service'], "serviceType": pg['service'], "url": url, "description": pg['desc'],
                       "provider": {"@id": URL + "#business"}, "areaServed": {"@type": "Country", "name": "United Kingdom"}})
     else:
@@ -587,6 +679,8 @@ def build_home(home):
         home = one(home, '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between">\n',
                    '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between">\n'
                    f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n')
+    if 'data-privacy-choices' not in home:
+        home = one(home, 'included with every package · Privacy · Terms</span>', 'included with every package · ' + LEGAL_LINKS + '</span>')
     if 'componentDidMount' not in home:
         home = one(home, '  get page() {', '''  componentDidMount() {
     const id = (window.location.hash || "").slice(1);
@@ -607,8 +701,8 @@ def main(home_path, design_dir, repo_dir):
     # home page of the site keeps the head built earlier; only the body comes from the design
     old_index = open(f'{repo_dir}/index.html').read()
     old_head = old_index[old_index.index(VIEWPORT) + len(VIEWPORT):old_index.index('<script src="./support.js">')]
-    if 'os-consent' not in old_head:
-        old_head = one(old_head, RES, CONSENT + RES)
+    old_head = re.sub(r"<script>\n\(function\(\)\{\n  var KEY='os-consent'.*?</script>\n", '', old_head, flags=re.S)
+    old_head = one(old_head, RES, CONSENT + RES)
     open(f'{repo_dir}/index.html', 'w').write(to_site(one(home, VIEWPORT, VIEWPORT + old_head)))
 
     urls = [URL]

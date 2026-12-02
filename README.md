@@ -24,6 +24,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 
 - `index.html` — the page (both the Home and Free video audit views)
 - `seo-for-tradesmen.html`, `google-business-profile-optimisation.html`, `free-local-seo-audit.html`, `how-to-rank-higher-on-google-maps.html`, `local-seo-cost.html`, `best-value-local-seo-services.html`, `google-my-business-is-now-google-business-profile.html` — guide and blog pages, served without the `.html` (e.g. `/local-seo-cost`)
+- `privacy-policy.html`, `terms.html` — legal pages
 - `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers
 - `CNAME` — the custom domain
 - `tools/sitegen.py` — builds the guide pages and site head tags from the design's home page

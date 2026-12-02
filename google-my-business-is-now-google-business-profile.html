@@ -30,7 +30,8 @@
     window.GojiberryVisitors.init();
   }
   function banner(){
-    var b=document.createElement('div');
+    if(document.getElementById('os-consent-banner'))return;
+    var b=document.createElement('div');b.id='os-consent-banner';
     b.setAttribute('role','region');b.setAttribute('aria-label','Visitor analytics consent');
     b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:#fff;color:#201e1d;border:2px solid #201e1d;padding:16px 18px;font:15px/22px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)';
     var p=document.createElement('p');p.style.cssText='margin:0 0 12px';
@@ -40,9 +41,10 @@
       x.onclick=function(){fn();b.remove()};return x}
     b.appendChild(p);
     b.appendChild(btn('Accept',true,function(){set('yes');start()}));
-    b.appendChild(btn('Decline',false,function(){set('no')}));
+    b.appendChild(btn('Decline',false,function(){set('no');if(window.__osTracking)location.reload()}));
     document.body.appendChild(b);
   }
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-privacy-choices]');if(t){e.preventDefault();banner()}});
   var c=get();
   if(c==='yes')start();
   else if(c!=='no'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();}
@@ -220,7 +222,7 @@ a:hover{color:var(--color-accent-700)}
 <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">
   <footer style="padding:48px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent)">
     <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> <a href="seo-for-tradesmen">SEO for tradesmen</a> · <a href="google-business-profile-optimisation">Google Business Profile optimisation</a> · <a href="free-local-seo-audit">Free local SEO audit</a> · <a href="how-to-rank-higher-on-google-maps">How to rank higher on Google Maps</a> · <a href="local-seo-cost">How much local SEO costs</a> · <a href="best-value-local-seo-services">Best-value local SEO services</a></p>
-    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · <a href="tel:+447424059650">07424 059650</a> · <a href="./">Home</a></p>
+    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · <a href="tel:+447424059650">07424 059650</a> · <a href="./">Home</a> · <a href="privacy-policy">Privacy</a> · <a href="terms">Terms</a> · <a href="#privacy-choices" data-privacy-choices>Privacy choices</a></p>
   </footer>
 </div>
 
