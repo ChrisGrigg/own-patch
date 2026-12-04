@@ -8,7 +8,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 TEL = '<a href="tel:+447424059650"'
-TODAY = '2026-12-01'
+TODAY = '2026-12-04'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -23,6 +23,7 @@ CHRIS = {"@type": "Person", "@id": URL + "#chris", "name": "Chris Grigg",
 
 GUIDES = [  # slug, short label
     ('seo-for-tradesmen', 'SEO for tradesmen'),
+    ('seo-for-plumbers', 'SEO for plumbers'),
     ('google-business-profile-optimisation', 'Google Business Profile optimisation'),
     ('free-local-seo-audit', 'Free local SEO audit'),
     ('how-to-rank-higher-on-google-maps', 'How to rank higher on Google Maps'),
@@ -161,6 +162,78 @@ PAGES['seo-for-tradesmen'] = dict(
           ('How long does SEO take for a trade business?', 'Allow around three months to see the full benefit. Fixes to your profile tend to show first, and reviews and website pages build up over the following months.'),
           ('Is SEO better than paying for leads?', 'They work differently. Lead sites and directories charge for each lead or a membership, and the customer often sees other trades alongside you. Calls from Google Maps come to you directly and do not carry a cost per lead. Many trades use both.')])
 
+PAGES['seo-for-plumbers'] = dict(
+    title='SEO for Plumbers: How UK Plumbers Get More Google Maps Calls | Own Search',
+    desc='SEO for plumbers in the UK: improve your Google Business Profile, reviews, service pages and local rankings to generate more qualified Map Pack calls.',
+    eyebrow='Local SEO for plumbers', h1='SEO for plumbers: how to get more Google Maps calls',
+    lead='SEO for plumbers is the work of making a plumbing business easier for Google and nearby customers to understand. It starts with accurate profile information, genuine reviews, clear service pages and a way to measure calls rather than only rankings.',
+    kind='Article', date='2026-12-04', updated='4 December 2026',
+    body=lambda: (
+        h2('What Google needs to understand') +
+        p('Google needs clear evidence that the business performs the advertised work, covers the stated area, is available when it says it is and receives recent customer feedback. Your profile and website should tell the same story.') +
+        p('Before spending on new content or directory listings, check for mismatches. A profile set to “plumbing” but a website only for bathroom installations creates mixed signals. Outdated hours or an address that does not match other listings can also create confusion.') +
+        h2('1. Choose the primary plumbing category carefully') +
+        p('For most plumbing businesses, the primary Google Business Profile category is <strong>Plumber</strong>. Add secondary categories only for real services, such as Emergency Plumber, Drainage Service, Boiler Repair Service or Water Damage Restoration Service.') +
+        p('Do not add categories simply to appear for every possible search. Reinforce the category with a complete service list and real pages on the website. A category helps establish relevance; it does not guarantee a ranking.') +
+        h2('2. Complete the profile around customer decisions') +
+        ul(['<strong>Opening and emergency hours:</strong> keep them accurate and update them for holidays.',
+            '<strong>Service area:</strong> list only the towns and postcode areas you genuinely cover.',
+            '<strong>Services:</strong> describe real jobs, such as leak repair, blocked drains, boiler diagnostics and radiator repairs.',
+            '<strong>Photos:</strong> use real vehicles, team members and completed work instead of repeated stock images.',
+            '<strong>Contact details:</strong> use one clear customer-facing number and a working website link.']) +
+        p('The goal is not to fill every field with keywords. It is to give a customer enough evidence to choose the business confidently.') +
+        h2('3. Give emergency and planned work separate answers') +
+        p('Emergency searches usually ask whether the plumber can arrive today, whether they cover the postcode and what happens next. A planned bathroom or boiler job asks about scope, qualifications, process and cost.') +
+        table(['Search need', 'What the page should answer', 'Best page'],
+              [['Emergency plumber near me', 'Availability, postcode coverage, call-out process', 'Emergency plumbing page'],
+               ['Blocked drain', 'Common causes, likely action, when to call', 'Drain unblocking page'],
+               ['Boiler repair', 'Diagnosis, repair or replacement, qualification', 'Boiler or heating repair page'],
+               ['Bathroom plumbing', 'Scope, process, estimate and timeframe', 'Bathroom plumbing page']]) +
+        p('A general services page may cover several jobs in a sentence, but it rarely answers these questions as clearly as a focused page. Build useful service pages first, rather than publishing dozens of thin town pages.') +
+        h2('4. Build town pages only when they are genuinely useful') +
+        p('A location page should explain the services available in that area, the postcode coverage and the useful local details a customer needs. It should not be a repeated generic paragraph with only the town name changed.') +
+        p('If a plumber has limited service-area coverage, a clear coverage section on the homepage and main service pages may be enough. If the business has real references or experience in several towns, dedicated pages can support local relevance.') +
+        h2('5. Use a consistent review process') +
+        p('Recent, genuine reviews support prominence and help customers make a decision. Request feedback after real jobs, ask all suitable customers in the same way and give them a simple route to leave their own review.') +
+        p('Do not offer incentives for positive reviews, filter out unhappy customers or create fake feedback. A review system should make honest requesting faster, not turn artificial reviews into customer evidence.') +
+        p('A good process asks at a sensible time, leaves the review wording to the customer and replies to relevant positive or negative feedback promptly.') +
+        h2('6. Keep business details consistent') +
+        p('Use one accurate record of the business name, customer-facing name, phone number, website, address or service area and opening hours. Then check Google, the website, social profiles, Yell, Checkatrade and trade-association listings.') +
+        p('Prioritise the listings with the most customer exposure and strongest authority. Bulk directory submissions can create new conflicts rather than fix the original ones.') +
+        h2('7. Add local trust signals that are true') +
+        ul(['Qualifications and professional memberships',
+            'Insurance or public-liability information',
+            'Gas Safe registration where relevant',
+            'Real work and vehicle photos',
+            'Verifiable service-area and operating details',
+            'Helpful replies to customer reviews']) +
+        p('Do not imply qualifications or memberships that the business does not hold. Trust is more useful than empty phrases such as “the number one local plumber”.') +
+        h2('8. Measure calls and qualified enquiries') +
+        p('A ranking screenshot is not enough to prove business value. Measure calls, missed calls, direction requests, form submissions, emergency enquiries and jobs booked.') +
+        p('Keep a baseline before work begins: current Map Pack positions from several points across the service area, review volume and recency, profile interaction counts, calls and qualified website enquiries. Compare trends over time rather than reacting to one-day changes.') +
+        h2('The right order of work') +
+        steps(['Fix profile and information conflicts',
+               'Choose honest categories and services',
+               'Create the strongest service pages',
+               'Add useful location detail',
+               'Build a compliant review process',
+               'Correct priority listings',
+               'Measure qualified calls']) +
+        p('This avoids the common mistake of publishing many thin town pages while the profile still has the wrong category, incomplete services or no consistent review process.') +
+        h2('How long does SEO take for plumbers?') +
+        p('Profile edits can be processed quickly, but meaningful local results often take several months. Competition, location, review activity, website quality and the current state of the profile all affect the outcome. No responsible provider can promise a guaranteed Map Pack position.') +
+        h2('Do plumbers need a website for local SEO?') +
+        p('A verified Google Business Profile can appear without a large website, but the website gives Google and customers room to understand services, areas, qualifications and operating processes. It is usually useful for a plumber covering several services or towns.') +
+        h2('Is SEO better than Google Ads for plumbers?') +
+        p('They solve different problems. Ads can create calls while the campaign is running. Local SEO takes longer to build but can create durable Map and organic visibility. Many plumbing businesses use both according to season, urgency and budget.') +
+        h2('Where to start') +
+        p(f'The free <a href="free-local-seo-audit.dc.html">local SEO audit</a> can show whether category selection, reviews, service pages or listing data is holding the profile back. It gives a specific order of work without requiring a purchase first.')),
+        faqs=[
+            ('How long does SEO take for a plumber?', 'Allow around three months for meaningful movement, but this varies with competition, location and the state of the current profile.'),
+            ('How many reviews does a plumber need?', 'There is no universal number. Compare relevant competitors and build a steady flow of genuine reviews rather than manufacturing a sudden increase.'),
+            ('Can SEO guarantee an emergency plumber ranking?', 'No. Search location and Google’s algorithm affect visibility. SEO can improve relevance and prominence, but it cannot guarantee a position.'),
+            ('Do Google Ads and local SEO compete?', 'No. Ads can bring immediate paid calls while SEO builds organic and Map Pack visibility over time.')
+        ])
 PAGES['google-business-profile-optimisation'] = dict(
     title='Google Business Profile Optimisation UK | Own Search',
     desc='Google Business Profile optimisation for UK small businesses: categories, services, service area, photos and listings fixed once, properly. £495 one-off.',
