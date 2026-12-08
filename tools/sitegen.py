@@ -8,7 +8,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 TEL = '<a href="tel:+447424059650"'
-TODAY = '2026-12-04'
+TODAY = '2026-12-08'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -30,6 +30,10 @@ GUIDES = [  # slug, short label
     ('local-seo-cost', 'How much local SEO costs'),
     ('best-value-local-seo-services', 'Best-value local SEO services'),
     ('google-my-business-is-now-google-business-profile', 'Google My Business is now Google Business Profile'),
+]
+
+TOOLS = [  # slug, short label
+    ('google-review-calculator', 'Google review calculator'),
 ]
 
 # Visitor tracking (Gojiberry and Microsoft Clarity) loads only after the visitor accepts the banner.
@@ -306,7 +310,7 @@ PAGES['how-to-rank-higher-on-google-maps'] = dict(
         ul(['<strong>Claim and verify your profile.</strong> An unverified profile will not rank. Check there is only one for your business.',
             '<strong>Choose the right primary category.</strong> Pick the most specific category that matches your main service, and add secondary categories for the rest.',
             '<strong>Complete every section.</strong> Services, service area or address, opening hours, description, and photos of real work.',
-            '<strong>Ask every customer for a review.</strong> New reviews, arriving regularly, count for more than a large number of old ones. Reply to them.',
+            '<strong>Ask every customer for a review.</strong> New reviews, arriving regularly, count for more than a large number of old ones. Reply to them. The <a href="google-review-calculator.dc.html">Google review calculator</a> shows how many you need to lift your rating.',
             '<strong>Give each service and town its own page</strong> on your website, with real detail and prices. If customers come to you, make a page for each thing you sell.',
             '<strong>Make your details match everywhere.</strong> Name, address and phone number should be identical on Google, Bing, Yell, Facebook and your website.',
             '<strong>Keep it active.</strong> Add photos and posts, answer questions, and correct anything Google or the public changes.'], ordered=True) +
@@ -539,6 +543,177 @@ PAGES['google-my-business-is-now-google-business-profile'] = dict(
           ('Do I need to pay for help with my profile?', 'No, you can claim, verify and manage your profile yourself for free. If you would like a prioritised list of fixes, our free personalised video audit comes with no contract or lock-in.')])
 
 
+CALC_LABEL = f'display:block;font-size:13px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 75%,transparent);margin:0 0 8px'
+CALC_INPUT = 'min-height:44px;font-size:17px;background:var(--band-white)'
+CALC_HINT = f'display:block;font-size:13px;line-height:20px;margin:6px 0 0;color:{MUTED}'
+CALC_TARGETS = ['4.5', '4.6', '4.7', '4.8', '4.9', '5.0']
+CALC_FACT = 'border-top:1px solid var(--color-divider);padding:14px 0'
+CALC_FACT_LABEL = f'display:block;font-size:13px;line-height:20px;color:{MUTED}'
+CALC_FACT_VALUE = 'display:block;font-family:var(--font-heading);font-weight:800;font-size:16px;line-height:24px'
+
+
+def review_calculator():
+    """The calculator itself. Bindings ({{ ... }}) are filled by CALC_SCRIPT."""
+    opts = ''.join(f'              <label class="seg-opt" style="font-size:15px;padding:10px 12px"><input type="radio" name="rc-target" checked="{{{{ tg{i} }}}}" onChange="{{{{ pk{i} }}}}" style="position:absolute;opacity:0" />{t}</label>\n'
+                   for i, t in enumerate(CALC_TARGETS))
+    return f'''      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px clamp(24px,5vw,56px);align-items:start;margin:36px 0 12px">
+        <div style="display:grid;gap:24px">
+          <div>
+            <label for="rc-rating" style="{CALC_LABEL}">Your Google rating now</label>
+            <input id="rc-rating" class="input" type="text" inputmode="decimal" autocomplete="off" value="{{{{ rating }}}}" onChange="{{{{ setRating }}}}" style="{CALC_INPUT}" />
+            <span style="{CALC_HINT}">Between 1.0 and 5.0, as it shows on your profile</span>
+          </div>
+          <div>
+            <label for="rc-count" style="{CALC_LABEL}">Number of reviews</label>
+            <input id="rc-count" class="input" type="text" inputmode="numeric" autocomplete="off" value="{{{{ count }}}}" onChange="{{{{ setCount }}}}" style="{CALC_INPUT}" />
+            <span style="{CALC_HINT}">The figure in brackets next to your stars</span>
+          </div>
+          <div>
+            <span id="rc-target-label" style="{CALC_LABEL}">Rating you want to show</span>
+            <div class="seg" role="radiogroup" aria-labelledby="rc-target-label" style="background:var(--band-white)">
+{opts}            </div>
+          </div>
+          <div>
+            <label for="rc-pace" style="{CALC_LABEL}">New reviews you get each month</label>
+            <input id="rc-pace" class="input" type="text" inputmode="numeric" autocomplete="off" value="{{{{ pace }}}}" onChange="{{{{ setPace }}}}" style="{CALC_INPUT}" />
+            <span style="{CALC_HINT}">A rough guess is fine. Leave it blank to skip.</span>
+          </div>
+        </div>
+        <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px 26px 26px">
+          <sc-if value="{{{{ showNeed }}}}" hint-placeholder-val="{{{{ true }}}}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--color-accent);margin:0">{{{{ needed }}}}</p>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:12px 0 0">{{{{ needLine }}}}</p>
+            <p style="font-size:15.5px;line-height:26px;margin:12px 0 0;color:{BODY}">{{{{ rangeLine }}}}</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{{{ showDone }}}}" hint-placeholder-val="{{{{ false }}}}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:0">{{{{ doneLine }}}}</p>
+            <p style="font-size:15.5px;line-height:26px;margin:12px 0 0;color:{BODY}">Try a higher target. Your rating is only one part of it: how many reviews you have and how recent they are matter too.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{{{ showError }}}}" hint-placeholder-val="{{{{ false }}}}">
+          <p style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:0">{{{{ errorLine }}}}</p>
+          </sc-if>
+          <div style="margin-top:22px;border-bottom:1px solid var(--color-divider)">
+            <sc-if value="{{{{ showPace }}}}" hint-placeholder-val="{{{{ true }}}}">
+            <div>
+              <div style="{CALC_FACT}"><span style="{CALC_FACT_LABEL}">{{{{ paceLabel }}}}</span><span style="{CALC_FACT_VALUE}">{{{{ paceValue }}}}</span></div>
+              <div style="{CALC_FACT}"><span style="{CALC_FACT_LABEL}">At double that pace</span><span style="{CALC_FACT_VALUE}">{{{{ doubleValue }}}}</span></div>
+            </div>
+            </sc-if>
+            <sc-if value="{{{{ showUndo }}}}" hint-placeholder-val="{{{{ true }}}}">
+            <div style="{CALC_FACT}"><span style="{CALC_FACT_LABEL}">What one 1-star review costs you</span><span style="{CALC_FACT_VALUE}">{{{{ undoValue }}}}</span></div>
+            </sc-if>
+          </div>
+          <p style="font-size:15.5px;line-height:26px;margin:22px 0 16px;color:{BODY}">Want to see how your reviews compare with the businesses ranking above you? The free video audit shows the gap and what to fix first.</p>
+          {home_link("book", "Get my free video audit", "color:var(--color-bg);min-height:44px", "btn btn-primary")}
+        </div>
+      </div>
+'''
+
+
+# Logic for the calculator page. Google shows the average to one decimal place, so a target of
+# 4.8 is met at a true average of 4.75; the rating typed in is itself rounded, hence the range.
+CALC_SCRIPT = '''class Component extends DCLogic {
+  state = { rating: "4.3", count: "38", target: 3, pace: "2" };
+
+  renderVals() {
+    const TARGETS = [4.5, 4.6, 4.7, 4.8, 4.9, 5.0];
+    const num = (n) => n.toLocaleString("en-GB");
+    const plural = (n, word) => num(n) + " " + word + (n === 1 ? "" : "s");
+    const clamp = (x) => Math.min(5, Math.max(1, x));
+    // New 5-star reviews needed to lift a true average across n reviews to the threshold.
+    const need = (avg, n, threshold) => {
+      const a = Math.round(avg * 1000), t = Math.round(threshold * 1000);
+      return a >= t ? 0 : Math.ceil((n * (t - a)) / (5000 - t) - 1e-9);
+    };
+    const duration = (months) => {
+      if (months <= 1) return "About a month";
+      if (months < 12) return "About " + months + " months";
+      const y = Math.floor(months / 12), m = months % 12;
+      return "About " + plural(y, "year") + (m ? " and " + plural(m, "month") : "");
+    };
+
+    const target = TARGETS[this.state.target];
+    const rawRating = parseFloat(this.state.rating), count = parseInt(this.state.count, 10), pace = parseFloat(this.state.pace);
+    const vals = {
+      rating: this.state.rating, count: this.state.count, pace: this.state.pace,
+      setRating: (e) => this.setState({ rating: e.target.value }),
+      setCount: (e) => this.setState({ count: e.target.value }),
+      setPace: (e) => this.setState({ pace: e.target.value }),
+      showNeed: false, showDone: false, showError: false, showPace: false, showUndo: false,
+      needed: "", needLine: "", rangeLine: "", doneLine: "", errorLine: "", paceLabel: "", paceValue: "", doubleValue: "", undoValue: ""
+    };
+    TARGETS.forEach((t, i) => {
+      vals["tg" + i] = this.state.target === i;
+      vals["pk" + i] = () => this.setState({ target: i });
+    });
+
+    if (!(rawRating >= 1 && rawRating <= 5)) {
+      vals.showError = true;
+      vals.errorLine = "Enter your rating as a number between 1.0 and 5.0.";
+      return vals;
+    }
+    if (!(count >= 1)) {
+      vals.showError = true;
+      vals.errorLine = "Enter how many reviews you have. It needs to be at least 1.";
+      return vals;
+    }
+
+    const rating = Math.round(rawRating * 10) / 10;
+    const threshold = target - 0.05;
+    const likely = need(rating, count, threshold);
+    const best = need(clamp(rating + 0.049), count, threshold);
+    const worst = need(clamp(rating - 0.05), count, threshold);
+
+    if (rating >= target) {
+      vals.showDone = true;
+      vals.doneLine = "You already show " + rating.toFixed(1) + ", which meets a target of " + target.toFixed(1) + ".";
+    } else {
+      vals.showNeed = true;
+      vals.needed = num(likely);
+      vals.needLine = "more 5-star review" + (likely === 1 ? "" : "s") + " to show " + target.toFixed(1);
+      vals.rangeLine = best === worst
+        ? "That takes you from " + plural(count, "review") + " to " + num(count + likely) + "."
+        : "It could be anywhere from " + num(best) + " to " + num(worst) + ". Google only shows your rating to one decimal place, so the exact number depends on your true average.";
+      if (pace > 0) {
+        vals.showPace = true;
+        vals.paceLabel = "At " + plural(pace, "new review") + " a month";
+        vals.paceValue = duration(Math.ceil(likely / pace));
+        vals.doubleValue = duration(Math.ceil(likely / (pace * 2)));
+      }
+    }
+    if (rating < 5) {
+      vals.showUndo = true;
+      vals.undoValue = plural(Math.ceil((rating - 1) / (5 - rating) - 1e-9), "more 5-star review") + " to get your average back to where it is now";
+    }
+    return vals;
+  }
+}'''
+
+PAGES['google-review-calculator'] = dict(
+    title='Google Review Calculator: 5-Star Reviews Needed | Own Search',
+    desc='Free Google review calculator. Enter your rating and review count to see how many 5-star reviews you need to show 4.8, 4.9 or 5.0. No email needed.',
+    eyebrow='Free tool · no email needed', h1='Google review calculator: how many 5-star reviews do you need?',
+    lead='Type in your Google rating and review count as they show on your profile, then pick the rating you want customers to see. The calculator works out how many new 5-star reviews it takes to get there.',
+    kind='Tool', tool='Google review calculator', date='2026-12-08', updated='8 December 2026',
+    buttons=False, script=CALC_SCRIPT,
+    body=lambda: (
+        review_calculator() +
+        h2('How the calculator works') +
+        p(f'Google says a {ext("https://support.google.com/business/answer/4801187", "review score")} is the average of all the ratings published on Google for a business, and profiles show it to one decimal place. Google does not publish how it rounds, so the calculator assumes ordinary rounding: a true average of 4.75 or more shows as 4.8. Treat the result as a close estimate.') +
+        p('The rating you see now is rounded as well. A profile showing 4.3 could be anywhere from 4.25 to just under 4.35, which is why you get a range as well as a single number. Every new review is assumed to be 5 stars. If some are lower, you will need more.') +
+        h2('What the number does not tell you') +
+        p('A better rating helps customers choose you, but it is not the only thing that counts. New reviews arriving regularly matter as well as the average, and so do your category, your profile and your website. <a href="how-to-rank-higher-on-google-maps.dc.html">How to rank higher on Google Maps</a> covers the rest, in order.') +
+        p('Do not buy reviews, and do not ask only your happiest customers. Both break Google\'s rules and can get reviews removed or a profile suspended. Ask every customer, and reply to the reviews you get.')),
+    faqs=[('How many 5-star reviews does it take to cancel out a 1-star review?', 'It depends on your average. At 4.5 it takes seven 5-star reviews to bring the average back to where it was. At 4.8 it takes nineteen. The higher your rating, the more one bad review costs.'),
+          ('How does Google work out your star rating?', 'Google says the review score is the average of all the ratings published on Google for the business. Profiles show that average to one decimal place.'),
+          ('Why has my rating not changed after a new review?', 'Google says it can take up to two weeks for the review score to update after someone leaves a new review.'),
+          ('Can I ask only happy customers for a review?', 'No. Google does not allow businesses to discourage negative reviews or to ask only the customers they expect to be positive. Ask every customer.')])
+
+
 COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'
 MAIL = '<a href="mailto:hello@ownsearch.co.uk">hello@ownsearch.co.uk</a>'
 
@@ -640,7 +815,19 @@ def guide_links(current=None, sep=' · '):
     return sep.join(f'<a href="{slug}.dc.html">{label}</a>' for slug, label in GUIDES if slug != current)
 
 
+def tool_links(current=None, sep=' · '):
+    return sep.join(f'<a href="{slug}.dc.html">{label}</a>' for slug, label in TOOLS if slug != current)
+
+
+def tools_line(current=None):
+    """'Free tools:' footer text, or nothing when the current page is the only tool."""
+    links = tool_links(current)
+    return f'<strong style="color:var(--color-text)">Free tools:</strong> {links}' if links else ''
+
+
 def footer(current=None):
+    tools = tools_line(current)
+    tools = f'    <p style="margin:0 0 8px">{tools}</p>\n' if tools else ''
     return ('<section style="background:var(--color-accent);color:var(--color-bg)">\n'
             '  <div style="max-width:1200px;margin:0 auto;padding:72px clamp(20px,5vw,72px)">\n'
             '    <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-0.015em;margin:0">One trade, one town. Yours is still open.</p>\n'
@@ -650,20 +837,21 @@ def footer(current=None):
             '    </div>\n  </div>\n</section>\n\n'
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
-            f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n'
+            f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n{tools}'
             f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")} · {LEGAL_LINKS}</p>\n'
             '  </footer>\n</div>\n')
 
 
 def page_dc(slug, pg, helmet):
     legal = pg.get('legal')
-    BUTTONS = '' if legal else f'''    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+    BUTTONS = '' if legal or not pg.get('buttons', True) else f'''    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
       {home_link("book", "Get my free video audit", "color:var(--color-bg)", "btn btn-primary")}
       {home_link("pricing", "See prices", "color:var(--color-text)", "btn btn-secondary")}
     </div>
 '''
     TAIL = '' if legal else faq_block(pg["faqs"], pg.get("faq_title", "Common questions")) + f'      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated {pg.get("updated", "30 November 2026")}.</p>\n'
     crumbs = f'{home_link("", "Home", "color:inherit")} / {esc(pg["h1"].split(":")[0])}'
+    script = pg.get('script') or 'class Component extends DCLogic {\n  renderVals() { return {}; }\n}'
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -697,9 +885,7 @@ def page_dc(slug, pg, helmet):
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{}}'>
-class Component extends DCLogic {{
-  renderVals() {{ return {{}}; }}
-}}
+{script}
 </script>
 </body>
 </html>
@@ -717,6 +903,11 @@ def page_ld(slug, pg):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pg['faqs']]})
     if pg['kind'] == 'Legal':
         graph.append({"@type": "WebPage", "name": pg['h1'], "url": url, "description": pg['desc'], "inLanguage": "en-GB", "publisher": {"@id": URL + "#business"}})
+    elif pg['kind'] == 'Tool':
+        graph.append({"@type": "WebApplication", "name": pg['tool'], "url": url, "description": pg['desc'], "inLanguage": "en-GB",
+                      "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
+                      "author": {"@id": URL + "#chris"}, "publisher": {"@id": URL + "#business"}})
     elif pg['kind'] == 'Service':
         graph.append({"@type": "Service", "name": pg['service'], "serviceType": pg['service'], "url": url, "description": pg['desc'],
                       "provider": {"@id": URL + "#business"}, "areaServed": {"@type": "Country", "name": "United Kingdom"}})
@@ -750,7 +941,8 @@ def one(s, old, new):
 
 def build_home(home):
     """Home-page changes that belong in the design: guide links and opening at a #section."""
-    home = re.sub(r'    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n', f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n', home, flags=re.S)
+    home = re.sub(r'    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n(    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n)?',
+                  f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n    <span style="flex:1 0 100%">{tools_line()}</span>\n', home, flags=re.S)
     if 'Guides:' not in home:
         home = one(home, '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between">\n',
                    '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between">\n'
