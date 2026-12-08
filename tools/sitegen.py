@@ -34,6 +34,7 @@ GUIDES = [  # slug, short label
 
 TOOLS = [  # slug, short label
     ('google-review-calculator', 'Google review calculator'),
+    ('google-business-profile-suspended', 'Suspended profile checklist'),
 ]
 
 # Visitor tracking (Gojiberry and Microsoft Clarity) loads only after the visitor accepts the banner.
@@ -707,11 +708,237 @@ PAGES['google-review-calculator'] = dict(
         p('The rating you see now is rounded as well. A profile showing 4.3 could be anywhere from 4.25 to just under 4.35, which is why you get a range as well as a single number. Every new review is assumed to be 5 stars. If some are lower, you will need more.') +
         h2('What the number does not tell you') +
         p('A better rating helps customers choose you, but it is not the only thing that counts. New reviews arriving regularly matter as well as the average, and so do your category, your profile and your website. <a href="how-to-rank-higher-on-google-maps.dc.html">How to rank higher on Google Maps</a> covers the rest, in order.') +
-        p('Do not buy reviews, and do not ask only your happiest customers. Both break Google\'s rules and can get reviews removed or a profile suspended. Ask every customer, and reply to the reviews you get.')),
+        p('Do not buy reviews, and do not ask only your happiest customers. Both break Google\'s rules and can get reviews removed or a <a href="google-business-profile-suspended.dc.html">profile suspended</a>. Ask every customer, and reply to the reviews you get.')),
     faqs=[('How many 5-star reviews does it take to cancel out a 1-star review?', 'It depends on your average. At 4.5 it takes seven 5-star reviews to bring the average back to where it was. At 4.8 it takes nineteen. The higher your rating, the more one bad review costs.'),
           ('How does Google work out your star rating?', 'Google says the review score is the average of all the ratings published on Google for the business. Profiles show that average to one decimal place.'),
           ('Why has my rating not changed after a new review?', 'Google says it can take up to two weeks for the review score to update after someone leaves a new review.'),
           ('Can I ask only happy customers for a review?', 'No. Google does not allow businesses to discourage negative reviews or to ask only the customers they expect to be positive. Ask every customer.')])
+
+
+SUSP_ITEMS = [  # what is true of the profile, detail, the fix, proof to gather
+    ('The name on your profile has extra words in it',
+     'A town, a service or a slogan added to the real business name, such as “Whitfield Heating Boiler Repair Stroud”.',
+     'Change it to the name you really trade under. Google says the name should match the one on your shopfront, website and stationery.',
+     'A photo of your signage or van, and a registration or tax document showing the same name.'),
+    ('The address is a virtual office, PO box or mailbox',
+     'Somewhere you receive post but do not work from.',
+     'Google does not accept these. Use the address you really work from. If you travel to your customers, set the profile up as a service-area business.',
+     'A utility bill or business document showing the real address.'),
+    ('You work at your customers’ premises and your home address is showing',
+     'Most trades: plumbers, electricians, roofers and mobile services.',
+     'Hide the address and set a service area. Google says a business that travels to its customers should not show its address.',
+     'A registration or tax document for the business, and photos of your van, tools or recent jobs.'),
+    ('You are based in a shared or co-working office',
+     'A desk or a room in a building used by other businesses.',
+     'Google only allows this if you have clear signage, see customers there during your opening hours and have your own staff there in those hours. If that is not you, list as a service-area business.',
+     'Photos of your signage at the building, and a lease or licence agreement in the business name.'),
+    ('There is more than one profile for the business',
+     'An old listing, a second one at the same address, or one a past employee set up.',
+     'Google allows one profile per business. Decide which is the real one and have the others removed.',
+     'Registration and address documents for the profile you are keeping.'),
+    ('Your service area is very wide',
+     'Whole counties or regions you rarely travel to.',
+     'Google says a service area should not stretch more than about two hours’ drive from where you are based. Cut it back to the towns you really cover.',
+     'Nothing extra. Fix the area before you appeal.'),
+    ('You changed the name, address, phone number or category shortly before the suspension',
+     'Including a move to new premises.',
+     'Local SEO specialists report that edits to these core details can trigger a review. Check the new details are right and match your website.',
+     'Something dated that shows the new details, such as a utility bill or lease at the new address.'),
+    ('Someone outside the business manages the profile',
+     'An agency, a web designer or a past employee.',
+     'Specialists report that a problem with a manager’s Google account can take down the profiles it manages. Check who has access, and ask whether their account has been restricted.',
+     'Nothing extra, but appeal from the Google account that owns the profile.'),
+]
+
+SUSP_TICK = '''        <button type="button" aria-pressed="{{ @K@.on }}" onClick="{{ @K@.toggle }}" style="width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;align-items:start;text-align:left;background:transparent;border:0;border-top:1px solid var(--color-divider);padding:20px 0;cursor:pointer;font-family:var(--font-body);color:var(--color-text)" style-hover="background:color-mix(in srgb, var(--color-text) 4%, transparent)">
+          <span style="width:22px;height:22px;flex:none;border:2px solid var(--color-divider);display:grid;place-items:center;background:{{ @K@.bg }};border-color:{{ @K@.border }}"><span style="display:block;width:6px;height:11px;margin-top:-3px;border-style:solid;border-color:{{ @K@.fg }};border-width:0 2.5px 2.5px 0;transform:rotate(45deg)"></span></span>
+          <span>
+            <span style="display:block;font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;letter-spacing:-0.01em">@TITLE@</span>
+            <span style="display:block;font-size:14px;line-height:24px;margin-top:6px;color:@MUTED@">@DETAIL@</span>
+          </span>
+        </button>
+'''
+
+SUSP_FIX = '''          <sc-if value="{{ @K@.on }}" hint-placeholder-val="{{ false }}">
+          <div style="border-top:1px solid var(--color-divider);padding:18px 0">
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:25px;letter-spacing:-0.01em;margin:0">@TITLE@</p>
+            <p style="font-size:15.5px;line-height:26px;margin:8px 0 0;color:@BODY@"><strong>Fix:</strong> @FIX@</p>
+            <p style="font-size:15.5px;line-height:26px;margin:6px 0 0;color:@BODY@"><strong>Proof to gather:</strong> @PROOF@</p>
+          </div>
+          </sc-if>
+'''
+
+
+SUSP_REASONS = ['Deceptive content', 'Suspicious activity', 'Quality issues', 'Something else or not sure']
+
+# Help request form under the checklist. Posts to the same Formspree form as the audit request.
+SUSP_FORM = '''      <div id="help" style="border:2px solid var(--color-divider);padding:28px clamp(20px,4vw,32px) 30px;margin:28px 0 12px">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div role="status">
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 14px">Got it. I will email you back.</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0;color:@BODY@">Thanks. I have your details and what you ticked. Hold off appealing until you hear from me if you can.</p>
+          <p style="font-size:15px;line-height:24px;margin:16px 0 0">Anything to add? Ring Chris on <a href="tel:+447424059650" style="font-weight:600;white-space:nowrap">07424 059650</a>.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 12px">Want help getting your profile back?</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 24px;color:@BODY@">Send me your details and I will look at your profile and email you what I would fix before you appeal. What you ticked above is sent with the form.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+            <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Dan Whitfield" value="{{ fName }}" onChange="{{ setName }}" /></label>
+            <label class="field"><span>Your email</span><input class="input" type="email" name="email" autocomplete="email" placeholder="dan@whitfieldheating.co.uk" value="{{ fEmail }}" onChange="{{ setEmail }}" /></label>
+            <label class="field" style="grid-column:1/-1"><span>Your business name and town, or your Google Business Profile link</span><input class="input" type="text" placeholder="“Whitfield Heating, Stroud”" value="{{ biz }}" onChange="{{ setBiz }}" /></label>
+          </div>
+          <div style="margin-top:24px">
+            <span id="help-reason-label" style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 60%,transparent);margin-bottom:10px">What reason did Google give?</span>
+            <div class="seg" role="radiogroup" aria-labelledby="help-reason-label" style="flex-wrap:wrap">
+@REASONS@            </div>
+          </div>
+          <div style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Ask for help with my suspension</button>
+            <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
+          </div>
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
+            <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span>Please add your name.</span></sc-if>
+            <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span>Please add an email address so I know where to reply.</span></sc-if>
+            <sc-if value="{{ errBiz }}" hint-placeholder-val="{{ false }}"><span>Please add your business name and town, or your Google Business Profile link.</span></sc-if>
+            <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or ring Chris on 07424 059650.</span></sc-if>
+          </div>
+          </sc-if>
+          <p style="font-size:15px;line-height:24px;margin:22px 0 0">Rather talk it through? Ring Chris on <a href="tel:+447424059650" style="font-weight:600;white-space:nowrap">07424 059650</a>.</p>
+        </div>
+        </sc-if>
+      </div>
+'''.replace('@REASONS@', ''.join(f'              <label class="seg-opt"><input type="radio" name="reason" checked="{{{{ rs{i} }}}}" onChange="{{{{ pr{i} }}}}" style="position:absolute;opacity:0" />{r}</label>\n' for i, r in enumerate(SUSP_REASONS)))
+
+
+def suspension_checklist():
+    """The tick list and its result panel. Bindings ({{ ... }}) are filled by SUSP_SCRIPT."""
+    def fill(t, i, item):
+        title, detail, fix, proof = (esc(x) for x in item)
+        for a, b in (('@K@', f'k{i}'), ('@TITLE@', title), ('@DETAIL@', detail), ('@FIX@', fix), ('@PROOF@', proof), ('@MUTED@', MUTED), ('@BODY@', BODY)):
+            t = t.replace(a, b)
+        return t
+    ticks = ''.join(fill(SUSP_TICK, i, it) for i, it in enumerate(SUSP_ITEMS))
+    fixes = ''.join(fill(SUSP_FIX, i, it) for i, it in enumerate(SUSP_ITEMS))
+    big = 'font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:0'
+    return (h2('Tick everything that is true of your profile') +
+            f'      <div style="border-bottom:1px solid var(--color-divider);margin:0 0 32px">\n{ticks}      </div>\n'
+            '      <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px 26px 24px;margin:0 0 12px">\n'
+            '          <sc-if value="{{ none }}" hint-placeholder-val="{{ true }}">\n          <div>\n'
+            f'            <p style="{big}">Nothing ticked yet</p>\n'
+            f'            <p style="font-size:15.5px;line-height:26px;margin:12px 0 0;color:{BODY}">Each thing you tick adds a fix and the proof to gather. If none of them apply, your profile may have been caught by an automated check. You can still appeal: gather proof that the business is real and that the details on the profile are accurate.</p>\n'
+            '          </div>\n          </sc-if>\n'
+            '          <sc-if value="{{ some }}" hint-placeholder-val="{{ false }}">\n          <div style="margin:0 0 20px">\n'
+            '            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--color-accent);margin:0">{{ count }}</p>\n'
+            f'            <p style="{big};margin:12px 0 0">{{{{ countLine }}}}</p>\n'
+            '          </div>\n          </sc-if>\n'
+            f'{fixes}'
+            '      </div>\n' + SUSP_FORM.replace('@BODY@', BODY).replace('@MUTED@', MUTED))
+
+
+SUSP_SCRIPT = '''class Component extends DCLogic {
+  state = { ticks: [@TICKS@], fName: "", fEmail: "", biz: "", reason: 0, sending: false, sent: false, formError: "" };
+
+  send() {
+    if (this.state.sending) return;
+    const ITEMS = @ITEMS@;
+    const REASONS = @REASONS@;
+    const name = this.state.fName.trim(), email = this.state.fEmail.trim(), biz = this.state.biz.trim();
+    let formError = "";
+    if (!name) formError = "name";
+    else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) formError = "email";
+    else if (!biz) formError = "biz";
+    if (formError) { this.setState({ formError }); return; }
+    const ticked = ITEMS.filter((t, i) => this.state.ticks[i]).join("; ") || "Nothing ticked";
+    this.setState({ sending: true, formError: "" });
+    fetch("https://formspree.io/f/xkjrkqpo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name, email, business: biz, reason: REASONS[this.state.reason], ticked, page: "Suspended profile checklist", _subject: "Suspended profile help: " + biz })
+    }).then((r) => {
+      if (!r.ok) throw new Error("send failed");
+      this.setState({ sending: false, sent: true });
+    }).catch(() => {
+      this.setState({ sending: false, formError: "send" });
+    });
+  }
+
+  renderVals() {
+    const vals = {};
+    this.state.ticks.forEach((on, i) => {
+      vals["k" + i] = {
+        on,
+        bg: on ? "var(--color-accent)" : "transparent",
+        fg: on ? "var(--color-bg)" : "transparent",
+        border: on ? "var(--color-accent)" : "var(--color-divider)",
+        toggle: () => this.setState(s => {
+          const ticks = s.ticks.slice();
+          ticks[i] = !ticks[i];
+          return { ticks };
+        })
+      };
+    });
+    const count = this.state.ticks.filter(Boolean).length;
+    vals.none = count === 0;
+    vals.some = count > 0;
+    vals.count = String(count);
+    vals.countLine = (count === 1 ? "thing" : "things") + " to fix before you appeal";
+    const err = this.state.formError;
+    Object.assign(vals, {
+      fName: this.state.fName, fEmail: this.state.fEmail, biz: this.state.biz,
+      setName: (e) => this.setState({ fName: e.target.value }),
+      setEmail: (e) => this.setState({ fEmail: e.target.value }),
+      setBiz: (e) => this.setState({ biz: e.target.value }),
+      send: () => this.send(),
+      sending: this.state.sending, sent: this.state.sent, notSent: !this.state.sent,
+      hasError: !!err, errName: err === "name", errEmail: err === "email", errBiz: err === "biz", errSend: err === "send"
+    });
+    @REASON_VALS@.forEach((i) => {
+      vals["rs" + i] = this.state.reason === i;
+      vals["pr" + i] = () => this.setState({ reason: i });
+    });
+    return vals;
+  }
+}'''.replace('@TICKS@', ', '.join(['false'] * len(SUSP_ITEMS))).replace('@ITEMS@', json.dumps([it[0] for it in SUSP_ITEMS], ensure_ascii=False)).replace('@REASONS@', json.dumps(SUSP_REASONS)).replace('@REASON_VALS@', json.dumps(list(range(len(SUSP_REASONS)))))
+
+GOOGLE_SUSPENDED = 'https://support.google.com/business/answer/4569145'
+GOOGLE_GUIDELINES = 'https://support.google.com/business/answer/3038177'
+
+PAGES['google-business-profile-suspended'] = dict(
+    title='Google Business Profile Suspended? Fix and Appeal Checklist | Own Search',
+    desc='Google Business Profile suspended? Tick what applies to your profile to see what to fix, what proof to gather and how to appeal. Free, no email needed.',
+    eyebrow='Free tool · no email needed', h1='Google Business Profile suspended: what to fix before you appeal',
+    lead='Tick what is true of your profile and the checklist shows what to fix and what proof to gather. Do this before you appeal: an appeal goes better when the problem is already put right.',
+    kind='Tool', tool='Google Business Profile suspension checklist', date='2026-12-08', updated='8 December 2026',
+    buttons=False, script=SUSP_SCRIPT,
+    body=lambda: (
+        suspension_checklist() +
+        h2('Proof to have ready') +
+        p(f'Google’s own {ext(GOOGLE_SUSPENDED, "help page on suspended profiles")} gives these as examples of evidence that strengthens an appeal:') +
+        ul(['Official business registration', 'A business licence', 'Tax certificates']) +
+        p('It also helps to have a utility bill at the business address and photos of your signage, premises or van. Save everything as files before you start. The older appeal process gave you only 60 minutes to add evidence after submitting, and some of Google’s help pages still describe it that way.') +
+        h2('How to appeal') +
+        ul(['<strong>Fix the profile first.</strong> Work through anything you ticked above.',
+            f'<strong>Open the {ext("https://support.google.com/business/?p=manage_appeals", "Google Business Profile appeals tool")}</strong> while signed in to the Google account that owns the profile.',
+            '<strong>Select the suspended profile.</strong> The tool shows the reason Google gives and a link to the policy it says was broken. Read both.',
+            '<strong>Submit the appeal and add your evidence</strong> when you are asked for it.',
+            '<strong>Wait for the email.</strong> Google says it reviews most appeals within three to five days.',
+            f'<strong>If the appeal is not approved</strong>, you can {ext("https://support.google.com/business/contact/local_appeals", "ask Google for an additional review")} and add anything you left out the first time.'], ordered=True) +
+        p('Do not set up a new profile to get round the suspension. Google allows one profile per business, and a second one is likely to be suspended as well.') +
+        h2('What the suspension reasons mean') +
+        p(f'Google does not publish exactly what each reason covers. The appeals tool links to the policy involved, and the rules themselves are in Google’s {ext(GOOGLE_GUIDELINES, "guidelines for representing your business")}. This is how local SEO specialists usually read the three most common reasons:') +
+        ul(['<strong>Deceptive content.</strong> The profile does not match the real business. Check the name, the address, the category and whether the business is eligible for a profile at all.',
+            '<strong>Suspicious activity.</strong> This is usually about the account or recent changes: several edits to core details in a short time, or a problem with the account of someone who manages the profile.',
+            '<strong>Quality issues.</strong> The broadest of the three. Work through the whole checklist above.']) +
+        h2('Suspended after changing your address') +
+        p('A change of address is one of the edits specialists most often see followed by a suspension. If you have really moved, appeal with something dated that shows the business at the new address, such as a utility bill or a lease. If you travel to your customers, hide the address and set a service area instead.')),
+    faqs=[('How long does a Google Business Profile appeal take?', 'Google says it reviews most appeals within three to five days and sends one email with the decision.'),
+          ('What evidence does Google accept for an appeal?', 'Google gives official business registration, a business licence and tax certificates as examples. A utility bill at the business address and photos of your signage or van also help.'),
+          ('What if my appeal is not approved?', 'You can ask Google for an additional review using its appeals form and add evidence you left out the first time. Fix anything on the profile that breaks the guidelines before you ask.'),
+          ('Should I create a new Google Business Profile instead?', 'No. Google allows one profile per business, and a new profile set up to replace a suspended one is likely to be suspended as well.'),
+          ('Why was my profile suspended when I did nothing wrong?', 'Google uses automated checks as well as reports from other people, and they can catch genuine businesses. If your profile follows the guidelines, appeal with proof that the business is real and the details are accurate.')])
 
 
 COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'

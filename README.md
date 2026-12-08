@@ -25,6 +25,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 - `index.html` — the page (both the Home and Free video audit views)
 - `seo-for-tradesmen.html`, `google-business-profile-optimisation.html`, `free-local-seo-audit.html`, `how-to-rank-higher-on-google-maps.html`, `local-seo-cost.html`, `best-value-local-seo-services.html`, `google-my-business-is-now-google-business-profile.html` — guide and blog pages, served without the `.html` (e.g. `/local-seo-cost`)
 - `google-review-calculator.html` — free tool, served at `/google-review-calculator`; its markup and logic live in `tools/sitegen.py` (`review_calculator`, `CALC_SCRIPT`)
+- `google-business-profile-suspended.html` — free suspension checklist, served at `/google-business-profile-suspended`; built from `SUSP_ITEMS`, `suspension_checklist` and `SUSP_SCRIPT` in `tools/sitegen.py`
 - `privacy-policy.html`, `terms.html` — legal pages
 - `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers
 - `CNAME` — the custom domain
