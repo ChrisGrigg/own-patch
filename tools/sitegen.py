@@ -540,12 +540,12 @@ PAGES['google-my-business-is-now-google-business-profile'] = dict(
 
 
 COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'
-MAIL = '<a href="mailto:hello@reviewsproai.com">hello@reviewsproai.com</a>'
+MAIL = '<a href="mailto:hello@ownsearch.co.uk">hello@ownsearch.co.uk</a>'
 
 PAGES['privacy-policy'] = dict(
     title='Privacy Policy | Own Search',
     desc='How Own Search collects, uses and shares personal information, including audit requests and visitor analytics.',
-    eyebrow='Last updated 3 December 2026', h1='Privacy Policy',
+    eyebrow='Last updated 8 December 2026', h1='Privacy Policy',
     lead='This policy explains what information Own Search collects through ownsearch.co.uk and its services, how it is used and who it is shared with.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
@@ -586,7 +586,7 @@ PAGES['privacy-policy'] = dict(
 PAGES['terms'] = dict(
     title='Terms and Conditions | Own Search',
     desc='The terms that apply to Own Search local SEO services: fees, cancellation, the 30-day guarantee, your responsibilities and liability.',
-    eyebrow='Last updated 2 December 2026', h1='Terms and Conditions',
+    eyebrow='Last updated 8 December 2026', h1='Terms and Conditions',
     lead='These terms apply when you use ownsearch.co.uk or buy services from Own Search.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
