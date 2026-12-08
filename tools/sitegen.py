@@ -1027,60 +1027,318 @@ PAGES['terms'] = dict(
         p('We may update these terms. We will tell clients about material changes by email.')))
 
 
+# ---------------------------------------------------------------------------------------------
+# SEO services: a full landing page (hero, offer, pricing, about, audit form), not an article.
+
+SEO_TICK = ('<li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--color-accent);padding-top:5px;flex:none">'
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span>')
+
+SEO_FAQS = [
+    ('What is the difference between SEO and local SEO?', 'Local SEO gets a business found by people nearby, mainly on Google Maps, and centres on the Google Business Profile and reviews. SEO gets a website found in the main search results wherever the searcher is, and centres on technical fixes, content and links.'),
+    ('How much do SEO services cost for a small business in the UK?', 'Published UK guides put most small businesses at roughly £500 to £2,500 a month. Own Search charges £995 a month for ongoing SEO and £750 for a one-off audit and fix plan, with a free video audit first. There is no VAT to add.'),
+    ('What do I get in the free SEO audit?', 'A five-minute screen-recorded video of your website: the technical problems holding it back, the searches you could be winning, how you compare with the sites ranking above you, and the fixes in the order to do them. It arrives within 72 hours, with no card and no sales call.'),
+    ('How long does SEO take to work?', 'Technical fixes can show within weeks. Rankings for competitive searches build more slowly, as content and links accumulate, so allow six to twelve months for the full effect.'),
+    ('Is there a contract?', 'No. The monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.'),
+    ('Do you guarantee rankings?', 'No. Google decides rankings, so nobody can honestly guarantee them. We commit to the work, report what it achieves each month, and you can leave at any time.'),
+    ('Which website platforms do you work with?', 'Most of them, including WordPress, Shopify, Wix, Squarespace and custom-built sites. Because Chris is a software engineer, fixes can be made in the code where the platform allows it.'),
+    ('Can I have local SEO and SEO together?', 'Yes. Many businesses need both, for example a shop with local customers and an online store. The free video audit shows which will make the bigger difference first.'),
+]
+
+
+def seo_card(label, name, price, unit, blurb, items, primary, accent=False):
+    lis = ''.join(SEO_TICK + i + '</span></li>' for i in items)
+    border = 'var(--color-accent)' if accent else 'var(--color-divider)'
+    btn = 'btn btn-primary' if primary else 'btn btn-secondary'
+    color = 'color:var(--color-bg)' if primary else 'color:var(--color-text)'
+    return f'''      <article style="border:2px solid {border};padding:28px 24px;display:flex;flex-direction:column;gap:14px;background:var(--band-white)">
+        <span style="font-size:12px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700)">{label}</span>
+        <h3 style="font-family:var(--font-heading);font-weight:800;font-size:22px;line-height:28px;letter-spacing:-0.01em;margin:0">{name}</h3>
+        <p style="margin:0;display:flex;align-items:baseline;gap:6px"><span style="font-family:var(--font-heading);font-weight:800;font-size:40px;line-height:44px;letter-spacing:-0.02em;font-feature-settings:'tnum' 1">{price}</span><span style="font-size:14px;color:{BODY}">{unit}</span></p>
+        <p style="font-size:15px;line-height:24px;margin:0;color:{BODY}">{blurb}</p>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:22px">{lis}</ul>
+        <div style="margin-top:auto;padding-top:8px"><a class="{btn}" href="#seo-audit" style="width:100%;{color}">Get my free SEO audit</a></div>
+      </article>
+'''
+
+
+def seo_landing():
+    H2 = 'font-family:var(--font-heading);font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-0.015em;margin:0'
+    SEC = 'max-width:1200px;margin:0 auto;padding:84px clamp(20px,5vw,72px)'
+    STAT_N = 'font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,3.4vw,48px);line-height:56px;color:var(--color-accent);margin:0 0 0 -0.045em'
+    STAT_L = f'font-size:13px;line-height:18px;letter-spacing:0.08em;text-transform:uppercase;color:{MUTED};margin:10px 0 0'
+    ROW = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px clamp(24px,4vw,72px);align-items:baseline;padding:42px 0'
+    ROW_N = "font-family:var(--font-heading);font-weight:800;font-size:15px;line-height:28px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent-700)"
+    ROW_H = 'font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:28px;letter-spacing:-0.01em;margin:0'
+    ROW_P = f'font-size:15.5px;line-height:28px;margin:0;max-width:52ch;color:{BODY}'
+    ABOUT_ROW = 'display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;border-top:1px solid var(--color-divider);padding:18px 0'
+    ABOUT_L = 'flex:0 0 150px;font-size:13px;line-height:20px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700)'
+    ABOUT_H = 'font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:26px;margin:0'
+    ABOUT_P = f'font-size:15.5px;line-height:26px;margin:6px 0 0;color:{BODY}'
+    INBOX = 'display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--color-divider);padding:14px 0'
+    FREE = '<span style="font-family:var(--font-heading);font-weight:800;font-size:15px">Free</span>'
+
+    def row(n, h, t, first=False):
+        top = '' if first else 'border-top:2px solid var(--color-divider);'
+        return (f'    <div style="{top}{ROW}">\n      <div><p style="{ROW_N}">{n}</p><h2 style="{ROW_H}">{h}</h2></div>\n'
+                f'      <p style="{ROW_P}">{t}</p>\n    </div>\n')
+
+    def about(label, h, t):
+        return (f'        <div style="{ABOUT_ROW}">\n          <span style="{ABOUT_L}">{label}</span>\n'
+                f'          <div style="flex:1 1 260px;min-width:0"><p style="{ABOUT_H}">{h}</p><p style="{ABOUT_P}">{t}</p></div>\n        </div>\n')
+
+    faqs = ''.join(f'''      <div style="border-top:1px solid var(--color-divider);padding:22px 0">
+        <h3 style="font-family:var(--font-heading);font-weight:800;font-size:18px;line-height:26px;letter-spacing:-0.01em;margin:0">{esc(q)}</h3>
+        <p style="font-size:15.5px;line-height:26px;margin:8px 0 0;color:{BODY}">{esc(a)}</p>
+      </div>
+''' for q, a in SEO_FAQS)
+
+    cards = (seo_card('Start here', 'Free SEO audit', '£0', '', 'A five-minute video teardown of your website, recorded by me.',
+                      ['The technical problems holding your site back', 'The searches you could be winning', 'How you compare with the sites above you', 'In your inbox within 72 hours'], True) +
+             seo_card('One-off', 'SEO audit and fix plan', '£750', 'one-off', 'The full picture, and the most urgent problems fixed.',
+                      ['Full technical, content and competitor audit', 'Keyword research for what you sell', 'A prioritised plan you can follow or hand over', 'The most urgent technical fixes made for you'], False) +
+             seo_card('Monthly', 'SEO growth', '£995', '/month', 'The ongoing work that moves you up the results and keeps you there.',
+                      ['Technical fixes made in your site, not sent as a list', 'Two new or improved pages every month', 'Link outreach to relevant sites, never bought links', 'AI search: structured data and clear answers', 'Plain-English monthly report: rankings, visitors, enquiries', 'Allow 6 to 12 months for full results. No contract: cancel any time', '30-day money-back guarantee'], True, accent=True))
+
+    rows = row('01', 'A site Google can read', 'Slow pages, pages Google has not indexed, broken links, duplicate content and missing structured data. These hold back everything else, so they come first, and they are fixed in the code instead of being sent to your developer as a list.', first=True) + row('02', 'Pages that answer the search', 'We research what your customers type, who ranks for it now and which searches you can realistically win first. Then we write or improve the pages that answer them: service and product pages first, then guides and questions.') + row('03', 'Links you earn', 'Google still reads links from other sites as a vote of confidence. We find relevant sites and pitch them one by one. No bought links and no link farms, because those get sites penalised.')
+    abouts = about('Engineer', 'I build the fix myself', 'Slow templates, pages Google cannot render, lost redirects, broken structured data. I fix them in the code instead of passing them on.') + about('SEO', 'I work on what moves rankings', 'Technical health first, then the pages your customers search for, then links. In that order, because each one depends on the last.') + about('Business owner', 'I have had to win my own customers', 'SEO is how I have grown my own businesses, including <a href="https://reviewsproai.com" target="_blank" rel="noopener" style="font-weight:600">Reviews Pro AI</a>. I judge the work by enquiries and sales, not ranking reports.')
+    table_rows = ''.join(f'<tr><th scope="row" style="text-align:left;font-weight:600;padding:12px 12px 12px 0;border-bottom:1px solid var(--color-divider);vertical-align:top">{a}</th><td style="padding:12px 12px 12px 0;border-bottom:1px solid var(--color-divider);vertical-align:top">{b}</td><td style="padding:12px 12px 12px 0;border-bottom:1px solid var(--color-divider);vertical-align:top">{c}</td></tr>' for a, b, c in [
+          ('Best for', 'Trades, shops and services with customers nearby', 'Online shops, software, and firms that sell nationally'),
+          ('Where you appear', 'Google Maps and the map pack', 'The main Google results and AI answers'),
+          ('Main work', 'Google Business Profile, reviews, listings, town pages', 'Technical fixes, content, links'),
+          ('Typical timescale', 'Around 3 months', '6 to 12 months'),
+          ('Own Search price', '£495 a month', '£995 a month')])
+
+    return f'''<div style="background:var(--band-beige)">
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,112px) clamp(20px,5vw,72px) 84px;text-align:center">
+    <span style="{EYEBROW};font-feature-settings:'tnum' 1;margin:0 0 22px">SEO services for UK small businesses</span>
+    <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,5.8vw,78px);line-height:1.06;letter-spacing:-0.02em;margin:0">
+      <span style="display:block">SEO services,</span>
+      <span style="display:block">done by an engineer.</span>
+    </h1>
+    <p style="font-size:17px;line-height:28px;max-width:58ch;margin:36px auto 0">SEO for small businesses that sell online or beyond one town. We fix what stops Google reading your site, write the pages your customers search for and earn the links that move you up, starting with a free five-minute video audit of your website.</p>
+    <div style="max-width:640px;margin:32px auto 0;text-align:left">
+      <label for="seo-hero-site" style="display:block;font-size:13px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 75%,transparent);margin:0 0 8px">Your website address</label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <input id="seo-hero-site" class="input" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" value="{{{{ site }}}}" onChange="{{{{ setSite }}}}" onKeyDown="{{{{ siteKey }}}}" style="flex:1 1 260px;min-width:0;min-height:44px;background:var(--band-white)" />
+        <button type="button" class="btn btn-primary" style="min-height:44px" onClick="{{{{ goForm }}}}">Get my free SEO audit</button>
+      </div>
+      <p style="font-size:13px;line-height:20px;margin:10px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)">Free. No card, no call booked. Local business? See <a href="{HOME_DC}" data-to="">local SEO</a> instead.</p>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:36px;text-align:left">
+      <img src="chris-grigg.jpg" alt="Chris Grigg" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--band-white);box-shadow:0 2px 8px rgba(0,0,0,0.15)">
+      <span style="display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px"><span style="font-weight:600">Run by Chris Grigg. I record every audit video myself</span><span style="color:{MUTED}">Software engineer · Entrepreneur · Founder of Reviews Pro AI · <a href="#about">About me</a></span></span>
+    </div>
+  </section>
+</div>
+
+<div style="background:var(--band-white)">
+  <section style="max-width:1200px;margin:0 auto;padding:70px clamp(20px,5vw,72px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:42px 28px">
+      <div><p style="{STAT_N}">Free</p><p style="{STAT_L}">Video audit of your website</p></div>
+      <div><p style="{STAT_N}">72 hrs</p><p style="{STAT_L}">In your inbox, recorded by a human, not a tool</p></div>
+      <div><p style="{STAT_N}">Days</p><p style="{STAT_L}">Not months, for technical fixes to go live</p></div>
+      <div><p style="{STAT_N}">0</p><p style="{STAT_L}">Contracts, account managers or bought links</p></div>
+    </div>
+  </section>
+</div>
+
+<div style="background:var(--band-beige)">
+  <section style="max-width:1200px;margin:0 auto;padding:84px clamp(20px,5vw,72px) 70px">
+    <span style="{EYEBROW};margin:0 0 32px">Three things move the needle</span>
+{rows}  </section>
+</div>
+
+<div style="background:var(--band-white)">
+  <section id="pricing" aria-labelledby="seo-pricing-h" style="scroll-margin-top:80px;{SEC}">
+    <span style="{EYEBROW};margin:0 0 18px">Pricing</span>
+    <h2 id="seo-pricing-h" style="{H2}">Simple prices. No proposals.</h2>
+    <p style="font-size:17px;line-height:28px;margin:18px 0 0;max-width:60ch;color:{BODY}">Everything starts with the free video. It ends with a recommendation, and you decide from there. No obligation, no contract, and no VAT to add. Large sites, shops with thousands of products and site migrations are quoted separately.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px;align-items:stretch">
+{cards}    </div>
+    <p style="font-size:14.5px;line-height:24px;margin:28px 0 0;max-width:80ch;color:{BODY}">How that compares: {ext("https://whito.co.uk/research/uk-seo-pricing-data/", "Whito")} puts the typical UK small business at £500 to £2,000 a month and an SEO audit at £500 to £3,000. {ext("https://visionary-marketing.co.uk/blog/seo-cost-small-business", "Visionary Marketing")} gives £750 to £2,500 a month as the range where small business SEO produces results. Own Search sits at the lower end because there is no account manager, sales team or office to pay for.</p>
+  </section>
+</div>
+
+<div style="background:var(--band-beige)">
+  <section style="{SEC}">
+    <span style="{EYEBROW};margin:0 0 18px">Which do you need?</span>
+    <h2 style="{H2}">Local SEO or SEO</h2>
+    <div style="overflow-x:auto;margin:32px 0 0"><table style="width:100%;border-collapse:collapse;font-size:16px;line-height:24px;min-width:520px"><thead><tr>
+      <th scope="col" style="text-align:left;padding:10px 12px 10px 0;border-bottom:2px solid var(--color-divider)"></th>
+      <th scope="col" style="text-align:left;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 12px 10px 0;border-bottom:2px solid var(--color-divider)">Local SEO</th>
+      <th scope="col" style="text-align:left;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 12px 10px 0;border-bottom:2px solid var(--color-divider)">SEO</th></tr></thead><tbody>
+      {table_rows}
+    </tbody></table></div>
+    <p style="font-size:15.5px;line-height:28px;margin:24px 0 0;max-width:64ch;color:{BODY}">If your customers are nearby, start with <a href="{HOME_DC}" data-to="">local SEO</a>. Many businesses need some of both, and the free audit will tell you which matters more.</p>
+  </section>
+</div>
+
+<div style="background:var(--band-white)">
+  <section id="about" aria-labelledby="seo-about-h" style="scroll-margin-top:80px;{SEC};display:flex;flex-wrap:wrap;align-items:center;gap:40px clamp(32px,5vw,96px)">
+    <div style="flex:0 1 380px;min-width:240px">
+      <img src="chris-grigg.jpg" alt="Chris Grigg, founder of Own Search" width="800" height="800" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--color-divider)">
+    </div>
+    <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px">
+      <span style="{EYEBROW}">Who you're dealing with</span>
+      <h2 id="seo-about-h" style="font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-0.015em;margin:0">Hi, I'm Chris. Most SEO problems are engineering problems, and I'm an engineer.</h2>
+      <p style="font-size:17px;line-height:28px;margin:0;max-width:56ch">Most agencies find the problems and send a list to your developer, where it waits. I make the fixes myself, in your site, so they go live in days. You deal with me from the first video to the monthly report.</p>
+      <div style="border-bottom:1px solid var(--color-divider)">
+{abouts}      </div>
+      <p style="font-size:15.5px;line-height:26px;margin:0">No account manager, no call centre, no contract. Based in the UK.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#seo-audit" style="color:var(--color-bg)">Get my free SEO audit</a></div>
+    </div>
+  </section>
+</div>
+
+<div style="background:var(--band-beige)">
+  <section id="seo-audit" style="scroll-margin-top:80px;max-width:1200px;margin:0 auto;padding:70px clamp(20px,5vw,72px) 84px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px clamp(24px,5vw,72px);align-items:start">
+      <div>
+        <span style="{EYEBROW};margin:0 0 22px">Request your free SEO audit</span>
+        <sc-if value="{{{{ sent }}}}" hint-placeholder-val="{{{{ false }}}}">
+        <div role="status">
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:32px;line-height:40px;letter-spacing:-0.015em;margin:0 0 18px">Got it. Your video is on its way.</h2>
+          <p style="font-size:17px;line-height:28px;margin:0;max-width:52ch">Thanks. I'll record your audit and email it to you within 72 hours.</p>
+          <p style="font-size:15px;line-height:24px;margin:18px 0 0">Anything to add? Email <a href="mailto:hello@ownsearch.co.uk" style="font-weight:600;white-space:nowrap">hello@ownsearch.co.uk</a>.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{{{ notSent }}}}" hint-placeholder-val="{{{{ true }}}}">
+        <div>
+        <h2 style="font-family:var(--font-heading);font-weight:800;font-size:32px;line-height:40px;letter-spacing:-0.015em;margin:0 0 28px">Three fields. No card.</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+          <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Sam Carter" value="{{{{ fName }}}}" onChange="{{{{ setName }}}}" style="background:var(--band-white)" /></label>
+          <label class="field"><span>Where to send the video</span><input class="input" type="email" name="email" autocomplete="email" placeholder="sam@yourbusiness.co.uk" value="{{{{ fEmail }}}}" onChange="{{{{ setEmail }}}}" style="background:var(--band-white)" /></label>
+          <label class="field" style="grid-column:1/-1"><span>Your website address</span><input class="input" type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" value="{{{{ site }}}}" onChange="{{{{ setSite }}}}" style="background:var(--band-white)" /></label>
+        </div>
+        <div style="margin-top:28px">
+          <span id="seo-focus-label" style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 60%,transparent);margin-bottom:10px">What should we dig into hardest?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seo-focus-label" style="background:var(--band-white)">
+            <label class="seg-opt"><input type="radio" name="seo-focus" checked="{{{{ focus0 }}}}" onChange="{{{{ pick0 }}}}" style="position:absolute;opacity:0" />Technical problems</label>
+            <label class="seg-opt"><input type="radio" name="seo-focus" checked="{{{{ focus1 }}}}" onChange="{{{{ pick1 }}}}" style="position:absolute;opacity:0" />Content and keywords</label>
+            <label class="seg-opt"><input type="radio" name="seo-focus" checked="{{{{ focus2 }}}}" onChange="{{{{ pick2 }}}}" style="position:absolute;opacity:0" />My competitors</label>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{{{ sending }}}}" onClick="{{{{ send }}}}">Send me my free SEO audit →</button>
+          <sc-if value="{{{{ sending }}}}" hint-placeholder-val="{{{{ false }}}}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
+          <span style="font-size:13px;color:{MUTED}">No card, no call booked, no drip sequence.</span>
+        </div>
+        <sc-if value="{{{{ hasError }}}}" hint-placeholder-val="{{{{ false }}}}">
+        <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
+          <sc-if value="{{{{ errName }}}}" hint-placeholder-val="{{{{ false }}}}"><span>Please add your name.</span></sc-if>
+          <sc-if value="{{{{ errEmail }}}}" hint-placeholder-val="{{{{ false }}}}"><span>Please add an email address so I know where to send the video.</span></sc-if>
+          <sc-if value="{{{{ errSite }}}}" hint-placeholder-val="{{{{ false }}}}"><span>Please add your website address.</span></sc-if>
+          <sc-if value="{{{{ errSend }}}}" hint-placeholder-val="{{{{ false }}}}"><span>Sorry, that did not send. Please try again, or email hello@ownsearch.co.uk.</span></sc-if>
+        </div>
+        </sc-if>
+        </div>
+        </sc-if>
+      </div>
+      <div style="border:2px solid var(--color-divider);padding:28px;background:var(--band-white)">
+        <p style="font-family:var(--font-heading);font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 6px">What lands in your inbox</p>
+        <div style="{INBOX}"><span style="font-size:15px">A ~5 minute screen-recorded teardown of your site</span>{FREE}</div>
+        <div style="{INBOX}"><span style="font-size:15px">The technical problems, in order of impact</span>{FREE}</div>
+        <div style="{INBOX}"><span style="font-size:15px">Three searches you could be winning</span>{FREE}</div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:18px">
+          <span style="font-family:var(--font-heading);font-weight:800;font-size:20px">Turnaround</span>
+          <span style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--color-accent)">72 hrs</span>
+        </div>
+        <p style="font-size:13px;line-height:22px;color:{MUTED};margin:18px 0 0">Yours to keep, whether or not you ever reply.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div style="background:var(--band-white)">
+  <section id="faq" aria-labelledby="seo-faq-h" style="scroll-margin-top:80px;{SEC}">
+    <span style="{EYEBROW};margin:0 0 18px">Questions</span>
+    <h2 id="seo-faq-h" style="{H2};margin:0 0 36px">SEO questions, answered</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0 clamp(24px,5vw,72px)">
+{faqs}    </div>
+  </section>
+</div>
+
+<section style="background:var(--color-accent);color:var(--color-bg)">
+  <div style="max-width:1200px;margin:0 auto;padding:84px clamp(20px,5vw,72px)">
+    <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(34px,4.2vw,56px);line-height:1.06;letter-spacing:-0.015em;margin:0">
+      <span style="display:block">Find out what is holding</span>
+      <span style="display:block">your site back.</span>
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:42px">
+      <a class="btn" href="#seo-audit" style="color:var(--color-bg);border:1px solid var(--color-bg);padding:10px 16px">Get my free SEO audit</a>
+    </div>
+  </div>
+</section>
+'''
+
+
+SEO_SCRIPT = r"""class Component extends DCLogic {
+  state = { site: "", fName: "", fEmail: "", focus: 0, sending: false, sent: false, err: "" };
+
+  toForm() {
+    const el = document.getElementById("seo-audit");
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" });
+  }
+
+  send() {
+    if (this.state.sending) return;
+    const name = this.state.fName.trim(), email = this.state.fEmail.trim(), site = this.state.site.trim();
+    const focus = ["Technical problems", "Content and keywords", "My competitors"][this.state.focus];
+    let err = "";
+    if (!name) err = "name";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "email";
+    else if (!site) err = "site";
+    if (err) { this.setState({ err }); return; }
+    this.setState({ sending: true, err: "" });
+    fetch("https://formspree.io/f/xkjrkqpo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name, email, website: site, focus, service: "SEO services", _subject: "Free SEO audit request: " + site })
+    }).then((r) => {
+      if (!r.ok) throw new Error("send failed");
+      this.setState({ sending: false, sent: true });
+    }).catch(() => {
+      this.setState({ sending: false, err: "send" });
+    });
+  }
+
+  renderVals() {
+    const err = this.state.err;
+    return {
+      site: this.state.site, fName: this.state.fName, fEmail: this.state.fEmail,
+      setSite: (e) => this.setState({ site: e.target.value }),
+      setName: (e) => this.setState({ fName: e.target.value }),
+      setEmail: (e) => this.setState({ fEmail: e.target.value }),
+      siteKey: (e) => { if (e.key === "Enter") this.toForm(); },
+      goForm: () => this.toForm(),
+      focus0: this.state.focus === 0, focus1: this.state.focus === 1, focus2: this.state.focus === 2,
+      pick0: () => this.setState({ focus: 0 }), pick1: () => this.setState({ focus: 1 }), pick2: () => this.setState({ focus: 2 }),
+      send: () => this.send(),
+      sending: this.state.sending, sent: this.state.sent, notSent: !this.state.sent,
+      hasError: !!err, errName: err === "name", errEmail: err === "email", errSite: err === "site", errSend: err === "send"
+    };
+  }
+}"""
+
 PAGES['seo-services'] = dict(
     title='SEO Services for Small Businesses UK | Own Search',
-    desc='SEO services for UK small businesses that sell online or beyond one town: technical fixes, content and links, done by a software engineer. From £750.',
-    eyebrow='SEO services · UK', h1='SEO services for small businesses',
-    lead='If your customers find you by searching for what you sell, not for who is nearest, you need more than a Google Maps listing. Own Search fixes the website, writes the pages and earns the links that get a small business found across the UK.',
+    desc='SEO services for UK small businesses, done by a software engineer: technical fixes, content and links. Free video audit, then from £750. No contract.',
+    eyebrow='SEO services · UK', h1='SEO services, done by an engineer',
+    lead='SEO for small businesses that sell online or beyond one town.',
     kind='Service', service='SEO services for small businesses', updated='8 December 2026',
-    body=lambda: (
-        h2('Local SEO or SEO: which do you need?') +
-        table(['', 'Local SEO', 'SEO'],
-              [['Best for', 'Trades, shops and services with customers nearby', 'Online shops, software, and firms that sell nationally'],
-               ['Where you appear', 'Google Maps and the map pack', 'The main Google results and AI answers'],
-               ['Main work', 'Google Business Profile, reviews, listings, town pages', 'Technical fixes, content, links'],
-               ['Typical timescale', 'Around 3 months', '6 to 12 months'],
-               ['Own Search price', '£495 a month', '£995 a month']]) +
-        p(f'If your customers are local, start with {home_link("", "local SEO")}. If they search from anywhere, read on. Many businesses need some of both, and the free video audit will tell you which matters more.') +
-        h2('What the work covers') +
-        ul(['<strong>Technical SEO.</strong> Slow pages, pages Google cannot read or has not indexed, broken links, duplicate content and missing structured data, found and fixed in the code.',
-            '<strong>Keyword and competitor research.</strong> What your customers search for, who ranks for it now, and which searches you can realistically win first.',
-            '<strong>Content.</strong> New and improved pages that answer those searches: service and product pages first, then guides and questions.',
-            '<strong>Links.</strong> We find relevant sites and pitch them. Links are earned, never bought.',
-            '<strong>AI search.</strong> Clear answers and structured data, so ChatGPT and Google\'s AI Overview can quote you.',
-            '<strong>Reporting.</strong> A plain-English monthly report on rankings, visitors and the enquiries or sales they bring.']) +
-        h2('Why an engineer makes a difference') +
-        p('Most SEO problems are engineering problems: a slow template, a page built in a way Google cannot read, a site move that lost its redirects. Most agencies find them and send a list to your developer, where it waits.') +
-        p('Chris Grigg, who runs Own Search, is a software engineer. He makes the fixes himself, in your site, so they go live in days. You deal with him directly, from the first audit to the monthly report.') +
-        h2('Prices') +
-        table(['Service', 'Price', 'What it is'],
-              [['Free video audit', '£0', 'A five-minute video of what is holding your site back, with the fixes in order'],
-               ['SEO audit and fix plan', '£750 one-off', 'A full technical, content and competitor audit with a prioritised plan. The most urgent technical fixes are made for you.'],
-               ['SEO growth', '£995 a month', 'Ongoing technical fixes, two new or improved pages a month, link outreach and a monthly report. No contract, cancel any time, 30-day money-back guarantee.']]) +
-        p(f'There is no VAT to add. Large sites, online shops with thousands of products and site migrations are quoted separately. {home_link("book", "Start with the free video audit")}: put your website address in the business field.') +
-        h2('How this compares with other UK prices') +
-        ul([f'{ext("https://whito.co.uk/research/uk-seo-pricing-data/", "Whito")} puts the typical UK small business at £500 to £2,000 a month, and a one-off SEO audit at £500 to £3,000.',
-            f'{ext("https://whitehat-seo.co.uk/blog/seo-package-prices", "Whitehat SEO")} says freelancers charge £300 to £2,500 a month and agencies £1,500 upwards, and that below £500 a month you should expect automated output.',
-            f'{ext("https://visionary-marketing.co.uk/blog/seo-cost-small-business", "Visionary Marketing")} gives £750 to £2,500 a month as the range where small business SEO produces results.']) +
-        p('Own Search sits at the lower end of those ranges because there is no account manager, sales team or office to pay for.') +
-        h2('How long it takes') +
-        p('Technical fixes can show within weeks. Rankings for competitive searches build more slowly, as content and links accumulate, so allow six to twelve months for the full effect. Nobody can guarantee a position, and you should be wary of anyone who does.')),
-    faqs=[('What is the difference between SEO and local SEO?', 'Local SEO gets a business found by people nearby, mainly on Google Maps, and centres on the Google Business Profile and reviews. SEO gets a website found in the main search results wherever the searcher is, and centres on technical fixes, content and links.'),
-          ('How much do SEO services cost for a small business in the UK?', 'Published UK guides put most small businesses at roughly £500 to £2,500 a month. Own Search charges £995 a month for ongoing SEO and £750 for a one-off audit and fix plan, with a free video audit first.'),
-          ('Is there a contract?', 'No. The monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.'),
-          ('Do you guarantee rankings?', 'No. Google decides rankings, so nobody can honestly guarantee them. We commit to the work, report what it achieves each month, and you can leave at any time.'),
-          ('Which website platforms do you work with?', 'Most of them, including WordPress, Shopify, Wix, Squarespace and custom-built sites. Because Chris is a software engineer, fixes can be made in the code where the platform allows it.'),
-          ('Can I have local SEO and SEO together?', 'Yes. Many businesses need both, for example a shop with local customers and an online store. The free video audit shows which will make the bigger difference first.')])
+    landing=seo_landing, script=SEO_SCRIPT, faqs=SEO_FAQS, body=lambda: '')
 
 
 
-def nav():
+def nav(landing=False):
     link = 'font-family:var(--font-heading);font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text)'
     return ('<nav class="nav" style="padding:14px clamp(20px,5vw,72px);position:sticky;top:0;background:var(--band-white);border-bottom:1px solid color-mix(in srgb,var(--color-text) 12%,transparent);z-index:5">\n'
             f'  <a class="nav-brand" href="{HOME_DC}" data-to="" style="margin-right:auto;font-size:18px;color:var(--color-text)">Own Search</a>\n'
             '  <div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px">\n'
-            f'    {home_link("", "Home", link)}\n    {home_link("pricing", "Pricing", link)}\n'
-            f'    {home_link("book", "Get my free video audit", "color:var(--color-bg);font-size:14px", "btn btn-primary")}\n'
+            + (f'    {home_link("", "Local SEO", link)}\n    <a href="#pricing" style="{link}">Pricing</a>\n'
+               f'    <a class="btn btn-primary" href="#seo-audit" style="color:var(--color-bg);font-size:14px">Get my free SEO audit</a>\n' if landing else
+               f'    {home_link("", "Home", link)}\n    {home_link("pricing", "Pricing", link)}\n'
+               f'    {home_link("book", "Get my free video audit", "color:var(--color-bg);font-size:14px", "btn btn-primary")}\n') +
             '  </div>\n</nav>\n')
 
 
@@ -1107,16 +1365,17 @@ def tools_line(current=None):
     return f'<strong style="color:var(--color-text)">Free tools:</strong> {links}' if links else ''
 
 
-def footer(current=None):
+def footer(current=None, band=True):
     tools = tools_line(current)
     tools = f'    <p style="margin:0 0 8px">{tools}</p>\n' if tools else ''
-    return ('<section style="background:var(--color-accent);color:var(--color-bg)">\n'
+    red = ('<section style="background:var(--color-accent);color:var(--color-bg)">\n'
             '  <div style="max-width:1200px;margin:0 auto;padding:72px clamp(20px,5vw,72px)">\n'
             '    <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-0.015em;margin:0">One trade, one town. Yours is still open.</p>\n'
             '    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">\n'
             f'      {home_link("book", "Get my free video audit", "color:var(--color-bg);border:1px solid var(--color-bg);padding:10px 16px", "btn")}\n'
             f'      {home_link("self-check", "Run the free 5-point check", "color:var(--color-bg);border:1px solid var(--color-bg);padding:10px 16px", "btn")}\n'
-            '    </div>\n  </div>\n</section>\n\n'
+            '    </div>\n  </div>\n</section>\n\n') if band else ''
+    return (red +
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
             f'    <p style="margin:0 0 8px">{services_line(current)}</p>\n'
@@ -1135,6 +1394,32 @@ def page_dc(slug, pg, helmet):
     TAIL = '' if legal else faq_block(pg["faqs"], pg.get("faq_title", "Common questions")) + f'      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated {pg.get("updated", "30 November 2026")}.</p>\n'
     crumbs = f'{home_link("", "Home", "color:inherit")} / {esc(pg["h1"].split(":")[0])}'
     script = pg.get('script') or 'class Component extends DCLogic {\n  renderVals() { return {}; }\n}'
+    if pg.get('landing'):
+        return f'''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+{VIEWPORT}<title>{esc(pg["title"])}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+{helmet}
+
+<div style="max-width:100%">
+
+{nav(landing=True)}
+{pg["landing"]()}
+{footer(slug, band=False)}
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{}}'>
+{script}
+</script>
+</body>
+</html>
+'''
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
