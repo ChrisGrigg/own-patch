@@ -27,6 +27,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 - `google-review-calculator.html` — free tool, served at `/google-review-calculator`; its markup and logic live in `tools/sitegen.py` (`review_calculator`, `CALC_SCRIPT`)
 - `google-business-profile-suspended.html` — free suspension checklist, served at `/google-business-profile-suspended`; built from `SUSP_ITEMS`, `suspension_checklist` and `SUSP_SCRIPT` in `tools/sitegen.py`
 - `privacy-policy.html`, `terms.html` — legal pages
+- `seo-services.html` — SEO services page (standard, non-local SEO)
 - `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers
 - `CNAME` — the custom domain
 - `tools/sitegen.py` — builds the guide pages and site head tags from the design's home page

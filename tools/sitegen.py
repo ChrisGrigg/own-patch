@@ -32,6 +32,10 @@ GUIDES = [  # slug, short label
     ('google-my-business-is-now-google-business-profile', 'Google My Business is now Google Business Profile'),
 ]
 
+SERVICES = [  # slug, short label
+    ('seo-services', 'SEO services'),
+]
+
 TOOLS = [  # slug, short label
     ('google-review-calculator', 'Google review calculator'),
     ('google-business-profile-suspended', 'Suspended profile checklist'),
@@ -1023,6 +1027,52 @@ PAGES['terms'] = dict(
         p('We may update these terms. We will tell clients about material changes by email.')))
 
 
+PAGES['seo-services'] = dict(
+    title='SEO Services for Small Businesses UK | Own Search',
+    desc='SEO services for UK small businesses that sell online or beyond one town: technical fixes, content and links, done by a software engineer. From £750.',
+    eyebrow='SEO services · UK', h1='SEO services for small businesses',
+    lead='If your customers find you by searching for what you sell, not for who is nearest, you need more than a Google Maps listing. Own Search fixes the website, writes the pages and earns the links that get a small business found across the UK.',
+    kind='Service', service='SEO services for small businesses', updated='8 December 2026',
+    body=lambda: (
+        h2('Local SEO or SEO: which do you need?') +
+        table(['', 'Local SEO', 'SEO'],
+              [['Best for', 'Trades, shops and services with customers nearby', 'Online shops, software, and firms that sell nationally'],
+               ['Where you appear', 'Google Maps and the map pack', 'The main Google results and AI answers'],
+               ['Main work', 'Google Business Profile, reviews, listings, town pages', 'Technical fixes, content, links'],
+               ['Typical timescale', 'Around 3 months', '6 to 12 months'],
+               ['Own Search price', '£495 a month', '£995 a month']]) +
+        p(f'If your customers are local, start with {home_link("", "local SEO")}. If they search from anywhere, read on. Many businesses need some of both, and the free video audit will tell you which matters more.') +
+        h2('What the work covers') +
+        ul(['<strong>Technical SEO.</strong> Slow pages, pages Google cannot read or has not indexed, broken links, duplicate content and missing structured data, found and fixed in the code.',
+            '<strong>Keyword and competitor research.</strong> What your customers search for, who ranks for it now, and which searches you can realistically win first.',
+            '<strong>Content.</strong> New and improved pages that answer those searches: service and product pages first, then guides and questions.',
+            '<strong>Links.</strong> We find relevant sites and pitch them. Links are earned, never bought.',
+            '<strong>AI search.</strong> Clear answers and structured data, so ChatGPT and Google\'s AI Overview can quote you.',
+            '<strong>Reporting.</strong> A plain-English monthly report on rankings, visitors and the enquiries or sales they bring.']) +
+        h2('Why an engineer makes a difference') +
+        p('Most SEO problems are engineering problems: a slow template, a page built in a way Google cannot read, a site move that lost its redirects. Most agencies find them and send a list to your developer, where it waits.') +
+        p('Chris Grigg, who runs Own Search, is a software engineer. He makes the fixes himself, in your site, so they go live in days. You deal with him directly, from the first audit to the monthly report.') +
+        h2('Prices') +
+        table(['Service', 'Price', 'What it is'],
+              [['Free video audit', '£0', 'A five-minute video of what is holding your site back, with the fixes in order'],
+               ['SEO audit and fix plan', '£750 one-off', 'A full technical, content and competitor audit with a prioritised plan. The most urgent technical fixes are made for you.'],
+               ['SEO growth', '£995 a month', 'Ongoing technical fixes, two new or improved pages a month, link outreach and a monthly report. No contract, cancel any time, 30-day money-back guarantee.']]) +
+        p(f'There is no VAT to add. Large sites, online shops with thousands of products and site migrations are quoted separately. {home_link("book", "Start with the free video audit")}: put your website address in the business field.') +
+        h2('How this compares with other UK prices') +
+        ul([f'{ext("https://whito.co.uk/research/uk-seo-pricing-data/", "Whito")} puts the typical UK small business at £500 to £2,000 a month, and a one-off SEO audit at £500 to £3,000.',
+            f'{ext("https://whitehat-seo.co.uk/blog/seo-package-prices", "Whitehat SEO")} says freelancers charge £300 to £2,500 a month and agencies £1,500 upwards, and that below £500 a month you should expect automated output.',
+            f'{ext("https://visionary-marketing.co.uk/blog/seo-cost-small-business", "Visionary Marketing")} gives £750 to £2,500 a month as the range where small business SEO produces results.']) +
+        p('Own Search sits at the lower end of those ranges because there is no account manager, sales team or office to pay for.') +
+        h2('How long it takes') +
+        p('Technical fixes can show within weeks. Rankings for competitive searches build more slowly, as content and links accumulate, so allow six to twelve months for the full effect. Nobody can guarantee a position, and you should be wary of anyone who does.')),
+    faqs=[('What is the difference between SEO and local SEO?', 'Local SEO gets a business found by people nearby, mainly on Google Maps, and centres on the Google Business Profile and reviews. SEO gets a website found in the main search results wherever the searcher is, and centres on technical fixes, content and links.'),
+          ('How much do SEO services cost for a small business in the UK?', 'Published UK guides put most small businesses at roughly £500 to £2,500 a month. Own Search charges £995 a month for ongoing SEO and £750 for a one-off audit and fix plan, with a free video audit first.'),
+          ('Is there a contract?', 'No. The monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.'),
+          ('Do you guarantee rankings?', 'No. Google decides rankings, so nobody can honestly guarantee them. We commit to the work, report what it achieves each month, and you can leave at any time.'),
+          ('Which website platforms do you work with?', 'Most of them, including WordPress, Shopify, Wix, Squarespace and custom-built sites. Because Chris is a software engineer, fixes can be made in the code where the platform allows it.'),
+          ('Can I have local SEO and SEO together?', 'Yes. Many businesses need both, for example a shop with local customers and an online store. The free video audit shows which will make the bigger difference first.')])
+
+
 
 def nav():
     link = 'font-family:var(--font-heading);font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text)'
@@ -1040,6 +1090,12 @@ LEGAL_LINKS = ('<a href="privacy-policy.dc.html">Privacy</a> · <a href="terms.d
 
 def guide_links(current=None, sep=' · '):
     return sep.join(f'<a href="{slug}.dc.html">{label}</a>' for slug, label in GUIDES if slug != current)
+
+
+def services_line(current=None):
+    """'Services:' footer text: local SEO (the home page) and the other service pages."""
+    links = [home_link('', 'Local SEO')] + [f'<a href="{slug}.dc.html">{label}</a>' for slug, label in SERVICES if slug != current]
+    return '<strong style="color:var(--color-text)">Services:</strong> ' + ' · '.join(links)
 
 
 def tool_links(current=None, sep=' · '):
@@ -1064,6 +1120,7 @@ def footer(current=None):
             '    </div>\n  </div>\n</section>\n\n'
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
+            f'    <p style="margin:0 0 8px">{services_line(current)}</p>\n'
             f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n{tools}'
             f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")} · {LEGAL_LINKS}</p>\n'
             '  </footer>\n</div>\n')
@@ -1168,8 +1225,10 @@ def one(s, old, new):
 
 def build_home(home):
     """Home-page changes that belong in the design: guide links and opening at a #section."""
-    home = re.sub(r'    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n(    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n)?',
-                  f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n    <span style="flex:1 0 100%">{tools_line()}</span>\n', home, flags=re.S)
+    home = re.sub(r'(?:    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Services:</strong>.*?</span>\n)?    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n(    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n)?',
+                  f'    <span style="flex:1 0 100%">{services_line()}</span>\n    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n    <span style="flex:1 0 100%">{tools_line()}</span>\n', home, flags=re.S)
+    if 'Sell online or across the UK?' not in home:
+        home = one(home, 'no VAT to add: the price you see is the price you pay.</p>', 'no VAT to add: the price you see is the price you pay. Sell online or across the UK? See our <a href="seo-services.dc.html">SEO services for small businesses</a>.</p>')
     if 'Guides:' not in home:
         home = one(home, '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between">\n',
                    '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between">\n'
