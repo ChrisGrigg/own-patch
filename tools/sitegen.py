@@ -272,9 +272,9 @@ PAGES['google-business-profile-optimisation'] = dict(
 
 PAGES['free-local-seo-audit'] = dict(
     title='Free Local SEO Audit on Video | Own Search',
-    desc='A free local SEO audit for UK small businesses: a five-minute video of your Google Business Profile with the fixes in order. No card, no sales call.',
+    desc='A free local SEO audit for UK small businesses: a 3 to 5 minute video of your Google Business Profile with the fixes in order. No card, no sales call.',
     eyebrow='Free · no card · no sales call', h1='Free local SEO audit, on video',
-    lead='Send your business name and town, and Chris records a five-minute video of your Google Business Profile: where you rank, what is holding you back, and the fixes in the order to do them. It arrives within 72 hours and is yours to keep.',
+    lead='Send your business name and town, and Chris records a 3 to 5 minute video of your Google Business Profile: where you rank, what is holding you back, and the fixes in the order to do them. It arrives within 72 hours and is yours to keep.',
     kind='Service', service='Free local SEO audit',
     body=lambda: (
         h2('What the audit covers') +
@@ -286,7 +286,7 @@ PAGES['free-local-seo-audit'] = dict(
                ['Citations &amp; competitors', 'Whether your name, address and phone match everywhere, directory coverage, and who ranks where across your town', '5'],
                ['AI answers', 'Who ChatGPT and Google\'s AI Overview name for your trade in your town', '4']]) +
         h2('What you receive') +
-        ul(['A screen-recorded video of about five minutes, with no jargon.',
+        ul(['A screen-recorded video of 3 to 5 minutes, with no jargon.',
             'Your Google Maps ranking grid as an image: where you appear from different points across your town.',
             'The three most important fixes, written out so you can forward them.']) +
         h2('How it works') +
@@ -338,7 +338,7 @@ PAGES['local-seo-cost'] = dict(
     body=lambda: (
         h2('Own Search prices') +
         table(['Service', 'Price', 'What it is'],
-              [['Free video audit', '£0', 'A five-minute video of your Google Business Profile with the fixes in order'],
+              [['Free video audit', '£0', 'A 3 to 5 minute video of your Google Business Profile with the fixes in order'],
                ['Profile &amp; reviews setup', '£495 one-off', 'Google Business Profile optimisation and listings clean-up'],
                ['Local growth', '£495 a month', 'Ongoing local SEO. No contract, cancel any time, 30-day money-back guarantee'],
                ['Local website', 'From £1,950', 'A fast website with service and town pages']]) +
@@ -439,7 +439,7 @@ PAGES['best-value-local-seo-services'] = dict(
         h3('Why an audit comes before any retainer') +
         p("The cheapest way to avoid paying for the wrong service is to find your actual gaps first. Your priorities depend on your existing profile and on who you're competing against.") +
         h3('What the Own Search video audit covers') +
-        p('We record a <a href="free-local-seo-audit.dc.html">free, personalised five-minute video teardown</a> of your Google Business Profile and deliver it within 72 hours. It covers three things:') +
+        p('We record a <a href="free-local-seo-audit.dc.html">free, personalised 3 to 5 minute video teardown</a> of your Google Business Profile and deliver it within 72 hours. It covers three things:') +
         ul(['A local ranking comparison of your visibility across town against the top three competitors',
             'A review of your categories, services and review gaps',
             'A prioritised list of fixes, in the order you should implement them']) +
@@ -535,7 +535,7 @@ PAGES['google-my-business-is-now-google-business-profile'] = dict(
         h3('Why does the order of fixes matter?') +
         p('Tradespeople have limited time. A wrong category or missing services can hold your profile back, so as a practical rule, fix those before you spend an evening on photos. Then work on reviews, which build over time.') +
         h3("What's in Own Search's free personalised video audit?") +
-        p("It's a <a href=\"free-local-seo-audit.dc.html\">free, five-minute video teardown</a> of your Google Business Profile, recorded personally and delivered within 72 hours. It includes a local ranking analysis comparing your visibility across town against the top three competitors. We also review your categories, services and review gaps to find missed opportunities. You get a prioritised list of fixes, presented in the order they should be implemented.") +
+        p("It's a <a href=\"free-local-seo-audit.dc.html\">free, 3 to 5 minute video teardown</a> of your Google Business Profile, recorded personally and delivered within 72 hours. It includes a local ranking analysis comparing your visibility across town against the top three competitors. We also review your categories, services and review gaps to find missed opportunities. You get a prioritised list of fixes, presented in the order they should be implemented.") +
         p("There's no contract and no lock-in. You can take the list and do the work yourself, or ask us about flexible local SEO support, which also carries no long-term contract.") +
         h3('Who should request one?') +
         p(f"Request one if you're ranking below the top three in the Google Maps local pack, or if you suspect your categories or reviews are holding you back. It also suits owners who are wary of agency lock-in and want to try before committing to paid work. To request yours, {home_link('book', 'get in touch with our team')}.") +
@@ -1036,7 +1036,7 @@ SEO_TICK = ('<li style="display:flex;gap:10px;align-items:flex-start"><span styl
 SEO_FAQS = [
     ('What is the difference between SEO and local SEO?', 'Local SEO gets a business found by people nearby, mainly on Google Maps, and centres on the Google Business Profile and reviews. SEO gets a website found in the main search results wherever the searcher is, and centres on technical fixes, content and links.'),
     ('How much do SEO services cost for a small business in the UK?', 'Published UK guides put most small businesses at roughly £500 to £2,500 a month. Own Search charges £995 a month for ongoing SEO and £750 for a one-off audit and fix plan, with a free video audit first. There is no VAT to add.'),
-    ('What do I get in the free SEO audit?', 'A five-minute screen-recorded video of your website: the technical problems holding it back, the searches you could be winning, how you compare with the sites ranking above you, and the fixes in the order to do them. It arrives within 72 hours, with no card and no sales call.'),
+    ('What do I get in the free SEO audit?', 'A 3 to 5 minute screen-recorded video of your website: the technical problems holding it back, the searches you could be winning, how you compare with the sites ranking above you, and the fixes in the order to do them. It arrives within 72 hours, with no card and no sales call.'),
     ('How long does SEO take to work?', 'Technical fixes can show within weeks. Rankings for competitive searches build more slowly, as content and links accumulate, so allow six to twelve months for the full effect.'),
     ('Is there a contract?', 'No. The monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.'),
     ('Do you guarantee rankings?', 'No. Google decides rankings, so nobody can honestly guarantee them. We commit to the work, report what it achieves each month, and you can leave at any time.'),
@@ -1092,7 +1092,7 @@ def seo_landing():
       </div>
 ''' for q, a in SEO_FAQS)
 
-    cards = (seo_card('Start here', 'Free SEO audit', '£0', '', 'A five-minute video teardown of your website, recorded by me.',
+    cards = (seo_card('Start here', 'Free SEO audit', '£0', '', 'A 3 to 5 minute video teardown of your website, recorded by me.',
                       ['The technical problems holding your site back', 'The searches you could be winning', 'How you compare with the sites above you', 'In your inbox within 72 hours'], True) +
              seo_card('One-off', 'SEO audit and fix plan', '£750', 'one-off', 'The full picture, and the most urgent problems fixed.',
                       ['Full technical, content and competitor audit', 'Keyword research for what you sell', 'A prioritised plan you can follow or hand over', 'The most urgent technical fixes made for you'], False) +
@@ -1127,7 +1127,7 @@ def seo_landing():
         <span style="display:block">SEO services,</span>
         <span style="display:block">done by an engineer.</span>
       </h1>
-      <p style="font-size:17px;line-height:28px;max-width:54ch;margin:28px 0 0">SEO for small businesses that sell online or beyond one town. We fix what stops Google reading your site, write the pages your customers search for and earn the links that move you up, starting with a free five-minute video audit of your website.</p>
+      <p style="font-size:17px;line-height:28px;max-width:54ch;margin:28px 0 0">SEO for small businesses that sell online or beyond one town. We fix what stops Google reading your site, write the pages your customers search for and earn the links that move you up, starting with a free 3 to 5 minute video audit of your website.</p>
       <div style="max-width:560px;margin:28px 0 0">
         <label for="seo-hero-site" style="display:block;font-size:13px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 75%,transparent);margin:0 0 8px">Your website address</label>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -1262,7 +1262,7 @@ def seo_landing():
       </div>
       <div style="border:2px solid var(--color-divider);padding:28px;background:var(--band-white)">
         <p style="font-family:var(--font-heading);font-weight:800;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 6px">What lands in your inbox</p>
-        <div style="{INBOX}"><span style="font-size:15px">A ~5 minute screen-recorded teardown of your site</span>{FREE}</div>
+        <div style="{INBOX}"><span style="font-size:15px">A 3 to 5 minute screen-recorded teardown of your site</span>{FREE}</div>
         <div style="{INBOX}"><span style="font-size:15px">The technical problems, in order of impact</span>{FREE}</div>
         <div style="{INBOX}"><span style="font-size:15px">Three searches you could be winning</span>{FREE}</div>
         <div style="display:flex;align-items:baseline;justify-content:space-between;padding-top:18px">
