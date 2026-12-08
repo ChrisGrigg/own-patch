@@ -7,7 +7,7 @@ import html, json, re, sys
 
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
-TEL = '<a href="tel:+447424059650"'
+MAILTO = '<a href="mailto:hello@ownsearch.co.uk"'
 TODAY = '2026-12-08'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
@@ -17,7 +17,7 @@ BODY = 'color-mix(in srgb,var(--color-text) 82%,transparent)'
 EYEBROW = 'display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700)'
 
 BUSINESS = {"@type": "ProfessionalService", "@id": URL + "#business", "name": "Own Search", "url": URL,
-            "telephone": "+447424059650", "areaServed": {"@type": "Country", "name": "United Kingdom"}}
+            "email": "hello@ownsearch.co.uk", "areaServed": {"@type": "Country", "name": "United Kingdom"}}
 CHRIS = {"@type": "Person", "@id": URL + "#chris", "name": "Chris Grigg",
          "description": "Software engineer and entrepreneur; founder of Own Search and Reviews Pro AI."}
 
@@ -781,7 +781,7 @@ SUSP_FORM = '''      <div id="help" style="border:2px solid var(--color-divider)
         <div role="status">
           <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 14px">Got it. I will email you back.</h2>
           <p style="font-size:16.5px;line-height:28px;margin:0;color:@BODY@">Thanks. I have your details and what you ticked. Hold off appealing until you hear from me if you can.</p>
-          <p style="font-size:15px;line-height:24px;margin:16px 0 0">Anything to add? Ring Chris on <a href="tel:+447424059650" style="font-weight:600;white-space:nowrap">07424 059650</a>.</p>
+          <p style="font-size:15px;line-height:24px;margin:16px 0 0">Anything to add? Email <a href="mailto:hello@ownsearch.co.uk" style="font-weight:600;white-space:nowrap">hello@ownsearch.co.uk</a>.</p>
         </div>
         </sc-if>
         <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
@@ -807,10 +807,10 @@ SUSP_FORM = '''      <div id="help" style="border:2px solid var(--color-divider)
             <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span>Please add your name.</span></sc-if>
             <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span>Please add an email address so I know where to reply.</span></sc-if>
             <sc-if value="{{ errBiz }}" hint-placeholder-val="{{ false }}"><span>Please add your business name and town, or your Google Business Profile link.</span></sc-if>
-            <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or ring Chris on 07424 059650.</span></sc-if>
+            <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or email hello@ownsearch.co.uk.</span></sc-if>
           </div>
           </sc-if>
-          <p style="font-size:15px;line-height:24px;margin:22px 0 0">Rather talk it through? Ring Chris on <a href="tel:+447424059650" style="font-weight:600;white-space:nowrap">07424 059650</a>.</p>
+          <p style="font-size:15px;line-height:24px;margin:22px 0 0">Have a question first? Email <a href="mailto:hello@ownsearch.co.uk" style="font-weight:600;white-space:nowrap">hello@ownsearch.co.uk</a>.</p>
         </div>
         </sc-if>
       </div>
@@ -955,7 +955,7 @@ PAGES['privacy-policy'] = dict(
     lead='This policy explains what information Own Search collects through ownsearch.co.uk and its services, how it is used and who it is shared with.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
-        p(f'Own Search is owned and operated by {COMPANY}. “We”, “us” and “our” mean CAG Software Ltd. You can contact us at {MAIL} or on {TEL}>07424 059650</a>.') +
+        p(f'Own Search is owned and operated by {COMPANY}. “We”, “us” and “our” mean CAG Software Ltd. You can contact us at {MAIL}.') +
         h2('1. Information we collect') +
         ul(['<strong>Audit requests.</strong> When you ask for a free video audit we collect your name, your email address, your business name and town or Google Business Profile link, and what you would like us to look at.',
             '<strong>Client information.</strong> If you become a client we collect the business details, contact details and billing details we need to do the work and invoice you. With your permission we are given access to accounts such as your Google Business Profile and website.',
@@ -1080,7 +1080,6 @@ def nav():
             f'  <a class="nav-brand" href="{HOME_DC}" data-to="" style="margin-right:auto;font-size:18px;color:var(--color-text)">Own Search</a>\n'
             '  <div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px">\n'
             f'    {home_link("", "Home", link)}\n    {home_link("pricing", "Pricing", link)}\n'
-            f'    {TEL} style="font-family:var(--font-heading);font-weight:800;font-size:15px;white-space:nowrap;color:var(--color-text)">07424 059650</a>\n'
             f'    {home_link("book", "Get my free video audit", "color:var(--color-bg);font-size:14px", "btn btn-primary")}\n'
             '  </div>\n</nav>\n')
 
@@ -1122,7 +1121,7 @@ def footer(current=None):
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
             f'    <p style="margin:0 0 8px">{services_line(current)}</p>\n'
             f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n{tools}'
-            f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {TEL}>07424 059650</a> · {home_link("", "Home")} · {LEGAL_LINKS}</p>\n'
+            f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {MAILTO}>hello@ownsearch.co.uk</a> · {home_link("", "Home")} · {LEGAL_LINKS}</p>\n'
             '  </footer>\n</div>\n')
 
 
