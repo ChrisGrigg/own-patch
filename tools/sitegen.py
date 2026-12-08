@@ -1097,9 +1097,9 @@ def seo_landing():
              seo_card('One-off', 'SEO audit and fix plan', '£750', 'one-off', 'The full picture, and the most urgent problems fixed.',
                       ['Full technical, content and competitor audit', 'Keyword research for what you sell', 'A prioritised plan you can follow or hand over', 'The most urgent technical fixes made for you'], False) +
              seo_card('Monthly', 'SEO growth', '£995', '/month', 'The ongoing work that moves you up the results and keeps you there.',
-                      ['Technical fixes made in your site, not sent as a list', 'Two new or improved pages every month', 'Link outreach to relevant sites, never bought links', 'AI search: structured data and clear answers', 'Plain-English monthly report: rankings, visitors, enquiries', 'Allow 6 to 12 months for full results. No contract: cancel any time', '30-day money-back guarantee'], True, accent=True))
+                      ['Technical fixes made in your site, not sent as a list', 'Two new or improved pages every month', 'Link outreach to relevant sites', 'AI search: structured data and clear answers', 'Plain-English monthly report: rankings, visitors, enquiries', 'Allow 6 to 12 months for full results. No contract: cancel any time', '30-day money-back guarantee'], True, accent=True))
 
-    rows = row('01', 'A site Google can read', 'Slow pages, pages Google has not indexed, broken links, duplicate content and missing structured data. These hold back everything else, so they come first, and they are fixed in the code instead of being sent to your developer as a list.', first=True) + row('02', 'Pages that answer the search', 'We research what your customers type, who ranks for it now and which searches you can realistically win first. Then we write or improve the pages that answer them: service and product pages first, then guides and questions.') + row('03', 'Links you earn', 'Google still reads links from other sites as a vote of confidence. We find relevant sites and pitch them one by one. No bought links and no link farms, because those get sites penalised.')
+    rows = row('01', 'A site Google can read', 'Slow pages, pages Google has not indexed, broken links, duplicate content and missing structured data. These hold back everything else, so they come first, and they are fixed in the code instead of being sent to your developer as a list.', first=True) + row('02', 'Pages that answer the search', 'We research what your customers type, who ranks for it now and which searches you can realistically win first. Then we write or improve the pages that answer them: service and product pages first, then guides and questions.') + row('03', 'Links you earn', 'Google still reads links from other sites as a vote of confidence. We find relevant sites and pitch them one by one.')
     abouts = about('Engineer', 'I build the fix myself', 'Slow templates, pages Google cannot render, lost redirects, broken structured data. I fix them in the code instead of passing them on.') + about('SEO', 'I work on what moves rankings', 'Technical health first, then the pages your customers search for, then links. In that order, because each one depends on the last.') + about('Business owner', 'I have had to win my own customers', 'SEO is how I have grown my own businesses, including <a href="https://reviewsproai.com" target="_blank" rel="noopener" style="font-weight:600">Reviews Pro AI</a>. I judge the work by enquiries and sales, not ranking reports.')
     table_rows = ''.join(f'<tr><th scope="row" style="text-align:left;font-weight:600;padding:12px 12px 12px 0;border-bottom:1px solid var(--color-divider);vertical-align:top">{a}</th><td style="padding:12px 12px 12px 0;border-bottom:1px solid var(--color-divider);vertical-align:top">{b}</td><td style="padding:12px 12px 12px 0;border-bottom:1px solid var(--color-divider);vertical-align:top">{c}</td></tr>' for a, b, c in [
           ('Best for', 'Trades, shops and services with customers nearby', 'Online shops, software, and firms that sell nationally'),
@@ -1108,26 +1108,52 @@ def seo_landing():
           ('Typical timescale', 'Around 3 months', '6 to 12 months'),
           ('Own Search price', '£495 a month', '£995 a month')])
 
+    LOG = 'display:flex;justify-content:space-between;gap:12px'
+    WARN, BAD, DIM, LINE = '#ffb86b', '#ff8a8a', '#b5aeab', '#3d3937'
+    log = ''.join(f'        <div style="{LOG}"><span>{p}</span><span style="color:{c};text-align:right">{t}</span></div>\n' for p, t, c in [
+        ('/services', 'loads in 4.2s · slow', WARN),
+        ('/blog/guide-to-x', 'competing with /guide', WARN),
+        ('/locations/leeds', 'noindex · hidden from Google', BAD),
+        ('/pricing', 'missing structured data', WARN),
+        ('AI answers', 'not cited', BAD)])
+    totals = ''.join(f'        <div><div style="font-size:12px;line-height:16px;color:{DIM}">{l}</div><div style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:34px;color:{c}">{n}</div></div>\n'
+                     for l, n, c in [('Technical', '47', '#ffffff'), ('Content gaps', '23', '#ffffff'), ('Quick wins', '12', '#ff7a63')])
+
     return f'''<div style="background:var(--band-beige)">
-  <section style="max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,112px) clamp(20px,5vw,72px) 84px;text-align:center">
-    <span style="{EYEBROW};font-feature-settings:'tnum' 1;margin:0 0 22px">SEO services for UK small businesses</span>
-    <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(40px,5.8vw,78px);line-height:1.06;letter-spacing:-0.02em;margin:0">
-      <span style="display:block">SEO services,</span>
-      <span style="display:block">done by an engineer.</span>
-    </h1>
-    <p style="font-size:17px;line-height:28px;max-width:58ch;margin:36px auto 0">SEO for small businesses that sell online or beyond one town. We fix what stops Google reading your site, write the pages your customers search for and earn the links that move you up, starting with a free five-minute video audit of your website.</p>
-    <div style="max-width:640px;margin:32px auto 0;text-align:left">
-      <label for="seo-hero-site" style="display:block;font-size:13px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 75%,transparent);margin:0 0 8px">Your website address</label>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <input id="seo-hero-site" class="input" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" value="{{{{ site }}}}" onChange="{{{{ setSite }}}}" onKeyDown="{{{{ siteKey }}}}" style="flex:1 1 260px;min-width:0;min-height:44px;background:var(--band-white)" />
-        <button type="button" class="btn btn-primary" style="min-height:44px" onClick="{{{{ goForm }}}}">Get my free SEO audit</button>
+  <section style="max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,96px) clamp(20px,5vw,72px) 84px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px clamp(32px,5vw,72px);align-items:center">
+    <div>
+      <span style="{EYEBROW};font-feature-settings:'tnum' 1;margin:0 0 22px">SEO services for UK small businesses</span>
+      <h1 style="font-family:var(--font-heading);font-weight:800;font-size:clamp(38px,4.6vw,64px);line-height:1.06;letter-spacing:-0.02em;margin:0">
+        <span style="display:block">SEO services,</span>
+        <span style="display:block">done by an engineer.</span>
+      </h1>
+      <p style="font-size:17px;line-height:28px;max-width:54ch;margin:28px 0 0">SEO for small businesses that sell online or beyond one town. We fix what stops Google reading your site, write the pages your customers search for and earn the links that move you up, starting with a free five-minute video audit of your website.</p>
+      <div style="max-width:560px;margin:28px 0 0">
+        <label for="seo-hero-site" style="display:block;font-size:13px;line-height:18px;letter-spacing:0.04em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 75%,transparent);margin:0 0 8px">Your website address</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <input id="seo-hero-site" class="input" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" value="{{{{ site }}}}" onChange="{{{{ setSite }}}}" onKeyDown="{{{{ siteKey }}}}" style="flex:1 1 220px;min-width:0;min-height:44px;background:var(--band-white)" />
+          <button type="button" class="btn btn-primary" style="min-height:44px" onClick="{{{{ goForm }}}}">Get my free SEO audit</button>
+        </div>
+        <p style="font-size:13px;line-height:20px;margin:10px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)">Free. No card, no call booked. Local business? See <a href="{HOME_DC}" data-to="">local SEO</a> instead.</p>
       </div>
-      <p style="font-size:13px;line-height:20px;margin:10px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)">Free. No card, no call booked. Local business? See <a href="{HOME_DC}" data-to="">local SEO</a> instead.</p>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:32px">
+        <img src="chris-grigg.jpg" alt="Chris Grigg" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--band-white);box-shadow:0 2px 8px rgba(0,0,0,0.15)">
+        <span style="display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px"><span style="font-weight:600">Run by Chris Grigg. I record every audit video myself</span><span style="color:{MUTED}">Software engineer · Entrepreneur · Founder of Reviews Pro AI · <a href="#about">About me</a></span></span>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:36px;text-align:left">
-      <img src="chris-grigg.jpg" alt="Chris Grigg" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--band-white);box-shadow:0 2px 8px rgba(0,0,0,0.15)">
-      <span style="display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px"><span style="font-weight:600">Run by Chris Grigg. I record every audit video myself</span><span style="color:{MUTED}">Software engineer · Entrepreneur · Founder of Reviews Pro AI · <a href="#about">About me</a></span></span>
-    </div>
+    <figure aria-label="Example of what an audit finds" style="margin:0;background:#201e1d;color:#e7e2df;border:2px solid #201e1d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:22px;min-width:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid {LINE};color:{DIM}">
+        <div aria-hidden="true" style="display:flex;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#57504c"></span><span style="width:10px;height:10px;border-radius:50%;background:#57504c"></span><span style="width:10px;height:10px;border-radius:50%;background:#57504c"></span></div>
+        <span>ownsearch › sample audit</span>
+      </div>
+      <div style="padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+        <div style="color:{DIM}">$ audit yourbusiness.co.uk</div>
+{log}        <div style="height:1px;background:{LINE};margin:6px 0"></div>
+        <div style="{LOG};color:#ffffff"><span>Fix list ready</span><span style="color:#ff7a63;text-align:right">in the order to do them ✓</span></div>
+      </div>
+      <div style="padding:18px 22px;border-top:1px solid {LINE};display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-family:var(--font-body)">
+{totals}      </div>
+    </figure>
   </section>
 </div>
 
@@ -1137,7 +1163,7 @@ def seo_landing():
       <div><p style="{STAT_N}">Free</p><p style="{STAT_L}">Video audit of your website</p></div>
       <div><p style="{STAT_N}">72 hrs</p><p style="{STAT_L}">In your inbox, recorded by a human, not a tool</p></div>
       <div><p style="{STAT_N}">Days</p><p style="{STAT_L}">Not months, for technical fixes to go live</p></div>
-      <div><p style="{STAT_N}">0</p><p style="{STAT_L}">Contracts, account managers or bought links</p></div>
+      <div><p style="{STAT_N}">0</p><p style="{STAT_L}">Contracts or account managers</p></div>
     </div>
   </section>
 </div>
