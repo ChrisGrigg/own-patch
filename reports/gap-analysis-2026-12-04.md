@@ -4,7 +4,7 @@
 
 - **Total gap zone keywords (positions 5-20):** 0
 - **Top opportunity:** `seo for tradesmen` — 7 impressions, current position 93.1
-- **Biggest mover:** None; the 2026-12-03 snapshot had no query rows, so no 3+ position movement can be measured.
+- **Biggest mover:** None; a same-day refresh returned unchanged positions, with no 3+ position movement.
 
 ## Keyword Cards
 
@@ -23,7 +23,7 @@
 
 ## Movement Report
 
-No keywords moved 3 or more positions because the previous snapshot contains no query rows to compare.
+No keywords moved 3 or more positions during this refresh. The 11 current rows have unchanged positions relative to the prior 2026-12-04 snapshot.
 
 ## Recommended Focus
 

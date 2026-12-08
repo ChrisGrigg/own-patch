@@ -90,8 +90,10 @@ Visitor analytics are opt-in. `CONSENT` in `tools/sitegen.py` stores the choice 
 
 ## Skills Available
 - /skills/gap-finder.md — keyword discovery and monitoring
+- /skills/opportunities-finder.md — new keyword discovery and monitoring
 - /skills/competitor-intel.md — competitive intelligence
 - /skills/brand-writer.md — content planning and article writing
+- /skills/audit-content.md — police for duplication that google won't like
 
 ## Session Start Protocol
 1. Confirm which skill(s) are being used today
