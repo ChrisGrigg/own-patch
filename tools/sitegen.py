@@ -8,7 +8,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 MAILTO = '<a href="mailto:hello@ownsearch.co.uk"'
-TODAY = '2026-12-08'
+TODAY = '2026-12-10'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -39,6 +39,7 @@ SERVICES = [  # slug, short label
 TOOLS = [  # slug, short label
     ('google-review-calculator', 'Google review calculator'),
     ('google-business-profile-suspended', 'Suspended profile checklist'),
+    ('google-review-qr-code-generator', 'Review QR code generator'),
 ]
 
 # Visitor tracking (Gojiberry and Microsoft Clarity) loads only after the visitor accepts the banner.
@@ -712,7 +713,7 @@ PAGES['google-review-calculator'] = dict(
         p('The rating you see now is rounded as well. A profile showing 4.3 could be anywhere from 4.25 to just under 4.35, which is why you get a range as well as a single number. Every new review is assumed to be 5 stars. If some are lower, you will need more.') +
         h2('What the number does not tell you') +
         p('A better rating helps customers choose you, but it is not the only thing that counts. New reviews arriving regularly matter as well as the average, and so do your category, your profile and your website. <a href="how-to-rank-higher-on-google-maps.dc.html">How to rank higher on Google Maps</a> covers the rest, in order.') +
-        p('Do not buy reviews, and do not ask only your happiest customers. Both break Google\'s rules and can get reviews removed or a <a href="google-business-profile-suspended.dc.html">profile suspended</a>. Ask every customer, and reply to the reviews you get.')),
+        p('Do not buy reviews, and do not ask only your happiest customers. Both break Google\'s rules and can get reviews removed or a <a href="google-business-profile-suspended.dc.html">profile suspended</a>. Ask every customer, and reply to the reviews you get. The <a href="google-review-qr-code-generator.dc.html">review QR code generator</a> gives you a code and a card to ask with.')),
     faqs=[('How many 5-star reviews does it take to cancel out a 1-star review?', 'It depends on your average. At 4.5 it takes seven 5-star reviews to bring the average back to where it was. At 4.8 it takes nineteen. The higher your rating, the more one bad review costs.'),
           ('How does Google work out your star rating?', 'Google says the review score is the average of all the ratings published on Google for the business. Profiles show that average to one decimal place.'),
           ('Why has my rating not changed after a new review?', 'Google says it can take up to two weeks for the review score to update after someone leaves a new review.'),
@@ -943,6 +944,272 @@ PAGES['google-business-profile-suspended'] = dict(
           ('What if my appeal is not approved?', 'You can ask Google for an additional review using its appeals form and add evidence you left out the first time. Fix anything on the profile that breaks the guidelines before you ask.'),
           ('Should I create a new Google Business Profile instead?', 'No. Google allows one profile per business, and a new profile set up to replace a suspended one is likely to be suspended as well.'),
           ('Why was my profile suspended when I did nothing wrong?', 'Google uses automated checks as well as reports from other people, and they can catch genuine businesses. If your profile follows the guidelines, appeal with proof that the business is real and the details are accurate.')])
+
+
+QR_HEADINGS = ['Leave us a Google review', 'How did we do?', 'Happy with the job?']
+QR_BIG = 'font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:0'
+
+QR_TOOL = '''      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px clamp(24px,5vw,56px);align-items:start;margin:36px 0 12px">
+        <div style="display:grid;gap:24px">
+          <div>
+            <label for="qr-link" style="@LABEL@">Your Google review link</label>
+            <input id="qr-link" class="input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://g.page/r/…/review" value="{{ link }}" onChange="{{ setLink }}" style="@INPUT@" />
+            <span style="@HINT@">Paste the link from Get more reviews in your Business Profile. A Place ID works too.</span>
+          </div>
+          <div>
+            <label for="qr-biz" style="@LABEL@">Business name for the card</label>
+            <input id="qr-biz" class="input" type="text" autocomplete="organization" placeholder="Whitfield Heating" value="{{ biz }}" onChange="{{ setBiz }}" style="@INPUT@" />
+          </div>
+          <div>
+            <span id="qr-heading-label" style="@LABEL@">Line above the code</span>
+            <div class="seg" role="radiogroup" aria-labelledby="qr-heading-label" style="background:var(--band-white);flex-wrap:wrap">
+@HEADINGS@            </div>
+          </div>
+        </div>
+        <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px 26px 26px">
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p style="@BIG@">Paste your review link to make the code</p>
+            <p style="font-size:15.5px;line-height:26px;margin:12px 0 0;color:@BODY@">The QR code appears here as soon as the link is in. Nothing is sent anywhere: the code is made in your browser.</p>
+          </div>
+          </sc-if>
+          <sc-if value="{{ bad }}" hint-placeholder-val="{{ false }}">
+          <p style="@BIG@">{{ badLine }}</p>
+          </sc-if>
+          <sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div role="img" aria-label="QR code for your Google review link" style="width:min(100%,220px);aspect-ratio:1;background-color:#fff;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;background-image:url({{ qrSrc }})"></div>
+            <p style="font-size:14px;line-height:22px;margin:16px 0 0;word-break:break-all;color:@BODY@">{{ cleanLink }}</p>
+            <sc-if value="{{ profileLink }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:14.5px;line-height:24px;margin:12px 0 0;color:@BODY@">This looks like a link to your profile, not to the review box. It will work, but customers have one more tap to make. The link from Get more reviews is better.</p>
+            </sc-if>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+              <a class="btn btn-primary" href="{{ qrSrc }}" download="google-review-qr-code.png" style="color:var(--color-bg);min-height:44px">Download QR code</a>
+              <a class="btn btn-secondary" href="{{ cleanLink }}" target="_blank" rel="noopener" style="color:var(--color-text);min-height:44px">Test the link</a>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+      <div id="card" style="border:2px solid var(--color-divider);padding:28px clamp(20px,4vw,32px) 30px;margin:28px 0 12px">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div role="status">
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 14px">Your card is downloading.</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 20px;color:@BODY@">It is an A6 image ready to print. Scan it with your own phone before you print a batch. Change the name or the line above and download it again as often as you like.</p>
+          <button type="button" class="btn btn-secondary" style="min-height:44px" onClick="{{ card }}">Download the card again</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 12px">Get the print-ready card</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 24px;color:@BODY@">An A6 card with your business name, the line you chose and the QR code, ready for a counter, a van window or to leave with the customer. Tell me who you are and it downloads straight away. I will email you once to offer a free video audit of your profile.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+            <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Dan Whitfield" value="{{ fName }}" onChange="{{ setName }}" /></label>
+            <label class="field"><span>Your email</span><input class="input" type="email" name="email" autocomplete="email" placeholder="dan@whitfieldheating.co.uk" value="{{ fEmail }}" onChange="{{ setEmail }}" /></label>
+          </div>
+          <div style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Download my card</button>
+            <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
+          </div>
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
+            <sc-if value="{{ errLink }}" hint-placeholder-val="{{ false }}"><span>Paste your Google review link at the top of the page first.</span></sc-if>
+            <sc-if value="{{ errBiz }}" hint-placeholder-val="{{ false }}"><span>Please add your business name. It is printed on the card.</span></sc-if>
+            <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span>Please add your name.</span></sc-if>
+            <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span>Please add an email address.</span></sc-if>
+            <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or email hello@ownsearch.co.uk.</span></sc-if>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+      </div>
+'''
+
+
+def review_qr_tool():
+    """The QR generator and the card form. Bindings ({{ ... }}) are filled by QR_SCRIPT."""
+    headings = ''.join(f'              <label class="seg-opt" style="font-size:15px;padding:10px 12px"><input type="radio" name="qr-heading" checked="{{{{ hd{i} }}}}" onChange="{{{{ ph{i} }}}}" style="position:absolute;opacity:0" />{esc(t)}</label>\n'
+                       for i, t in enumerate(QR_HEADINGS))
+    t = QR_TOOL
+    for a, b in (('@HEADINGS@', headings), ('@LABEL@', CALC_LABEL), ('@INPUT@', CALC_INPUT), ('@HINT@', CALC_HINT), ('@BIG@', QR_BIG), ('@BODY@', BODY)):
+        t = t.replace(a, b)
+    return t
+
+
+# Logic for the QR generator. The code is drawn in the browser with vendor/qrcode.js and holds the
+# review link itself, so it does not depend on this site once it is printed.
+QR_SCRIPT = '''class Component extends DCLogic {
+  state = { link: "", biz: "", heading: 0, fName: "", fEmail: "", sending: false, sent: false, formError: "" };
+
+  // Turn what was pasted into a link. Returns { url, direct } or { error }.
+  parse(raw) {
+    const text = raw.trim();
+    if (!text) return { empty: true };
+    if (/^[A-Za-z0-9_-]{20,}$/.test(text)) return { url: "https://search.google.com/local/writereview?placeid=" + text, direct: true };
+    let u;
+    try { u = new URL(/^https?:\\/\\//i.test(text) ? text : "https://" + text); } catch (e) { u = null; }
+    const host = u ? u.hostname.toLowerCase() : "";
+    const google = /(^|\\.)google\\.[a-z.]+$/.test(host) || /(^|\\.)(g\\.page|goo\\.gl|g\\.co)$/.test(host);
+    if (!u || !google) return { error: "That is not a Google link. Paste the review link from your Business Profile." };
+    const direct = /\\/review\\/?$/.test(u.pathname) || /writereview/.test(u.pathname);
+    return { url: u.href, direct };
+  }
+
+  // Draw the QR code for a link on a canvas, about `size` pixels wide with a quiet border.
+  draw(url, size) {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    const n = qr.getModuleCount(), quiet = 4;
+    const scale = Math.max(1, Math.floor(size / (n + quiet * 2)));
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = (n + quiet * 2) * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#000000";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+    }
+    return canvas;
+  }
+
+  // A blob: address for the code image, remade only when the link changes.
+  qrSrc(url) {
+    if (!this._qr || this._qr.url !== url) {
+      if (this._qr) URL.revokeObjectURL(this._qr.src);
+      const bin = atob(this.draw(url, 1000).toDataURL("image/png").split(",")[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      this._qr = { url, src: URL.createObjectURL(new Blob([bytes], { type: "image/png" })) };
+    }
+    return this._qr.src;
+  }
+
+  // The A6 card at 300 dpi: business name, the chosen line, the code and a short instruction.
+  card() {
+    const HEADINGS = @HEADINGS@;
+    const parsed = this.parse(this.state.link);
+    if (!parsed.url) return;
+    const W = 1240, H = 1748, font = (px) => "800 " + px + "px Archivo, system-ui, sans-serif";
+    const make = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#111111"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      const fit = (text, px, min, y, maxLines) => {
+        // shrink until the wrapped text fits the lines allowed, then draw it
+        for (; px >= min; px -= 4) {
+          ctx.font = font(px);
+          const lines = [];
+          let line = "";
+          text.split(/\\s+/).forEach((word) => {
+            const next = line ? line + " " + word : word;
+            if (ctx.measureText(next).width > W - 200 && line) { lines.push(line); line = word; } else line = next;
+          });
+          lines.push(line);
+          const wide = lines.some((l) => ctx.measureText(l).width > W - 200);
+          if ((lines.length <= maxLines && !wide) || px === min) {
+            lines.slice(0, maxLines).forEach((l, i) => ctx.fillText(l, W / 2, y + i * px * 1.12));
+            return y + (Math.min(lines.length, maxLines) - 1) * px * 1.12;
+          }
+        }
+        return y;
+      };
+      const nameEnd = fit(this.state.biz.trim(), 64, 40, 200, 2);
+      const headEnd = fit(HEADINGS[this.state.heading], 108, 64, nameEnd + 190, 2);
+      const code = this.draw(parsed.url, 860);
+      const top = Math.max(headEnd + 90, 600);
+      ctx.drawImage(code, (W - code.width) / 2, top);
+      ctx.font = font(46);
+      ctx.fillText("Scan with your phone camera", W / 2, Math.min(top + code.height + 110, H - 90));
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "google-review-card.png";
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    // wait for the page font so the card matches; draw anyway if it cannot load
+    if (document.fonts && document.fonts.load) document.fonts.load(font(108)).then(make, make); else make();
+  }
+
+  send() {
+    if (this.state.sending) return;
+    const parsed = this.parse(this.state.link);
+    const name = this.state.fName.trim(), email = this.state.fEmail.trim(), biz = this.state.biz.trim();
+    let formError = "";
+    if (!parsed.url) formError = "link";
+    else if (!biz) formError = "biz";
+    else if (!name) formError = "name";
+    else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) formError = "email";
+    if (formError) { this.setState({ formError }); return; }
+    this.setState({ sending: true, formError: "" });
+    fetch("https://formspree.io/f/xkjrkqpo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name, email, business: biz, review_link: parsed.url, page: "Review QR code generator", _subject: "Review QR card: " + biz })
+    }).then((r) => {
+      if (!r.ok) throw new Error("send failed");
+      this.setState({ sending: false, sent: true });
+      this.card();
+    }).catch(() => {
+      this.setState({ sending: false, formError: "send" });
+    });
+  }
+
+  renderVals() {
+    const parsed = this.parse(this.state.link);
+    const err = this.state.formError;
+    const vals = {
+      link: this.state.link, biz: this.state.biz, fName: this.state.fName, fEmail: this.state.fEmail,
+      setLink: (e) => this.setState({ link: e.target.value }),
+      setBiz: (e) => this.setState({ biz: e.target.value }),
+      setName: (e) => this.setState({ fName: e.target.value }),
+      setEmail: (e) => this.setState({ fEmail: e.target.value }),
+      empty: !!parsed.empty, bad: !!parsed.error, badLine: parsed.error || "", ok: !!parsed.url,
+      qrSrc: parsed.url ? this.qrSrc(parsed.url) : "", cleanLink: parsed.url || "", profileLink: !!parsed.url && !parsed.direct,
+      send: () => this.send(), card: () => this.card(),
+      sending: this.state.sending, sent: this.state.sent, notSent: !this.state.sent,
+      hasError: !!err, errLink: err === "link", errBiz: err === "biz", errName: err === "name", errEmail: err === "email", errSend: err === "send"
+    };
+    @HEADING_VALS@.forEach((i) => {
+      vals["hd" + i] = this.state.heading === i;
+      vals["ph" + i] = () => this.setState({ heading: i });
+    });
+    return vals;
+  }
+}'''.replace('@HEADINGS@', json.dumps(QR_HEADINGS)).replace('@HEADING_VALS@', json.dumps(list(range(len(QR_HEADINGS)))))
+
+GOOGLE_REVIEW_LINK = 'https://support.google.com/business/answer/16816815'
+
+PAGES['google-review-qr-code-generator'] = dict(
+    title='Google Review QR Code Generator: Free Printable Card | Own Search',
+    desc='Free Google review QR code generator. Paste your review link to get a QR code and a print-ready card for your counter, van or invoices. Works on a phone.',
+    eyebrow='Free tool · no sign-up for the QR code', h1='Google review QR code generator: make a code and a printable card',
+    lead='Paste your Google review link and get a QR code your customers can scan to leave a review. Download the code on its own, or get an A6 card with your business name on it, ready to print.',
+    kind='Tool', tool='Google review QR code generator', date='2026-12-10', updated='10 December 2026',
+    buttons=False, script=QR_SCRIPT, vendor=['qrcode.js'],
+    body=lambda: (
+        review_qr_tool() +
+        h2('Where to find your Google review link') +
+        p(f'Google gives every Business Profile its own review link. These are {ext(GOOGLE_REVIEW_LINK, "Google’s steps")}:') +
+        ul(['<strong>Go to your Business Profile.</strong> Search for your business name on Google while signed in to the account that manages it.',
+            '<strong>Select Read reviews, then Get more reviews.</strong>',
+            '<strong>Copy the link</strong> and paste it into the box at the top of this page.'], ordered=True) +
+        p('Google shows its own QR code on that screen too, but only in a computer browser. This page works on a phone as well, and gives you a card you can print.') +
+        h2('Where to put the code') +
+        ul(['<strong>On a card you leave with the customer</strong> when the job is finished, while it is still fresh.',
+            '<strong>On invoices, quotes and receipts.</strong>',
+            '<strong>In the van window or on the counter.</strong>',
+            '<strong>In thank-you emails.</strong> Use the link itself there, not the code.']) +
+        p('Scan a printed copy with your own phone before you print a batch.') +
+        h2('Ask the right way') +
+        p('Ask every customer, not only the ones you expect to be happy, and do not offer anything in return. Google says business owners should not offer incentives for reviews. The <a href="google-review-calculator.dc.html">Google review calculator</a> shows how many 5-star reviews it takes to lift your rating.')),
+    faqs=[('Is the QR code free, and will it stop working?', 'It is free. The code holds your Google review link itself and does not pass through this site, so it keeps working for as long as Google keeps your link working.'),
+          ('Does Google make its own review QR code?', 'Yes. In your Business Profile, select Read reviews and then Get more reviews. Google shows a link and a QR code there, but the QR code only appears in a computer browser.'),
+          ('Can I offer a discount for a review?', 'No. Google says business owners should not offer incentives to customers to leave reviews.'),
+          ('What is a Place ID?', 'It is the ID Google gives each place on Google Maps. If you paste a Place ID instead of a link, the tool builds the review link from it.'),
+          ('How big should I print the QR code?', 'Bigger is safer. Keep the white border around it, and scan a printed copy with your own phone before you print a batch.')])
 
 
 COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'
@@ -1359,7 +1626,7 @@ PAGES['seo-services'] = dict(
 def nav(landing=False):
     link = 'font-family:var(--font-heading);font-weight:800;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-text)'
     return ('<nav class="nav" style="padding:14px clamp(20px,5vw,72px);position:sticky;top:0;background:var(--band-white);border-bottom:1px solid color-mix(in srgb,var(--color-text) 12%,transparent);z-index:5">\n'
-            f'  <a class="nav-brand" href="{HOME_DC}" data-to="" style="margin-right:auto;font-size:18px;color:var(--color-text)">Own Search</a>\n'
+            f'  <a class="nav-brand" href="{HOME_DC}" data-to="" aria-label="Own Search home" style="margin-right:auto;display:flex;align-items:center;flex:none">{LOGO_NAV}</a>\n'
             '  <div style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px">\n'
             + (f'    {home_link("", "Local SEO", link)}\n    <a href="#pricing" style="{link}">Pricing</a>\n'
                f'    <a class="btn btn-primary" href="#seo-audit" style="color:var(--color-bg);font-size:14px">Get my free SEO audit</a>\n' if landing else
@@ -1367,6 +1634,11 @@ def nav(landing=False):
                f'    {home_link("book", "Get my free video audit", "color:var(--color-bg);font-size:14px", "btn btn-primary")}\n') +
             '  </div>\n</nav>\n')
 
+
+LOGO_NAV = '<img src="logo-horizontal.png" alt="Own Search" width="229" height="28" style="display:block;flex:none;height:clamp(22px,6vw,28px);width:auto;max-width:none">'
+LOGO_FOOT = '<img src="logo-horizontal.png" alt="Own Search" width="246" height="30" style="display:block;height:30px;width:auto">'
+ICONS = '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#D63A2F">\n'
+ICON_BLOCK = re.compile(r'(?:<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n)+<meta name="theme-color"[^>]*>\n')
 
 LEGAL_LINKS = ('<a href="privacy-policy.dc.html">Privacy</a> · <a href="terms.dc.html">Terms</a> · '
                '<a href="#privacy-choices" data-privacy-choices>Privacy choices</a>')
@@ -1404,6 +1676,7 @@ def footer(current=None, band=True):
     return (red +
             '<div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px)">\n'
             f'  <footer style="padding:48px 0;font-size:13px;line-height:28px;color:{MUTED}">\n'
+            f'    <p style="margin:0 0 18px">{LOGO_FOOT}</p>\n'
             f'    <p style="margin:0 0 8px">{services_line(current)}</p>\n'
             f'    <p style="margin:0 0 8px"><strong style="color:var(--color-text)">Guides:</strong> {guide_links(current)}</p>\n{tools}'
             f'    <p style="margin:0">Own Search · ownsearch.co.uk · Local SEO for small business across the UK · {MAILTO}>hello@ownsearch.co.uk</a> · {home_link("", "Home")} · {LEGAL_LINKS}</p>\n'
@@ -1420,6 +1693,7 @@ def page_dc(slug, pg, helmet):
     TAIL = '' if legal else faq_block(pg["faqs"], pg.get("faq_title", "Common questions")) + f'      <p style="font-size:14px;line-height:22px;margin:36px 0 0;color:{MUTED}">Written by Chris Grigg, founder of Own Search. Last updated {pg.get("updated", "30 November 2026")}.</p>\n'
     crumbs = f'{home_link("", "Home", "color:inherit")} / {esc(pg["h1"].split(":")[0])}'
     script = pg.get('script') or 'class Component extends DCLogic {\n  renderVals() { return {}; }\n}'
+    vendor = ''.join(f'<script src="./vendor/{f}"></script>\n' for f in pg.get('vendor', []))
     if pg.get('landing'):
         return f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -1451,7 +1725,7 @@ def page_dc(slug, pg, helmet):
 <head>
 <meta charset="utf-8">
 {VIEWPORT}<title>{esc(pg["title"])}</title>
-<script src="./support.js"></script>
+{vendor}<script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -1514,7 +1788,7 @@ def page_ld(slug, pg):
 def head(title, desc, url, ld):
     j = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     t, d = html.escape(title), html.escape(desc)
-    return (f'<meta name="description" content="{d}">\n<link rel="canonical" href="{url}">\n'
+    return (f'<meta name="description" content="{d}">\n<link rel="canonical" href="{url}">\n{ICONS}'
             '<meta name="robots" content="index, follow, max-image-preview:large">\n'
             '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
@@ -1533,6 +1807,16 @@ def one(s, old, new):
     return s.replace(old, new)
 
 
+def patch_home(home):
+    """Logo in the design home nav and footer (idempotent)."""
+    home = re.sub(r'(<span class="nav-brand"[^>]*>)Own Search(?:<span[^>]*>ownsearch\.co\.uk</span>)?(</span>)',
+                  lambda m: re.sub(r'style="[^"]*"', 'style="margin-right:auto;display:flex;align-items:center;flex:none"', m.group(1), count=1) + LOGO_NAV + m.group(2), home)
+    if LOGO_FOOT not in home:
+        home = re.sub(r'([ \t]*)<span( style="[^"]*")?>(?=Own Search · ownsearch\.co\.uk ·)',
+                      lambda m: f'{m.group(1)}<span style="flex:1 0 100%;margin:0 0 6px">{LOGO_FOOT}</span>\n' + m.group(0), home, count=1)
+    return home
+
+
 def build_home(home):
     """Home-page changes that belong in the design: guide links and opening at a #section."""
     home = re.sub(r'(?:    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Services:</strong>.*?</span>\n)?    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n(    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n)?',
@@ -1545,6 +1829,7 @@ def build_home(home):
                    f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n')
     if 'data-privacy-choices' not in home:
         home = one(home, 'included with every package · Privacy · Terms</span>', 'included with every package · ' + LEGAL_LINKS + '</span>')
+    home = patch_home(home)
     if 'componentDidMount' not in home:
         home = one(home, '  get page() {', '''  componentDidMount() {
     const id = (window.location.hash || "").slice(1);
@@ -1567,6 +1852,12 @@ def main(home_path, design_dir, repo_dir):
     old_head = old_index[old_index.index(VIEWPORT) + len(VIEWPORT):old_index.index('<script src="./support.js">')]
     old_head = re.sub(r"<script>\n\(function\(\)\{\n  var KEY='os-consent'.*?</script>\n", '', old_head, flags=re.S)
     old_head = one(old_head, RES, CONSENT + RES)
+    old_head = ICON_BLOCK.sub('', old_head)
+    old_head, _k = re.subn(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + ICONS, old_head, count=1)
+    assert _k == 1, 'canonical link not found in home head'
+    if '"logo":' not in old_head:
+        old_head = old_head.replace('"url":"https://ownsearch.co.uk/","description":"Local SEO services for UK',
+                                    '"url":"https://ownsearch.co.uk/","logo":"https://ownsearch.co.uk/icon-512.png","description":"Local SEO services for UK', 1)
     open(f'{repo_dir}/index.html', 'w').write(to_site(one(home, VIEWPORT, VIEWPORT + old_head)))
 
     urls = [URL]
