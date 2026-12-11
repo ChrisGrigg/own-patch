@@ -21,6 +21,10 @@ BUSINESS = {"@type": "ProfessionalService", "@id": URL + "#business", "name": "O
 CHRIS = {"@type": "Person", "@id": URL + "#chris", "name": "Chris Grigg",
          "description": "Software engineer and entrepreneur; founder of Own Search and Reviews Pro AI."}
 
+# Prices live in one place per offer: local SEO on the home page (#pricing), SEO services on
+# seo-services (#pricing). Other pages link to those tables instead of repeating the figures.
+PRICES_UPDATED = '11 December 2026'
+
 GUIDES = [  # slug, short label
     ('seo-for-tradesmen', 'SEO for tradesmen'),
     ('seo-for-plumbers', 'SEO for plumbers'),
@@ -173,7 +177,7 @@ PAGES['seo-for-tradesmen'] = dict(
         h2('Which trades this suits') +
         p('Any trade that travels to its customers: plumbers, heating engineers, electricians, roofers, builders, locksmiths, landscapers, decorators, drainage, pest control and similar. Sole traders and firms are treated the same way by Google Maps, because it ranks the profile and not the size of the business.') +
         h2('What it costs') +
-        p(f'The video audit is free. A one-off profile setup is £495, and ongoing monthly work is £495 a month with no contract and a 30-day money-back guarantee. See {home_link("pricing", "all prices")} or the guide to <a href="local-seo-cost.dc.html">what local SEO costs</a>.') +
+        p(f'The video audit is free. The one-off profile setup and the monthly plan are on the {home_link("pricing", "local SEO price list")}, with no contract and a 30-day money-back guarantee. The guide to <a href="local-seo-cost.dc.html">what local SEO costs</a> compares them with other UK agencies.') +
         h2('Who does the work') +
         p('Chris Grigg, a software engineer who also runs his own businesses. Most agencies send a list of fixes for your web person. Chris makes the fixes himself, and you deal with him directly.')),
     faqs=[('Do I need a website as a tradesman?', 'You can appear on Google Maps with only a Google Business Profile. A website helps, because Google reads its pages when deciding who is relevant for a search, and a page for each town you cover is one of the strongest signals you can add.'),
@@ -257,8 +261,9 @@ PAGES['google-business-profile-optimisation'] = dict(
     desc='Google Business Profile optimisation for UK small businesses: categories, services, service area, photos and listings fixed once, properly. £495 one-off.',
     eyebrow='Google Business Profile', h1='Google Business Profile optimisation',
     lead='Google Business Profile optimisation means filling in and correcting your free Google listing so that Google shows it for the right searches, and customers choose it when it appears.',
-    kind='Service', service='Google Business Profile optimisation',
+    kind='Service', service='Google Business Profile optimisation', updated=PRICES_UPDATED,
     body=lambda: (
+        p(f'Profile optimisation is part of local SEO: the work that gets a business found by customers nearby, on Google Maps. If you sell online or across the UK, see <a href="seo-services.dc.html">SEO services</a> instead.') +
         h2('What a well-optimised profile has') +
         ul(['<strong>The right primary category</strong>, plus secondary categories for the other work you do.',
             '<strong>Every service listed</strong>, in the words customers search with.',
@@ -268,8 +273,8 @@ PAGES['google-business-profile-optimisation'] = dict(
             '<strong>The same name, address and phone number</strong> as your website and other listings.',
             '<strong>No duplicates</strong>: old or second listings for the same business split your reviews and confuse Google.']) +
         h2('What the Own Search setup covers') +
-        p('The one-off Profile & reviews setup is £495. It covers your Google Business Profile optimisation (categories, services, service area and photos) and cleaning up duplicate and wrong listings. It is done once, properly, so that any monthly work has something to build on.') +
-        p(f'It starts with a <a href="free-local-seo-audit.dc.html">free video audit</a>, so you see what is wrong before you pay for anything. {home_link("pricing", "See all prices")}.') +
+        p('The one-off Profile & reviews setup covers your Google Business Profile optimisation (categories, services, service area and photos) and cleaning up duplicate and wrong listings. It is done once, properly, so that any monthly work has something to build on.') +
+        p(f'It starts with a <a href="free-local-seo-audit.dc.html">free video audit</a>, so you see what is wrong before you pay for anything. The price is on the {home_link("pricing", "local SEO price list")}, updated {PRICES_UPDATED}, with no VAT to add.') +
         h2('Why the category matters so much') +
         p('The primary category is the first thing Google uses to decide which searches your profile can appear for. A profile set to a broad category such as “contractor” will struggle to show for a specific search such as “boiler repair”. It is the most common fault we find, and one of the quickest to fix.') +
         h2('Doing it yourself') +
@@ -342,16 +347,12 @@ PAGES['local-seo-cost'] = dict(
     title='How Much Does Local SEO Cost in the UK? | Own Search',
     desc='How much local SEO costs in the UK, what you should get for the money, and Own Search prices: free audit, £495 setup, £495 a month, no contract.',
     eyebrow='Guide', h1='How much does local SEO cost in the UK?',
-    lead='Own Search charges £495 for a one-off Google Business Profile setup and £495 a month for ongoing local SEO, with a free video audit first and no contract. Across the UK, one agency guide puts typical local SEO packages at roughly £400 to £2,500 a month.',
-    kind='Article',
+    lead='Own Search charges £495 for a one-off Google Business Profile setup and £495 a month for ongoing local SEO, the work that gets a business found on Google Maps, with a free video audit first and no contract. Across the UK, one agency guide puts typical local SEO packages at roughly £400 to £2,500 a month.',
+    kind='Article', updated=PRICES_UPDATED, modified='2026-12-11',
     body=lambda: (
-        h2('Own Search prices') +
-        table(['Service', 'Price', 'What it is'],
-              [['Free video audit', '£0', 'A 3 to 5 minute video of your Google Business Profile with the fixes in order'],
-               ['Profile &amp; reviews setup', '£495 one-off', 'Google Business Profile optimisation and listings clean-up'],
-               ['Local growth', '£495 a month', 'Ongoing local SEO. No contract, cancel any time, 30-day money-back guarantee'],
-               ['Local website', 'From £1,950', 'A fast website with service and town pages']]) +
-        p(f'There is no VAT to add. {home_link("pricing", "See the full price list")}.') +
+        p('This guide covers local SEO only: getting a business with customers nearby into Google Maps and the local results. SEO for a website that sells online or across the UK is a different service, with its own prices on the <a href="seo-services.dc.html">SEO services</a> page.') +
+        h2('Own Search local SEO prices') +
+        p(f'The free video audit, the one-off Profile &amp; reviews setup, the monthly Local growth plan and local websites are on the {home_link("pricing", "local SEO price list")}, with what each one includes. Prices were last updated on {PRICES_UPDATED}. There is no VAT to add: the price you see is the price you pay.') +
         h2('What other UK agencies charge') +
         p('Prices vary a lot. <a href="https://profiletree.com/local-seo-packages/" target="_blank" rel="noopener">ProfileTree\'s guide to UK local SEO packages</a> gives a range of roughly £400 to £2,500 a month. One-off profile setups are cheaper, from under £100 on freelancer sites to a few hundred pounds from an agency.') +
         h2('What changes the price') +
@@ -377,9 +378,9 @@ PAGES['best-value-local-seo-services'] = dict(
     desc='Which local SEO services give a single-location business the best value: what to buy first, what UK agencies charge, and what to check before you sign.',
     eyebrow='Blog', h1='Which Local SEO Services Offer the Best Value for a Single-Location Business?',
     lead='For most single-location businesses, the best value comes from Google Business Profile optimisation, review management and consistent business listings. Local landing pages and ongoing agency support are worth paying for too, but usually once those foundations are fixed.',
-    kind='Article', date='2026-12-01', updated='1 December 2026', faq_title='Frequently asked questions',
+    kind='Article', date='2026-12-01', modified='2026-12-11', updated=PRICES_UPDATED, faq_title='Frequently asked questions',
     body=lambda: (
-        p('According to Get-Found, UK local SEO typically costs £300 to £1,500 a month, and £500 to £1,000 is the realistic budget for hands-on work.') +
+        p(f'This article is about local SEO for a business with one location: getting found by customers nearby on Google Maps and in local results. The prices it quotes are other UK providers’ published ranges, not Own Search prices, which are on the {home_link("pricing", "local SEO price list")}.') +
         p('Your priorities shift with your existing gaps and how tough your local competition is. A plumber in a quiet town needs different work from a dentist in a major city. This article ends with a way to find your own gaps before you spend anything.') +
         takeaways([('Foundations first:', 'Profile optimisation, reviews and listings are a sensible place to start, because they target the basics that local searchers see first.'),
                    ('Retainers need a reason:', 'Pay for ongoing support when competition or a lack of time justifies it.'),
@@ -415,10 +416,14 @@ PAGES['best-value-local-seo-services'] = dict(
                ['Local landing pages', 'Medium', 'Often slower', 'Firms with several services or genuine service areas', 'Medium, high if pages are duplicates'],
                ['Ongoing agency support', 'Highest', 'Gradual', 'Competitive markets or time-poor owners', 'Medium to high without clear deliverables']]) +
         h2('What does local SEO cost in the UK and what should be included?') +
-        p('According to Get-Found, expect £300 to £1,500 a month depending on competition and scope. What the fee includes matters more than the number itself. Our own prices are in the guide to <a href="local-seo-cost.dc.html">what local SEO costs</a>.') +
-        h3('Typical UK pricing models') +
-        p('According to Maps SEO, £300 to £600 a month covers basic profile work, citations, review support and reporting. Nexranking puts regular management, local content, website improvements and some link building at £500 to £1,000.') +
-        p("Grwthhub says major cities and competitive sectors such as legal, dental or healthcare can reach £1,000 to £1,500 or more. Boltclicks gives freelancer rates of roughly £30 to £100 an hour. These figures come from each provider's published information, so check current prices and whether VAT applies before you compare quotes.") +
+        p('Published UK ranges overlap because each provider is describing a different level of work. Grouped by what the fee buys, they look like this:') +
+        table(['Level of work', 'What it usually covers', 'Published range', 'Source'],
+              [['Overall', 'Most single-location local SEO', '£300 to £1,500 a month', 'Get-Found'],
+               ['Basic', 'Profile work, citations, review support and reporting', '£300 to £600 a month', 'Maps SEO'],
+               ['Hands-on', 'Regular management, local content, website improvements and some links', '£500 to £1,000 a month', 'Nexranking'],
+               ['Competitive', 'Major cities and sectors such as legal, dental or healthcare', '£1,000 to £1,500 or more a month', 'Grwthhub'],
+               ['Freelance', 'Work charged by the hour', '£30 to £100 an hour', 'Boltclicks']]) +
+        p(f'These are each provider’s published figures when this article was written, so check current prices and whether VAT applies before you compare quotes. What the fee includes matters more than the number itself. Own Search’s own local SEO prices are on the {home_link("pricing", "local SEO price list")}.') +
         h3('What published packages include') +
         p('The difference lies in whether profile management, reviews, service pages, citations, link building, call tracking and reporting are included or charged extra. Line up two quotes against that list and the real price gap appears. For a single-location business with a weak profile and few reviews, an entry package that covers those basics is likely to be better value than a larger plan. A firm in a competitive market that needs fresh pages and links is more likely to see the extra work in a growth-level package pay off.') +
         h3('Why very cheap packages disappoint') +
@@ -1325,7 +1330,7 @@ SEO_TICK = ('<li style="display:flex;gap:10px;align-items:flex-start"><span styl
 
 SEO_FAQS = [
     ('What is the difference between SEO and local SEO?', 'Local SEO gets a business found by people nearby, mainly on Google Maps, and centres on the Google Business Profile and reviews. SEO gets a website found in the main search results wherever the searcher is, and centres on technical fixes, content and links.'),
-    ('How much do SEO services cost for a small business in the UK?', 'Published UK guides put most small businesses at roughly £500 to £2,500 a month. Own Search charges £995 a month for ongoing SEO and £750 for a one-off audit and fix plan, with a free video audit first. There is no VAT to add.'),
+    ('How much do SEO services cost for a small business in the UK?', 'Published UK guides put most small businesses at roughly £500 to £2,500 a month. Own Search charges £995 a month for ongoing SEO services and £750 for a one-off audit and fix plan, with a free video audit first. There is no VAT to add. Local SEO for Google Maps is a separate service with its own prices.'),
     ('What do I get in the free SEO audit?', 'A 3 to 5 minute screen-recorded video of your website: the technical problems holding it back, the searches you could be winning, how you compare with the sites ranking above you, and the fixes in the order to do them. It arrives within 72 hours, with no card and no sales call.'),
     ('How long does SEO take to work?', 'Technical fixes can show within weeks. Rankings for competitive searches build more slowly, as content and links accumulate, so allow six to twelve months for the full effect.'),
     ('Is there a contract?', 'No. The monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.'),
@@ -1396,7 +1401,7 @@ def seo_landing():
           ('Where you appear', 'Google Maps and the map pack', 'The main Google results and AI answers'),
           ('Main work', 'Google Business Profile, reviews, listings, town pages', 'Technical fixes, content, links'),
           ('Typical timescale', 'Around 3 months', '6 to 12 months'),
-          ('Own Search price', '£495 a month', '£995 a month')])
+          ('Own Search prices', f'<a href="{HOME_DC}" data-to="pricing">Local SEO price list</a>', '<a href="#pricing">SEO services price list</a>')])
 
     LOG = 'display:flex;justify-content:space-between;gap:12px'
     WARN, BAD, DIM, LINE = '#ffb86b', '#ff8a8a', '#b5aeab', '#3d3937'
@@ -1424,7 +1429,7 @@ def seo_landing():
           <input id="seo-hero-site" class="input" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" value="{{{{ site }}}}" onChange="{{{{ setSite }}}}" onKeyDown="{{{{ siteKey }}}}" style="flex:1 1 220px;min-width:0;min-height:44px;background:var(--band-white)" />
           <button type="button" class="btn btn-primary" style="min-height:44px" onClick="{{{{ goForm }}}}">Get my free SEO audit</button>
         </div>
-        <p style="font-size:13px;line-height:20px;margin:10px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)">Free. No card, no call booked. Local business? See <a href="{HOME_DC}" data-to="">local SEO</a> instead.</p>
+        <p style="font-size:13px;line-height:20px;margin:10px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)">Free. No card, no call booked. Customers nearby? <a href="{HOME_DC}" data-to="">Local SEO</a> for Google Maps is a separate service with its own prices.</p>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-top:32px">
         <img src="chris-grigg.jpg" alt="Chris Grigg" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--band-white);box-shadow:0 2px 8px rgba(0,0,0,0.15)">
@@ -1466,9 +1471,10 @@ def seo_landing():
 
 <div style="background:var(--band-white)">
   <section id="pricing" aria-labelledby="seo-pricing-h" style="scroll-margin-top:80px;{SEC}">
-    <span style="{EYEBROW};margin:0 0 18px">Pricing</span>
+    <span style="{EYEBROW};margin:0 0 18px">SEO services pricing</span>
     <h2 id="seo-pricing-h" style="{H2}">Simple prices. No proposals.</h2>
     <p style="font-size:17px;line-height:28px;margin:18px 0 0;max-width:60ch;color:{BODY}">Everything starts with the free video. It ends with a recommendation, and you decide from there. No obligation, no contract, and no VAT to add. Large sites, shops with thousands of products and site migrations are quoted separately.</p>
+    <p style="font-size:14.5px;line-height:24px;margin:12px 0 0;max-width:72ch;color:{MUTED}">Prices for SEO services, updated {PRICES_UPDATED}. Local SEO for Google Maps is a different service, priced on the <a href="{HOME_DC}" data-to="pricing">local SEO price list</a>.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px;align-items:stretch">
 {cards}    </div>
     <p style="font-size:14.5px;line-height:24px;margin:28px 0 0;max-width:80ch;color:{BODY}">How that compares: {ext("https://whito.co.uk/research/uk-seo-pricing-data/", "Whito")} puts the typical UK small business at £500 to £2,000 a month and an SEO audit at £500 to £3,000. {ext("https://visionary-marketing.co.uk/blog/seo-cost-small-business", "Visionary Marketing")} gives £750 to £2,500 a month as the range where small business SEO produces results. Own Search sits at the lower end because there is no account manager, sales team or office to pay for.</p>
@@ -1641,7 +1647,10 @@ PAGES['seo-services'] = dict(
     desc='SEO services for UK small businesses, done by a software engineer: technical fixes, content and links. Free video audit, then from £750. No contract.',
     eyebrow='SEO services · UK', h1='SEO services, done by an engineer',
     lead='SEO for small businesses that sell online or beyond one town.',
-    kind='Service', service='SEO services for small businesses', updated='8 December 2026',
+    kind='Service', service='SEO services for small businesses', updated=PRICES_UPDATED,
+    offers=[('Free SEO audit', '0', 'A 3 to 5 minute video teardown of your website.'),
+            ('SEO audit and fix plan', '750', 'One-off technical, content and competitor audit with the most urgent fixes made.'),
+            ('SEO growth', '995', 'Monthly SEO: technical fixes, two new or improved pages a month and link outreach. No contract.')],
     landing=seo_landing, script=SEO_SCRIPT, faqs=SEO_FAQS, body=lambda: '')
 
 
@@ -1802,9 +1811,11 @@ def page_ld(slug, pg):
     elif pg['kind'] == 'Service':
         graph.append({"@type": "Service", "name": pg['service'], "serviceType": pg['service'], "url": url, "description": pg['desc'],
                       "provider": {"@id": URL + "#business"}, "areaServed": {"@type": "Country", "name": "United Kingdom"}})
+        if pg.get('offers'):
+            graph[-1]["offers"] = [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "GBP", "description": d} for n, p, d in pg['offers']]
     else:
         graph.append({"@type": "Article", "headline": pg['h1'], "description": pg['desc'], "url": url, "inLanguage": "en-GB",
-                      "datePublished": pg.get("date", "2026-11-30"), "dateModified": pg.get("date", "2026-11-30"), "author": {"@id": URL + "#chris"}, "publisher": {"@id": URL + "#business"}})
+                      "datePublished": pg.get("date", "2026-11-30"), "dateModified": pg.get("modified", pg.get("date", "2026-11-30")), "author": {"@id": URL + "#chris"}, "publisher": {"@id": URL + "#business"}})
     return {"@context": "https://schema.org", "@graph": graph}
 
 
@@ -1844,6 +1855,9 @@ def build_home(home):
     """Home-page changes that belong in the design: guide links and opening at a #section."""
     home = re.sub(r'(?:    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Services:</strong>.*?</span>\n)?    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n(    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n)?',
                   f'    <span style="flex:1 0 100%">{services_line()}</span>\n    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n    <span style="flex:1 0 100%">{tools_line()}</span>\n', home, flags=re.S)
+    home = home.replace('margin:0 0 18px">Pricing</span>\n    <h2 id="pricing-h"', 'margin:0 0 18px">Local SEO pricing</span>\n    <h2 id="pricing-h"')
+    home = home.replace('the price you see is the price you pay. Sell online or across the UK? See our <a href="seo-services.dc.html">SEO services for small businesses</a>.</p>',
+                        'the price you see is the price you pay.</p>\n    <p style="font-size:14.5px;line-height:24px;margin:12px 0 0;max-width:72ch;color:color-mix(in srgb,var(--color-text) 70%,transparent)">Prices for local SEO, for businesses with customers nearby, updated ' + PRICES_UPDATED + '. Sell online or across the UK? <a href="seo-services.dc.html">SEO services</a> are a separate service with their own prices.</p>')
     if 'Sell online or across the UK?' not in home:
         home = one(home, 'no VAT to add: the price you see is the price you pay.</p>', 'no VAT to add: the price you see is the price you pay. Sell online or across the UK? See our <a href="seo-services.dc.html">SEO services for small businesses</a>.</p>')
     if 'Guides:' not in home:
