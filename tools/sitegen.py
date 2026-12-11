@@ -954,7 +954,7 @@ QR_TOOL = '''      <div style="display:grid;grid-template-columns:repeat(auto-fi
           <div>
             <label for="qr-link" style="@LABEL@">Your Google review link</label>
             <input id="qr-link" class="input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://g.page/r/…/review" value="{{ link }}" onChange="{{ setLink }}" style="@INPUT@" />
-            <span style="@HINT@">Paste the link from Get more reviews in your Business Profile. A Place ID works too.</span>
+            <span style="@HINT@">From Read reviews, then Get more reviews, in your Business Profile. A Place ID works too.</span>
           </div>
           <div>
             <label for="qr-biz" style="@LABEL@">Business name for the card</label>
@@ -962,54 +962,67 @@ QR_TOOL = '''      <div style="display:grid;grid-template-columns:repeat(auto-fi
           </div>
           <div>
             <span id="qr-heading-label" style="@LABEL@">Line above the code</span>
-            <div class="seg" role="radiogroup" aria-labelledby="qr-heading-label" style="background:var(--band-white);flex-wrap:wrap">
+            <div class="seg" role="radiogroup" aria-labelledby="qr-heading-label" style="background:var(--band-white);display:grid">
 @HEADINGS@            </div>
           </div>
         </div>
-        <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px 26px 26px">
-          <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
-          <div>
-            <p style="@BIG@">Paste your review link to make the code</p>
-            <p style="font-size:15.5px;line-height:26px;margin:12px 0 0;color:@BODY@">The QR code appears here as soon as the link is in. Nothing is sent anywhere: the code is made in your browser.</p>
+        <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px">
+          <span style="@LABEL@">Card preview</span>
+          <div style="background:#fff;box-shadow:0 1px 2px rgba(0,0,0,0.06),0 8px 24px rgba(0,0,0,0.08);width:min(100%,240px);aspect-ratio:105/148;margin:4px 0 0;padding:22px 18px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;box-sizing:border-box">
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:12px;line-height:16px;margin:0;color:#111;overflow-wrap:anywhere">{{ bizShow }}</p>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:19px;line-height:22px;letter-spacing:-0.01em;margin:10px 0 0;color:#111">{{ headLine }}</p>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0">
+              <sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}">
+              <div role="img" aria-label="QR code for your Google review link" style="width:150px;max-width:100%;aspect-ratio:1;background-color:#fff;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;background-image:url({{ qrSrc }})"></div>
+              </sc-if>
+              <sc-if value="{{ noCode }}" hint-placeholder-val="{{ true }}">
+              <div style="width:150px;max-width:100%;aspect-ratio:1;border:2px dashed color-mix(in srgb,#111 22%,transparent);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;font-size:12px;line-height:17px;color:color-mix(in srgb,#111 55%,transparent)">Your QR code appears here</div>
+              </sc-if>
+            </div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:10px;line-height:14px;margin:0;color:#111">Scan with your phone camera</p>
           </div>
+          <sc-if value="{{ empty }}" hint-placeholder-val="{{ true }}">
+          <p style="font-size:15.5px;line-height:26px;margin:20px 0 0;color:@BODY@">Paste your review link and the code appears on the card. Nothing is sent anywhere: the code is made in your browser.</p>
           </sc-if>
           <sc-if value="{{ bad }}" hint-placeholder-val="{{ false }}">
-          <p style="@BIG@">{{ badLine }}</p>
+          <p role="alert" style="font-size:15px;line-height:24px;margin:20px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">{{ badLine }}</p>
           </sc-if>
           <sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}">
           <div>
-            <div role="img" aria-label="QR code for your Google review link" style="width:min(100%,220px);aspect-ratio:1;background-color:#fff;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;background-image:url({{ qrSrc }})"></div>
-            <p style="font-size:14px;line-height:22px;margin:16px 0 0;word-break:break-all;color:@BODY@">{{ cleanLink }}</p>
+            <p style="font-size:13px;line-height:20px;margin:18px 0 0;overflow-wrap:anywhere;color:@MUTED@">{{ cleanLink }}</p>
             <sc-if value="{{ profileLink }}" hint-placeholder-val="{{ false }}">
-            <p style="font-size:14.5px;line-height:24px;margin:12px 0 0;color:@BODY@">This looks like a link to your profile, not to the review box. It will work, but customers have one more tap to make. The link from Get more reviews is better.</p>
+            <p style="font-size:14.5px;line-height:24px;margin:10px 0 0;color:@BODY@">This looks like a link to your profile, not to the review box. It will work, but customers have one more tap to make. The link from Get more reviews is better.</p>
             </sc-if>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
               <a class="btn btn-primary" href="{{ qrSrc }}" download="google-review-qr-code.png" style="color:var(--color-bg);min-height:44px">Download QR code</a>
-              <a class="btn btn-secondary" href="{{ cleanLink }}" target="_blank" rel="noopener" style="color:var(--color-text);min-height:44px">Test the link</a>
+              <a class="btn btn-secondary" href="{{ cleanLink }}" target="_blank" rel="noopener" style="color:var(--color-text);min-height:44px;background:var(--band-white)">Test the link</a>
             </div>
           </div>
           </sc-if>
         </div>
       </div>
-      <div id="card" style="border:2px solid var(--color-divider);padding:28px clamp(20px,4vw,32px) 30px;margin:28px 0 12px">
+      <div id="card" style="scroll-margin-top:80px;background:var(--band-beige);padding:32px clamp(20px,4vw,36px) 34px;margin:40px 0 12px">
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
         <div role="status">
-          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 14px">Your card is downloading.</h2>
-          <p style="font-size:16.5px;line-height:28px;margin:0 0 20px;color:@BODY@">It is an A6 image ready to print. Scan it with your own phone before you print a batch. Change the name or the line above and download it again as often as you like.</p>
-          <button type="button" class="btn btn-secondary" style="min-height:44px" onClick="{{ card }}">Download the card again</button>
+          <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 18px">Print-ready card</span>
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:36px;letter-spacing:-0.015em;margin:0 0 14px">Your card is downloading.</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 22px;max-width:56ch;color:@BODY@">It is an A6 image ready to print. Scan it with your own phone before you print a batch. Change the name or the line above and download it again as often as you like.</p>
+          <button type="button" class="btn btn-secondary" style="min-height:44px;background:var(--band-white)" onClick="{{ card }}">Download the card again</button>
         </div>
         </sc-if>
         <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
         <div>
-          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:26px;line-height:34px;letter-spacing:-0.015em;margin:0 0 12px">Get the print-ready card</h2>
-          <p style="font-size:16.5px;line-height:28px;margin:0 0 24px;color:@BODY@">An A6 card with your business name, the line you chose and the QR code, ready for a counter, a van window or to leave with the customer. Tell me who you are and it downloads straight away. I will email you once to offer a free video audit of your profile.</p>
+          <span style="display:block;font-size:13px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 18px">Free print-ready card</span>
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:36px;letter-spacing:-0.015em;margin:0 0 12px">Get the card in the preview, ready to print.</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 26px;max-width:58ch;color:@BODY@">An A6 card for the counter, the van window or to leave with the customer. Tell me who you are and it downloads straight away. I will email you once to offer a free video audit of your profile.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
-            <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Dan Whitfield" value="{{ fName }}" onChange="{{ setName }}" /></label>
-            <label class="field"><span>Your email</span><input class="input" type="email" name="email" autocomplete="email" placeholder="dan@whitfieldheating.co.uk" value="{{ fEmail }}" onChange="{{ setEmail }}" /></label>
+            <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Dan Whitfield" value="{{ fName }}" onChange="{{ setName }}" style="background:var(--band-white)" /></label>
+            <label class="field"><span>Your email</span><input class="input" type="email" name="email" autocomplete="email" placeholder="dan@whitfieldheating.co.uk" value="{{ fEmail }}" onChange="{{ setEmail }}" style="background:var(--band-white)" /></label>
           </div>
           <div style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Download my card</button>
+            <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Download my card →</button>
             <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
+            <span style="font-size:13px;color:@MUTED@">One email. No drip sequence.</span>
           </div>
           <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
           <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
@@ -1028,10 +1041,10 @@ QR_TOOL = '''      <div style="display:grid;grid-template-columns:repeat(auto-fi
 
 def review_qr_tool():
     """The QR generator and the card form. Bindings ({{ ... }}) are filled by QR_SCRIPT."""
-    headings = ''.join(f'              <label class="seg-opt" style="font-size:15px;padding:10px 12px"><input type="radio" name="qr-heading" checked="{{{{ hd{i} }}}}" onChange="{{{{ ph{i} }}}}" style="position:absolute;opacity:0" />{esc(t)}</label>\n'
+    headings = ''.join(f'              <label class="seg-opt" style="font-size:15px;padding:10px 12px{";border-left:none;border-top:1px solid var(--color-divider)" if i else ""}"><input type="radio" name="qr-heading" checked="{{{{ hd{i} }}}}" onChange="{{{{ ph{i} }}}}" style="position:absolute;opacity:0" />{esc(t)}</label>\n'
                        for i, t in enumerate(QR_HEADINGS))
     t = QR_TOOL
-    for a, b in (('@HEADINGS@', headings), ('@LABEL@', CALC_LABEL), ('@INPUT@', CALC_INPUT), ('@HINT@', CALC_HINT), ('@BIG@', QR_BIG), ('@BODY@', BODY)):
+    for a, b in (('@HEADINGS@', headings), ('@LABEL@', CALC_LABEL), ('@INPUT@', CALC_INPUT), ('@HINT@', CALC_HINT), ('@BIG@', QR_BIG), ('@BODY@', BODY), ('@MUTED@', MUTED)):
         t = t.replace(a, b)
     return t
 
@@ -1166,7 +1179,8 @@ QR_SCRIPT = '''class Component extends DCLogic {
       setBiz: (e) => this.setState({ biz: e.target.value }),
       setName: (e) => this.setState({ fName: e.target.value }),
       setEmail: (e) => this.setState({ fEmail: e.target.value }),
-      empty: !!parsed.empty, bad: !!parsed.error, badLine: parsed.error || "", ok: !!parsed.url,
+      empty: !!parsed.empty, bad: !!parsed.error, badLine: parsed.error || "", ok: !!parsed.url, noCode: !parsed.url,
+      bizShow: this.state.biz.trim() || "Your business name", headLine: @HEADINGS_JS@[this.state.heading],
       qrSrc: parsed.url ? this.qrSrc(parsed.url) : "", cleanLink: parsed.url || "", profileLink: !!parsed.url && !parsed.direct,
       send: () => this.send(), card: () => this.card(),
       sending: this.state.sending, sent: this.state.sent, notSent: !this.state.sent,
@@ -1178,7 +1192,7 @@ QR_SCRIPT = '''class Component extends DCLogic {
     });
     return vals;
   }
-}'''.replace('@HEADINGS@', json.dumps(QR_HEADINGS)).replace('@HEADING_VALS@', json.dumps(list(range(len(QR_HEADINGS)))))
+}'''.replace('@HEADINGS@', json.dumps(QR_HEADINGS)).replace('@HEADINGS_JS@', json.dumps(QR_HEADINGS)).replace('@HEADING_VALS@', json.dumps(list(range(len(QR_HEADINGS)))))
 
 GOOGLE_REVIEW_LINK = 'https://support.google.com/business/answer/16816815'
 
