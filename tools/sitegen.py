@@ -256,14 +256,21 @@ PAGES['seo-for-plumbers'] = dict(
             ('Can SEO guarantee an emergency plumber ranking?', 'No. Search location and Google’s algorithm affect visibility. SEO can improve relevance and prominence, but it cannot guarantee a position.'),
             ('Do Google Ads and local SEO compete?', 'No. Ads can bring immediate paid calls while SEO builds organic and Map Pack visibility over time.')
         ])
+def h2i(t, anchor):
+    return f'      <h2 id="{anchor}" style="scroll-margin-top:80px;font-family:var(--font-heading);font-weight:800;font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-0.015em;margin:44px 0 16px">{t}</h2>\n'
+
+
+GBP = 'google-business-profile-optimisation.dc.html'
+
+# The setup, verification and optimisation guide lives here. The rename page links to these sections.
 PAGES['google-business-profile-optimisation'] = dict(
-    title='Google Business Profile Optimisation UK | Own Search',
-    desc='Google Business Profile optimisation for UK small businesses: categories, services, service area, photos and listings fixed once, properly. £495 one-off.',
-    eyebrow='Google Business Profile', h1='Google Business Profile optimisation',
-    lead='Google Business Profile optimisation means filling in and correcting your free Google listing so that Google shows it for the right searches, and customers choose it when it appears.',
+    title='Google Business Profile Setup & Optimisation | Own Search',
+    desc='How to set up, verify and optimise a Google Business Profile in the UK: claim or create it, verification, categories, services and reviews.',
+    eyebrow='Google Business Profile', h1='Google Business Profile optimisation: set up, verify and improve your profile',
+    lead='Google Business Profile optimisation means setting up, verifying, filling in and correcting your free Google listing, so that Google shows it for the right searches and customers choose it when it appears. This guide covers every step, in order.',
     kind='Service', service='Google Business Profile optimisation', updated=PRICES_UPDATED,
     body=lambda: (
-        p(f'Profile optimisation is part of local SEO: the work that gets a business found by customers nearby, on Google Maps. If you sell online or across the UK, see <a href="seo-services.dc.html">SEO services</a> instead.') +
+        p('Profile optimisation is part of local SEO: the work that gets a business found by customers nearby, on Google Maps. If you sell online or across the UK, see <a href="seo-services.dc.html">SEO services</a> instead. The profile used to be called Google My Business; <a href="google-my-business-is-now-google-business-profile.dc.html">what changed with the new name</a> is covered separately.') +
         h2('What a well-optimised profile has') +
         ul(['<strong>The right primary category</strong>, plus secondary categories for the other work you do.',
             '<strong>Every service listed</strong>, in the words customers search with.',
@@ -272,17 +279,67 @@ PAGES['google-business-profile-optimisation'] = dict(
             '<strong>A steady flow of reviews</strong>, with replies.',
             '<strong>The same name, address and phone number</strong> as your website and other listings.',
             '<strong>No duplicates</strong>: old or second listings for the same business split your reviews and confuse Google.']) +
+        h2i('Who can have a profile, including home-based trades', 'eligibility') +
+        p("You're eligible if you make in-person contact with customers during stated hours, either at a location or by travelling to them. That covers shopfronts, service-area businesses such as plumbers, electricians and cleaners, home-based businesses, and hybrids that do both. Online-only businesses, lead-generation companies and businesses using only a P.O. box or remote mailbox are generally ineligible.") +
+        p(f"If you run a trade from home and customers don't visit, {ext('https://support.google.com/business/answer/2853879?hl=en', 'hide your home address')} and set the business up as a service-area business. Google may still need the real address privately for verification, but it won't show publicly.") +
+        h2i('Claim or create your profile', 'claim') +
+        p('You either claim an existing listing or create a new one, and both are free. Search your business name and town in Google Maps before you create anything. Google asks for one profile per business in the area it serves, and duplicate profiles can lead to suspension.') +
+        h3('Claiming an existing listing') +
+        ul(['Sign in to the Google Account you want to manage the business.',
+            'Search Google Maps for the exact business name and town.',
+            'Select the correct listing, choose <strong>Claim this business</strong>, then <strong>Manage now</strong>.',
+            'Pick a verification method Google offers and follow the instructions.'], ordered=True) +
+        p(f"If someone else has already verified the listing, choose {ext('https://support.google.com/business/answer/4566671/', 'Request ownership')} instead of creating a new profile. Google sends the request to the current owner. If they don't respond within three days, you may be offered the chance to verify and claim it yourself.") +
+        h3('Creating a new profile from scratch') +
+        ul(['Sign in to a Google Account, or create one.',
+            'Go to business.google.com/add and select <strong>Add your business to Google</strong>.',
+            'Enter your business name and choose the most accurate category.',
+            'Say whether customers can visit: <strong>Yes</strong> for a staffed shopfront or office, <strong>No</strong> if you travel to them.',
+            f"Enter your address or {ext('https://support.google.com/business/answer/9157481', 'service areas (up to 20)')}, then your phone number and website.",
+            'Select <strong>Finish</strong>, then choose <strong>Verify now</strong> or <strong>Verify later</strong>.'], ordered=True) +
+        p('Take a Leeds electrician with a van and no shopfront. They pick “No” for customer visits and list the postcodes they serve. Their home address stays out of public view.') +
+        h2i('Verify your profile', 'verify') +
+        p(f"Google decides which {ext('https://support.google.com/business/answer/7107242?hl=en', 'verification methods your profile can use')}. Where it offers more than one, you can choose the one that suits you. To start, open the profile in Search or Maps, select <strong>Get verified</strong> and follow the method Google presents. You may see one or more of these:") +
+        ul(["<strong>Phone or SMS:</strong> Google calls or texts a code to the profile's number.",
+            "<strong>Email:</strong> a code goes to the business email, if you're eligible.",
+            "<strong>Video recording:</strong> you submit one continuous video. According to Google's help pages, review takes up to 5 business days.",
+            '<strong>Live video call:</strong> a Google representative joins you in real time, typically through Google Meet.',
+            '<strong>Postcard:</strong> a code is mailed to the business address. According to Google, most arrive within 14 days.']) +
+        p("Businesses managing 10 or more locations can request bulk verification, but that won't apply to most trades.") +
+        h3('What a tradesperson shows on a verification video') +
+        p("Show proof that the business exists and that you run it: your branded van, tools, equipment, signage and any business documents. Have these ready beforehand so you aren't hunting for them mid-recording. Google asks for one continuous take, so follow the recording instructions shown during verification.") +
+        h3('What to avoid while you wait') +
+        p("Don't change the business name, address or category while you wait for a postcard, because that can invalidate the code. If no verification method appears at all, contact Google Business Profile support. Available methods depend on your business, location and account history.") +
+        h2i('Choose the right primary category', 'category') +
+        p('The primary category is the first thing Google uses to decide which searches your profile can appear for. A profile set to a broad category such as “contractor” will struggle to show for a specific search such as “boiler repair”. It is the most common fault we find, and one of the quickest to fix.') +
+        p("So be specific: “Roofing contractor” says far more than “Contractor”. Pick the closest category Google lists for your trade, and describe specialisms such as emergency call-outs in your services and description. Add secondary categories only where they're true for your business.") +
+        h2i('List your services and write the description', 'services') +
+        p("Add each real service with a short description: boiler repair, rewires, loft conversions, flat roof repairs. Then write a business description in plain English for customers. Don't stuff it with keywords.") +
+        h2i('Keep the profile current', 'edit') +
+        p(f"Search your business name on Google, select <strong>Edit profile</strong> (or tap <strong>Business</strong> in the Maps app), make your changes and save. You can update {ext('https://support.google.com/business/answer/3039617?hl=en', 'hours, phone, website, photos and description')}, and publish posts for offers or updates. Use real photos of finished jobs. These management features only work once the profile is claimed and verified.") +
+        h2i('Ask for reviews and reply to them', 'reviews') +
+        p("Send your profile's review link to every customer once a job is finished, not just the ones you know are pleased. Google prohibits offering incentives for reviews and selectively asking only for positive ones, so keep the request honest and consistent. The free <a href=\"google-review-qr-code-generator.dc.html\">review QR code generator</a> turns the link into a code and a card. To reply, open your profile, select <strong>Reviews</strong>, find the review and select <strong>Reply</strong>. Your answer appears beneath it with the label “Response from the owner”.") +
+        p("For a negative review, keep it calm and short. Thank them for the feedback, say you're sorry the job fell short, state the facts without arguing, and invite them to contact you directly to put it right.") +
+        h2i('The most common profile mistakes', 'mistakes') +
+        ul(['<strong>Duplicate listings:</strong> they risk suspension and split your reviews.',
+            '<strong>Wrong or too-broad primary category:</strong> it may make it harder for Google to understand which searches you should appear for.',
+            '<strong>Home address left public:</strong> a privacy problem for home-based trades.',
+            "<strong>Missing services:</strong> customers can't see the jobs you do.",
+            '<strong>Thin review volume:</strong> you may look less established than competitors.',
+            "<strong>Unanswered reviews:</strong> it can suggest you aren't paying attention.",
+            '<strong>Edits made mid-verification:</strong> they can invalidate a postcard code.']) +
         h2('What the Own Search setup covers') +
         p('The one-off Profile & reviews setup covers your Google Business Profile optimisation (categories, services, service area and photos) and cleaning up duplicate and wrong listings. It is done once, properly, so that any monthly work has something to build on.') +
         p(f'It starts with a <a href="free-local-seo-audit.dc.html">free video audit</a>, so you see what is wrong before you pay for anything. The price is on the {home_link("pricing", "local SEO price list")}, updated {PRICES_UPDATED}, with no VAT to add.') +
-        h2('Why the category matters so much') +
-        p('The primary category is the first thing Google uses to decide which searches your profile can appear for. A profile set to a broad category such as “contractor” will struggle to show for a specific search such as “boiler repair”. It is the most common fault we find, and one of the quickest to fix.') +
         h2('Doing it yourself') +
-        p(f'You can do much of this yourself for free. The <a href="how-to-rank-higher-on-google-maps.dc.html">guide to ranking higher on Google Maps</a> goes through the steps in order, and the {home_link("self-check", "free 5-point check")} shows where you stand in a couple of minutes.')),
+        p(f'You can do all of this yourself for free. The <a href="how-to-rank-higher-on-google-maps.dc.html">guide to ranking higher on Google Maps</a> puts it in order, and the {home_link("self-check", "free 5-point check")} shows where you stand in a couple of minutes.')),
     faqs=[('Is Google Business Profile free?', 'Yes. Google does not charge for a Business Profile. You only pay if you ask someone to set it up or manage it for you.'),
           ('Why is my Google Business Profile not showing up?', 'The usual reasons are that the profile is not verified, it has been suspended, the primary category does not match the search, there is a duplicate listing, or you are searching from too far away. A new profile can also take a while to appear.'),
+          ('What if someone else has claimed my business listing?', 'You can select Request ownership rather than creating a new profile. Google sends your request to the current owner, and if they do not respond within three days, you may be offered the chance to verify and claim it yourself.'),
+          ('Can I keep my home address private on my profile?', 'Yes, you can hide your home address if customers do not visit and set up your profile as a service-area business. Google may still need your real address privately for verification.'),
           ('How long do changes to a profile take to show?', 'Most edits appear within a few days. Google reviews some changes, such as a new name, address or category, before publishing them.'),
-          ('Is Google Business Profile the same as Google My Business?', 'Yes. Google renamed Google My Business to Google Business Profile. It is the same free listing.')])
+          ('Can I delete a negative review from my profile?', 'No, you cannot delete reviews, but you can reply to them. Keep your response calm and short, state the facts without arguing and invite the customer to contact you directly.')])
+
 
 PAGES['free-local-seo-audit'] = dict(
     title='Free Local SEO Audit on Video | Own Search',
@@ -468,97 +525,50 @@ PAGES['best-value-local-seo-services'] = dict(
           ('How do I calculate how many extra jobs I need to cover my SEO fee?', 'Divide your monthly SEO fee by the contribution from each extra job. To find that contribution, subtract direct costs such as materials, labour and travel from the job price.')])
 
 
+# The rename page: the 2021 name change and today's terminology only. Setup steps link to the guide above.
 PAGES['google-my-business-is-now-google-business-profile'] = dict(
     title='Google My Business Is Now Google Business Profile | Own Search',
-    desc='Google My Business was renamed Google Business Profile in 2021. How UK businesses and trades claim, verify and fix their free profile, step by step.',
+    desc='Google My Business was renamed Google Business Profile in November 2021. What changed, what the old names mean now, and whether you need to do anything.',
     eyebrow='Blog', h1='Google My Business Is Now Google Business Profile: What UK Businesses Need to Know',
-    lead="Google My Business (GMB) was renamed Google Business Profile in 2021. It's the same free tool, now managed straight from Google Search and Google Maps. In short, check whether a listing already exists, claim it or create one, verify it, then fix your categories, services and reviews. Google charges nothing to create or manage a profile.",
-    kind='Article', date='2026-12-01', updated='1 December 2026', faq_title='Frequently asked questions',
+    lead="Google My Business (GMB) was renamed Google Business Profile on 4 November 2021. It's the same free listing on Google Search and Google Maps, and a profile set up under the old name carried straight over. This page explains what changed and what the old names mean now.",
+    kind='Article', date='2026-12-01', modified='2026-12-11', updated='11 December 2026', faq_title='Frequently asked questions',
     body=lambda: (
-        p("We're Own Search, a local SEO agency that works with UK small businesses and trades. If you'd rather be told what to fix first, our free personalised video audit is covered in the final section. Below you'll find the steps, with examples for plumbers, electricians, builders and roofers.") +
+        p("We're Own Search, a local SEO agency that works with UK small businesses and trades. Plenty of our clients, suppliers and older guides still call it GMB, so here is what the change means in practice.") +
         takeaways([('Same product:', 'Google My Business and Google Business Profile are one tool. “GMB” is just the old name.'),
-                   ('Check first:', 'Search for an existing listing before you create one, because duplicates can lead to suspension.'),
-                   ("Verification is Google's call:", 'Google decides which methods are available to you, so be ready for a code or a video. Where more than one is offered, you can choose.'),
-                   ('Category and services first:', 'As a practical rule, sort these before you spend time on polished photos.'),
-                   ('Reviews need a routine:', 'Ask every customer after a finished job, and reply to every review.')]) +
+                   ('Nothing to redo:', 'A profile claimed and verified under the old name kept its reviews, photos and verification.'),
+                   ('No separate app:', 'The Google My Business app was retired in 2022. You edit the profile in Google Search or the Google Maps app.'),
+                   ('Many locations:', 'The old dashboard is now Business Profile Manager, for businesses with lots of locations.'),
+                   ('Setting one up?', f'The steps are in our guide to <a href="{GBP}">Google Business Profile optimisation</a>.')]) +
         h2('Is Google My Business the same thing as Google Business Profile?') +
         p('Yes. Google announced the rename on 4 November 2021, and the two names refer to one product. Google Business Profile is the free tool for managing how an eligible business appears on Google Search and Google Maps.') +
         h3("What changed with the 2021 rename (and what didn't)") +
         p('The name changed, and management moved into Search and Maps. A single-location business can edit its profile directly there. Older guides, software and suppliers still say “GMB”, but they mean the current profile.') +
-        p("Business Profile Manager exists for businesses with many locations, so a one-van electrician doesn't need it.") +
-        h3('What can you actually control on your profile?') +
-        p("You control your business name, address or service area, opening hours, phone number, website, photos, services and reviews (you can't delete them, but you can reply). Those details are what customers see when your business appears in local search results or on the Maps listing. If the information is wrong, it can cost you enquiries.") +
-        h3('Is your business eligible, including home-based and service-area trades?') +
-        p("You're eligible if you make in-person contact with customers during stated hours, either at a location or by travelling to them. That covers shopfronts, service-area businesses such as plumbers, electricians and cleaners, home-based businesses, and hybrids that do both. Online-only businesses, lead-generation companies and businesses using only a P.O. box or remote mailbox are generally ineligible.") +
-        p(f"If you run a trade from home and customers don't visit, {ext('https://support.google.com/business/answer/2853879?hl=en', 'hide your home address')} and set the business up as a service-area business. Google may still need the real address privately for verification, but it won't show publicly.") +
-        h2('How do you claim or set up a Google Business Profile in the UK?') +
-        p('You either claim an existing listing or create a new one, and both are free. Start by checking which applies to you.') +
-        h3('Check first: does a listing for your business already exist?') +
-        p('Search your business name and town in Google Maps before you create anything. Google asks for one profile per business in the metropolitan area it serves, and duplicate profiles can lead to suspension.') +
-        h3('Claiming an existing listing') +
-        ul(['Sign in to the Google Account you want to manage the business.',
-            'Search Google Maps for the exact business name and town.',
-            'Select the correct listing, choose <strong>Claim this business</strong>, then <strong>Manage now</strong>.',
-            'Pick a verification method Google offers and follow the instructions.'], ordered=True) +
-        p(f"If someone else has already verified the listing, choose {ext('https://support.google.com/business/answer/4566671/', 'Request ownership')} instead of creating a new profile. Google sends the request to the current owner. If they don't respond within three days, you may be offered the chance to verify and claim it yourself.") +
-        h3('Creating a new profile from scratch') +
-        ul(['Sign in to a Google Account, or create one.',
-            'Go to business.google.com/add and select <strong>Add your business to Google</strong>.',
-            'Enter your business name and choose the most accurate category.',
-            'Say whether customers can visit: <strong>Yes</strong> for a staffed shopfront or office, <strong>No</strong> if you travel to them.',
-            f"Enter your address or {ext('https://support.google.com/business/answer/9157481', 'service areas (up to 20)')}, then your phone number and website.",
-            'Select <strong>Finish</strong>, then choose <strong>Verify now</strong> or <strong>Verify later</strong>.'], ordered=True) +
-        p('Take a Leeds electrician with a van and no shopfront. They pick “No” for customer visits and list the postcodes they serve. Their home address stays out of public view.') +
-        h2('How does Google Business Profile verification work?') +
-        p(f"Google decides which {ext('https://support.google.com/business/answer/7107242?hl=en', 'verification methods your profile can use')}. Where it offers more than one, you can choose the one that suits you. To start, open the profile in Search or Maps, select <strong>Get verified</strong> and follow the method Google presents.") +
-        h3('Which verification methods will Google offer you?') +
-        p('You may see one or more of these:') +
-        ul(["<strong>Phone or SMS:</strong> Google calls or texts a code to the profile's number.",
-            "<strong>Email:</strong> a code goes to the business email, if you're eligible.",
-            "<strong>Video recording:</strong> you submit one continuous video. According to Google's help pages, review takes up to 5 business days.",
-            '<strong>Live video call:</strong> a Google representative joins you in real time, typically through Google Meet.',
-            '<strong>Postcard:</strong> a code is mailed to the business address. According to Google, most arrive within 14 days.']) +
-        p("Businesses managing 10 or more locations can request bulk verification, but that won't apply to most trades.") +
-        h3('What does a tradesperson show on a verification video?') +
-        p("Show proof that the business exists and that you run it: your branded van, tools, equipment, signage and any business documents. Have these ready beforehand so you aren't hunting for them mid-recording. Google asks for one continuous take, so follow the recording instructions shown during verification.") +
-        h3('What should you avoid while you wait?') +
-        p("Don't change the business name, address or category while you wait for a postcard, because that can invalidate the code. If no verification method appears at all, contact Google Business Profile support. Available methods depend on your business, location and account history.") +
-        h2('Which categories, services and details should you update first?') +
-        p('Start with your primary category, then your services, then the rest. Those fields tell Google and customers what you do. Our guide to <a href="google-business-profile-optimisation.dc.html">Google Business Profile optimisation</a> goes through each one.') +
-        h3('How do you choose the right primary category?') +
-        p("Choosing an accurate primary category is important for how Google understands your business, so be specific. “Roofing contractor” says far more than a vague “Contractor”. Pick the closest category Google lists for your trade, and describe specialisms such as emergency call-outs in your services and description. Add secondary categories only where they're true for your business.") +
-        h3('How do you list services so customers and Google understand what you do?') +
-        p("Add each real service with a short description: boiler repair, rewires, loft conversions, flat roof repairs. Then write a business description in plain English for customers. Don't stuff it with keywords.") +
-        h3('How do you edit your profile and keep it current?') +
-        p(f"Search your business name on Google, select <strong>Edit profile</strong> (or tap <strong>Business</strong> in the Maps app), make your changes and save. You can update {ext('https://support.google.com/business/answer/3039617?hl=en', 'hours, phone, website, photos and description')}, and publish posts for offers or updates. Use real photos of finished jobs. These management features only work once the profile is claimed and verified.") +
-        h2('How do reviews work, and what mistakes can quietly cost you enquiries?') +
-        p("Customers leave reviews through your profile's review link, and you reply from your profile. Building both habits is straightforward, and neglecting them can cost you enquiries.") +
-        h3('How should you ask for and reply to reviews?') +
-        p("Send your profile's review link to every customer once a job is finished, not just the ones you know are pleased. Google prohibits offering incentives for reviews and selectively asking only for positive ones, so keep the request honest and consistent. To reply, open your profile, select <strong>Reviews</strong>, find the review and select <strong>Reply</strong>. Your answer appears beneath it with the label “Response from the owner”.") +
-        p("For a negative review, keep it calm and short. Thank them for the feedback, say you're sorry the job fell short, state the facts without arguing, and invite them to contact you directly to put it right.") +
-        h3('What are the most common Google Business Profile mistakes?') +
-        ul(['<strong>Duplicate listings:</strong> they risk suspension and split your reviews.',
-            '<strong>Wrong or too-broad primary category:</strong> it may make it harder for Google to understand which searches you should appear for.',
-            '<strong>Home address left public:</strong> a privacy problem for home-based trades.',
-            "<strong>Missing services:</strong> customers can't see the jobs you do.",
-            '<strong>Thin review volume:</strong> you may look less established than competitors.',
-            "<strong>Unanswered reviews:</strong> it can suggest you aren't paying attention.",
-            '<strong>Edits made mid-verification:</strong> they can invalidate a postcard code.']) +
-        h2('What should you fix first, and where can Own Search help?') +
-        p('Fix the fields that tell Google what you do before you polish the rest. You can do all of this yourself for free, and the order simply saves time.') +
-        h3('Why does the order of fixes matter?') +
-        p('Tradespeople have limited time. A wrong category or missing services can hold your profile back, so as a practical rule, fix those before you spend an evening on photos. Then work on reviews, which build over time.') +
-        h3("What's in Own Search's free personalised video audit?") +
-        p("It's a <a href=\"free-local-seo-audit.dc.html\">free, 3 to 5 minute video teardown</a> of your Google Business Profile, recorded personally and delivered within 72 hours. It includes a local ranking analysis comparing your visibility across town against the top three competitors. We also review your categories, services and review gaps to find missed opportunities. You get a prioritised list of fixes, presented in the order they should be implemented.") +
-        p("There's no contract and no lock-in. You can take the list and do the work yourself, or ask us about flexible local SEO support, which also carries no long-term contract.") +
-        h3('Who should request one?') +
-        p(f"Request one if you're ranking below the top three in the Google Maps local pack, or if you suspect your categories or reviews are holding you back. It also suits owners who are wary of agency lock-in and want to try before committing to paid work. To request yours, {home_link('book', 'get in touch with our team')}.") +
-        h2('Conclusion: your Google Business Profile is your shopfront on Maps') +
-        p('Google My Business is now Google Business Profile, and claiming, verifying and tidying it costs nothing. The order of work is simple: check for an existing listing, claim or create one, verify it, fix your categories and services, then build up your reviews.') +
-        p('Our free video audit shows where your profile stands against the top three in your area and gives you a prioritised list of what to fix first, with no contract attached.')),
-    faqs=[('What if someone else has claimed my business listing?', 'You can select Request ownership rather than creating a new profile. Google sends your request to the current owner, and if they do not respond within three days, you may be offered the chance to verify and claim it yourself.'),
-          ('Can I keep my home address private on my profile?', 'Yes, you can hide your home address if customers do not visit and set up your profile as a service-area business. Google may still need your real address privately for verification.'),
-          ('Can I delete a negative review from my profile?', 'No, you cannot delete reviews, but you can reply to them. Keep your response calm and short, state the facts without arguing and invite the customer to contact you directly.'),
+        p(f"The Google My Business app went too. Google {ext('https://support.google.com/business/answer/9274959', 'retired it in 2022')}, and the Business tab in the Google Maps app now does most of what it did.") +
+        p("Business Profile Manager, the renamed dashboard, is for businesses with many locations, so a one-van electrician doesn't need it.") +
+        h2('Old names and what they mean now') +
+        table(['Old or everyday name', 'What it means now'],
+              [['Google My Business, GMB', 'Google Business Profile: the same free listing'],
+               ['Google My Business app', 'Retired in 2022. Use Google Search, or the Business tab in the Google Maps app'],
+               ['Google My Business dashboard', 'Business Profile Manager, for businesses with many locations'],
+               ['Google listing, Maps listing', 'Everyday names for your Business Profile'],
+               ['Google Places', 'An older name for the same listing, from before Google My Business']]) +
+        h2('Do you need to do anything because of the rename?') +
+        p("No. If you claimed and verified your listing as Google My Business, it is still yours, with the same reviews, photos and verification. The only difference is where you edit it: search your business name on Google, or open the Business tab in the Google Maps app.") +
+        p("If you never claimed it, or you are not sure who has access, that is a setup job rather than a rename question.") +
+        h2('Setting up or improving your profile') +
+        p(f'The practical steps are kept in one place, our guide to <a href="{GBP}">Google Business Profile optimisation</a>:') +
+        ul([f'<a href="{GBP}#eligibility">Who can have a profile</a>, including home-based trades',
+            f'<a href="{GBP}#claim">Claiming an existing listing or creating a new one</a>',
+            f'<a href="{GBP}#verify">Verification</a>: the methods Google offers and what to show on a video',
+            f'<a href="{GBP}#category">Choosing the right primary category</a> and <a href="{GBP}#services">listing your services</a>',
+            f'<a href="{GBP}#reviews">Asking for reviews and replying to them</a>',
+            f'<a href="{GBP}#mistakes">The most common profile mistakes</a>']) +
+        h2('Where Own Search can help') +
+        p("Our <a href=\"free-local-seo-audit.dc.html\">free, 3 to 5 minute video audit</a> looks at your Google Business Profile, recorded personally and delivered within 72 hours. It compares your visibility across town with the top three competitors, checks your categories, services and reviews, and gives you the fixes in the order to do them.") +
+        p(f"There's no contract and no lock-in. You can take the list and do the work yourself, or ask us about local SEO support, which also carries no long-term contract. To request yours, {home_link('book', 'get your free video audit')}.")),
+    faqs=[('Is Google My Business still available?', 'Not under that name. Google renamed it Google Business Profile in November 2021 and retired the Google My Business app in 2022. You manage the same profile in Google Search or the Google Maps app.'),
+          ('Do I need to verify my profile again because of the rename?', 'No. A profile that was claimed and verified as Google My Business stayed claimed and verified when the name changed.'),
+          ('What is Business Profile Manager?', 'It is the renamed Google My Business dashboard. Google keeps it for businesses that manage many locations. A single-location business can manage its profile in Search or Maps instead.'),
           ('Do I need to pay for help with my profile?', 'No, you can claim, verify and manage your profile yourself for free. If you would like a prioritised list of fixes, our free personalised video audit comes with no contract or lock-in.')])
 
 
@@ -1819,6 +1829,11 @@ def page_ld(slug, pg):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
+# Pages render after load, so the browser cannot jump to a #section by itself: wait for it, then scroll.
+HASH_SCROLL = ("<script>window.addEventListener('load',function(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;"
+               "var n=0;(function go(){var e=document.getElementById(id);if(e)e.scrollIntoView();else if(n++<60)setTimeout(go,50)})()});</script>\n")
+
+
 def head(title, desc, url, ld):
     j = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     t, d = html.escape(title), html.escape(desc)
@@ -1827,13 +1842,13 @@ def head(title, desc, url, ld):
             '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{URL}honey-and-pearls-shopfront.jpg">\n<meta name="twitter:card" content="summary">\n'
-            f'<script type="application/ld+json">{j}</script>\n{CONSENT}{RES}')
+            f'<script type="application/ld+json">{j}</script>\n{CONSENT}{HASH_SCROLL}{RES}')
 
 
 def to_site(dc):
     """Rewrite design links (.dc.html) to site links."""
     dc = re.sub(r'href="' + re.escape(HOME_DC) + r'" data-to="([^"]*)"', lambda m: 'href="./' + ('#' + m.group(1) if m.group(1) else '') + '"', dc)
-    return re.sub(r'href="([a-z0-9-]+)\.dc\.html"', r'href="\1"', dc)
+    return re.sub(r'href="([a-z0-9-]+)\.dc\.html(#[a-z0-9-]+)?"', r'href="\1\2"', dc)
 
 
 def one(s, old, new):
