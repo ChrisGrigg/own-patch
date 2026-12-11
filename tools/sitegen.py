@@ -42,7 +42,7 @@ TOOLS = [  # slug, short label
     ('google-review-qr-code-generator', 'Review QR code generator'),
 ]
 
-# Visitor tracking (Gojiberry and Microsoft Clarity) loads only after the visitor accepts the banner.
+# Visitor tracking (Gojiberry, Microsoft Clarity and Google Tag Manager) loads only after the visitor accepts the banner.
 CONSENT = """<script>
 (function(){
   var KEY='os-consent';
@@ -57,6 +57,14 @@ CONSENT = """<script>
     window.GojiberryVisitors.init();
     (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zna7xefkyc");
     window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+    window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var g=document.createElement('script');g.async=true;
+    g.src='https://www.googletagmanager.com/gtm.js?id=GTM-T8C5CP78';
+    document.head.appendChild(g);
   }
   function banner(){
     if(document.getElementById('os-consent-banner'))return;
@@ -64,7 +72,7 @@ CONSENT = """<script>
     b.setAttribute('role','region');b.setAttribute('aria-label','Visitor analytics consent');
     b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;margin:0 auto;background:#fff;color:#201e1d;border:2px solid #201e1d;padding:16px 18px;font:15px/22px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18)';
     var p=document.createElement('p');p.style.cssText='margin:0 0 12px';
-    p.textContent='We would like to use visitor analytics tools (Gojiberry and Microsoft Clarity) to see which companies visit this site and how it is used. They only switch on if you accept.';
+    p.textContent='We would like to use visitor analytics tools (Gojiberry, Microsoft Clarity and Google Analytics) to see which companies visit this site and how it is used. They only switch on if you accept.';
     function btn(label,primary,fn){var x=document.createElement('button');x.type='button';x.textContent=label;
       x.style.cssText='font:700 14px/1.2 system-ui,sans-serif;padding:10px 16px;margin-right:10px;cursor:pointer;border:2px solid #201e1d;background:'+(primary?'#201e1d':'#fff')+';color:'+(primary?'#fff':'#201e1d');
       x.onclick=function(){fn();b.remove()};return x}
@@ -1232,7 +1240,7 @@ MAIL = '<a href="mailto:hello@ownsearch.co.uk">hello@ownsearch.co.uk</a>'
 PAGES['privacy-policy'] = dict(
     title='Privacy Policy | Own Search',
     desc='How Own Search collects, uses and shares personal information, including audit requests and visitor analytics.',
-    eyebrow='Last updated 8 December 2026', h1='Privacy Policy',
+    eyebrow='Last updated 11 December 2026', h1='Privacy Policy',
     lead='This policy explains what information Own Search collects through ownsearch.co.uk and its services, how it is used and who it is shared with.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
@@ -1241,7 +1249,7 @@ PAGES['privacy-policy'] = dict(
         ul(['<strong>Audit requests.</strong> When you ask for a free video audit we collect your name, your email address, your business name and town or Google Business Profile link, and what you would like us to look at.',
             '<strong>Client information.</strong> If you become a client we collect the business details, contact details and billing details we need to do the work and invoice you. With your permission we are given access to accounts such as your Google Business Profile and website.',
             '<strong>Messages.</strong> If you phone or email us, we keep the details you give us so we can reply.',
-            '<strong>Visitor analytics, with your consent.</strong> If you accept the banner on this site, two tools switch on. Gojiberry collects technical information such as your IP address, browser and device type and the pages you view, and uses it to identify which companies visit the site. Microsoft Clarity records how visitors use the site, such as the pages viewed, clicks, scrolling and mouse movement, and shows us this as heatmaps and session replays. If you decline, neither loads.',
+            '<strong>Visitor analytics, with your consent.</strong> If you accept the banner on this site, three tools switch on. Gojiberry collects technical information such as your IP address, browser and device type and the pages you view, and uses it to identify which companies visit the site. Microsoft Clarity records how visitors use the site, such as the pages viewed, clicks, scrolling and mouse movement, and shows us this as heatmaps and session replays. Google Tag Manager loads Google Analytics, which records the pages you visit, how you arrived and how long you stay, using cookies and your IP address. Advertising cookies stay off. If you decline, none of them loads.',
             '<strong>Technical logs.</strong> The site is hosted on GitHub Pages, which records IP addresses in its server logs for security.']) +
         h2('2. How we use it') +
         ul(['To record and send the video audit you asked for.',
@@ -1254,11 +1262,12 @@ PAGES['privacy-policy'] = dict(
         ul(['<strong>Formspree</strong>, which delivers the audit request form to us.',
             '<strong>Gojiberry</strong>, for visitor analytics, only if you accept.',
             f'<strong>Microsoft</strong>, which provides Clarity, only if you accept. See the {ext("https://www.microsoft.com/privacy/privacystatement", "Microsoft Privacy Statement")}.',
+            f'<strong>Google</strong>, which provides Tag Manager and Analytics, only if you accept. See the {ext("https://policies.google.com/privacy", "Google Privacy Policy")}.',
             '<strong>GitHub</strong>, which hosts the site.',
             '<strong>Google</strong>, when we work on your Google Business Profile at your request.',
             f'<strong>Reviews Pro AI</strong>, our own review management service, if you choose to use it. It has its own {ext("https://www.reviewsproai.com/privacy-policy", "privacy policy")}.']) +
         h2('4. Cookies and your privacy choices') +
-        p('The site stores your answer to the analytics banner in your browser so that it does not ask again. Gojiberry and Microsoft Clarity use cookies or similar technologies, and only run if you accept. You can change your answer at any time using the <a href="#privacy-choices" data-privacy-choices>Privacy choices</a> link at the bottom of every page.') +
+        p('The site stores your answer to the analytics banner in your browser so that it does not ask again. Gojiberry, Microsoft Clarity and Google Analytics use cookies or similar technologies, and only run if you accept. You can change your answer at any time using the <a href="#privacy-choices" data-privacy-choices>Privacy choices</a> link at the bottom of every page.') +
         h2('5. How long we keep it') +
         p('We keep audit requests and enquiries for as long as we need them to deal with your request and any work that follows. We keep client and billing records for as long as the law requires. You can ask us to delete your information at any time.') +
         h2('6. Your rights') +
