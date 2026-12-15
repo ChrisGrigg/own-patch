@@ -8,7 +8,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 MAILTO = '<a href="mailto:hello@ownsearch.co.uk"'
-TODAY = '2026-12-10'
+TODAY = '2026-12-15'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -44,6 +44,7 @@ TOOLS = [  # slug, short label
     ('google-review-calculator', 'Google review calculator'),
     ('google-business-profile-suspended', 'Suspended profile checklist'),
     ('google-review-qr-code-generator', 'Review QR code generator'),
+    ('google-review-removal', 'Review removal checker'),
 ]
 
 # Visitor tracking (Gojiberry, Microsoft Clarity and Google Tag Manager) loads only after the visitor accepts the banner.
@@ -799,7 +800,7 @@ SUSP_FIX = '''          <sc-if value="{{ @K@.on }}" hint-placeholder-val="{{ fal
 
 SUSP_REASONS = ['Deceptive content', 'Suspicious activity', 'Quality issues', 'Something else or not sure']
 
-# Help request form under the checklist. Posts to the same Formspree form as the audit request.
+# Help request form under the suspension checklist. Posts to the same Formspree form as the audit request.
 SUSP_FORM = '''      <div id="help" style="border:2px solid var(--color-divider);padding:28px clamp(20px,4vw,32px) 30px;margin:28px 0 12px">
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
         <div role="status">
@@ -1222,8 +1223,8 @@ GOOGLE_REVIEW_LINK = 'https://support.google.com/business/answer/16816815'
 PAGES['google-review-qr-code-generator'] = dict(
     title='Google Review QR Code Generator: Free Printable Card | Own Search',
     desc='Free Google review QR code generator. Paste your review link to get a QR code and a print-ready card for your counter, van or invoices. Works on a phone.',
-    eyebrow='Free tool · no sign-up for the QR code', h1='Google review QR code generator: make a code and a printable card',
-    lead='Paste your Google review link and get a QR code your customers can scan to leave a review. Download the code on its own, or get an A6 card with your business name on it, ready to print.',
+    eyebrow='Free tool · the QR code needs no email', h1='Google review QR code generator: make a code and a printable card',
+    lead='Paste your Google review link and get a QR code your customers can scan to leave a review. The code is free to download with no email. The A6 card with your business name on it is free too: it asks for your name and email, and I send one follow-up email.',
     kind='Tool', tool='Google review QR code generator', date='2026-12-10', updated='10 December 2026',
     buttons=False, script=QR_SCRIPT, vendor=['qrcode.js'],
     body=lambda: (
@@ -1249,32 +1250,300 @@ PAGES['google-review-qr-code-generator'] = dict(
           ('How big should I print the QR code?', 'Bigger is safer. Keep the white border around it, and scan a printed copy with your own phone before you print a batch.')])
 
 
+# Review removal checker. Each item: what is true of the review, detail, verdict, Google's rule, what to do.
+# Verdicts: 'likely' (a named Google rule covers it), 'possible' (covered, but Google weighs the evidence), 'unlikely'.
+RR_ITEMS = [
+    ('It was written by someone who works or worked for you',
+     'A current or former employee, or someone they asked to post it.',
+     'likely', 'Conflict of interest. Google does not allow reviews based on current or former employment.',
+     'Note when they worked for you, and anything that links the account to them, such as the name or photo on the review.'),
+    ('It was written by a competitor',
+     'Another business in your trade, or someone connected to one.',
+     'likely', 'Conflict of interest. Google does not allow reviews from industry competitors, or reviews posted to damage a rival’s reputation.',
+     'Gather anything that links the reviewer to the other business, such as a matching name or photo, or their other reviews.'),
+    ('It is meant for a different business',
+     'It describes a job you did not do, something you do not sell, or a business with a similar name.',
+     'likely', 'Off-topic. Google says a review must reflect a real experience of the business it is posted on.',
+     'Note what the review describes that you do not offer, and which business it was probably meant for.'),
+    ('It swears or uses obscene language',
+     'Even if the rest of the review is a genuine complaint.',
+     'likely', 'Obscenity and profanity. Google does not allow profanity or obscenity used to offend or to emphasise criticism.',
+     'Take a screenshot of the review before you report it.'),
+    ('It threatens, abuses or attacks someone',
+     'Threats of harm, abuse aimed at a person, or attacks on someone’s race, religion, sex, disability or similar.',
+     'likely', 'Harassment or hate speech. Google removes both.',
+     'Take a screenshot. If anyone has been threatened with harm, tell the police as well.'),
+    ('It shares someone’s private details',
+     'A home address, a personal phone number, or someone’s financial or medical information.',
+     'likely', 'Personal information. Google does not allow personal details about other people posted without their consent.',
+     'Take a screenshot, and note whose details they are.'),
+    ('It is not about their experience with you',
+     'Politics, a news story, a rant about something unrelated, or an argument with someone else.',
+     'likely', 'Off-topic. Google does not allow political or social commentary or personal rants in reviews.',
+     'Take a screenshot of the review before you report it.'),
+    ('It contains an advert, a link or a phone number',
+     'Promoting another business, a website or a social media account.',
+     'likely', 'Advertising and solicitation. Google does not allow promotional content, links, email addresses or phone numbers in reviews.',
+     'Take a screenshot of the review before you report it.'),
+    ('Several bad reviews arrived at once',
+     'A burst of 1-star reviews in a few days, or the same wording from different accounts.',
+     'likely', 'Rating manipulation and repetitive content. Google does not allow unusual volumes or patterns of reviews meant to manipulate a rating, or the same content posted from several accounts.',
+     'List each review with its date and reviewer name, and report every one of them.'),
+    ('Someone wants money to stop or remove bad reviews',
+     'A message threatening more bad reviews unless you pay, or offering to take reviews down for a fee.',
+     'likely', 'Review extortion. Google has a separate way to report it from its review removal help page.',
+     'Do not pay or reply. Keep every message, with the dates.'),
+    ('You have no record of them as a customer',
+     'No job, quote, call or message under that name, and nothing in the review you recognise.',
+     'possible', 'Fake engagement. Google says a review must be based on a real experience. But Google cannot see your records, so this is hard to prove on its own.',
+     'Search your records for the name and the date. It is a stronger case alongside another sign on this list.'),
+    ('It accuses you of a crime',
+     'Fraud, theft or another crime, stated as fact and not just as how they felt.',
+     'possible', 'Offensive content. Google does not allow unsubstantiated allegations of criminal wrongdoing. But “they ripped me off” from a real customer often stays up.',
+     'Keep the records that show what really happened. Google also has a separate route for legal complaints, such as defamation: take legal advice before you use it.'),
+    ('It is a real customer who is unhappy',
+     'Even if you think it is unfair, exaggerated or gets the facts wrong.',
+     'unlikely', 'Not a policy break. Google says not to report a review just because you disagree with it, and that it does not get involved in disputes between businesses and customers.',
+     'Reply calmly and publicly with your side, and offer to put it right. People choosing a business read the reply as well as the review.'),
+    ('It is a star rating with no words',
+     'Usually one star, with nothing written.',
+     'unlikely', 'Usually nothing to judge. Without any words, there is rarely anything in it that breaks Google’s rules.',
+     'Unless you can show they were never a customer, the best answer is more new reviews from real customers.'),
+]
+RR_VERDICT = {'likely': 'Likely breaks Google’s rules', 'possible': 'Might break Google’s rules', 'unlikely': 'Unlikely to be removed'}
+RR_VERDICT_COLOUR = {'likely': 'var(--color-accent-700)', 'possible': 'var(--color-text)', 'unlikely': MUTED}
+
+RR_FIX = '''          <sc-if value="{{ @K@.on }}" hint-placeholder-val="{{ false }}">
+          <div style="border-top:1px solid var(--color-divider);padding:18px 0">
+            <p style="font-size:13px;line-height:18px;font-weight:700;margin:0 0 6px;color:@VCOL@">@VERDICT@</p>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:17px;line-height:25px;letter-spacing:-0.01em;margin:0">@TITLE@</p>
+            <p style="font-size:15.5px;line-height:26px;margin:8px 0 0;color:@BODY@"><strong>Google’s rule:</strong> @RULE@</p>
+            <p style="font-size:15.5px;line-height:26px;margin:6px 0 0;color:@BODY@"><strong>What to do:</strong> @DO@</p>
+          </div>
+          </sc-if>
+'''
+
+# Help request form under the checker. Posts to the same Formspree form as the audit request.
+RR_FORM = '''      <div id="help" style="scroll-margin-top:80px;background:var(--band-beige);padding:32px clamp(20px,4vw,36px) 34px;margin:40px 0 12px">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div role="status">
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:36px;letter-spacing:-0.015em;margin:0 0 14px">Got it. I will email you back.</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0;max-width:58ch;color:@BODY@">Thanks. I have the review and what you ticked. If you have not reported it yet, you can wait until you hear from me.</p>
+          <p style="font-size:15px;line-height:24px;margin:16px 0 0">Anything to add? Email <a href="mailto:hello@ownsearch.co.uk" style="font-weight:600;white-space:nowrap">hello@ownsearch.co.uk</a>.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:36px;letter-spacing:-0.015em;margin:0 0 12px">Want a second opinion on the review?</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 26px;max-width:58ch;color:@BODY@">Send me the review and I will email you whether I think it breaks Google’s rules, and how I would word the report. What you ticked above is sent with the form. Only Google can remove a review, so nobody can promise it will come down.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+            <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Dan Whitfield" value="{{ fName }}" onChange="{{ setName }}" style="background:var(--band-white)" /></label>
+            <label class="field"><span>Your email</span><input class="input" type="email" name="email" autocomplete="email" placeholder="dan@whitfieldheating.co.uk" value="{{ fEmail }}" onChange="{{ setEmail }}" style="background:var(--band-white)" /></label>
+            <label class="field" style="grid-column:1/-1"><span>Your business name and town, or your Google Business Profile link</span><input class="input" type="text" placeholder="“Whitfield Heating, Stroud”" value="{{ biz }}" onChange="{{ setBiz }}" style="background:var(--band-white)" /></label>
+            <label class="field" style="grid-column:1/-1"><span>The review: paste it, or give the reviewer’s name and the date</span><textarea class="input" rows="4" value="{{ review }}" onChange="{{ setReview }}" style="background:var(--band-white);resize:vertical;font:inherit;line-height:24px"></textarea></label>
+          </div>
+          <div style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Ask for a second opinion</button>
+            <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
+          </div>
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
+            <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span>Please add your name.</span></sc-if>
+            <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span>Please add an email address so I know where to reply.</span></sc-if>
+            <sc-if value="{{ errBiz }}" hint-placeholder-val="{{ false }}"><span>Please add your business name and town, or your Google Business Profile link.</span></sc-if>
+            <sc-if value="{{ errReview }}" hint-placeholder-val="{{ false }}"><span>Please paste the review, or give the reviewer’s name and the date.</span></sc-if>
+            <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or email hello@ownsearch.co.uk.</span></sc-if>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+      </div>
+'''
+
+
+def review_removal_checker():
+    """The tick list, the verdict panel and the help form. Bindings ({{ ... }}) are filled by RR_SCRIPT."""
+    def fill(t, i, item):
+        title, detail, verdict, rule, todo = item
+        for a, b in (('@K@', f'k{i}'), ('@TITLE@', esc(title)), ('@DETAIL@', esc(detail)), ('@RULE@', esc(rule)), ('@DO@', esc(todo)),
+                     ('@VERDICT@', esc(RR_VERDICT[verdict])), ('@VCOL@', RR_VERDICT_COLOUR[verdict]), ('@MUTED@', MUTED), ('@BODY@', BODY)):
+            t = t.replace(a, b)
+        return t
+    ticks = ''.join(fill(SUSP_TICK, i, it) for i, it in enumerate(RR_ITEMS))
+    fixes = ''.join(fill(RR_FIX, i, it) for i, it in enumerate(RR_ITEMS))
+    big = 'font-family:var(--font-heading);font-weight:800;font-size:22px;line-height:29px;letter-spacing:-0.01em;margin:0'
+    small = f'font-size:15.5px;line-height:26px;margin:10px 0 0;color:{BODY}'
+    return (h2('Tick everything that is true of the review') +
+            f'      <div style="border-bottom:1px solid var(--color-divider);margin:0 0 32px">\n{ticks}      </div>\n'
+            '      <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px 26px 24px;margin:0 0 12px">\n'
+            '          <sc-if value="{{ none }}" hint-placeholder-val="{{ true }}">\n          <div>\n'
+            f'            <p style="{big}">Nothing ticked yet</p>\n'
+            f'            <p style="{small}">Tick what is true of the review and this shows whether Google is likely to remove it, which of Google’s rules applies and what to gather before you report it.</p>\n'
+            '          </div>\n          </sc-if>\n'
+            '          <sc-if value="{{ vLikely }}" hint-placeholder-val="{{ false }}">\n          <div style="margin:0 0 18px">\n'
+            f'            <p style="{big}">Worth reporting to Google</p>\n'
+            f'            <p style="{small}">{{{{ likelyLine }}}} Report it once, under the closest reason, then check its status in Google’s Reviews Management Tool.</p>\n'
+            '          </div>\n          </sc-if>\n'
+            '          <sc-if value="{{ vPossible }}" hint-placeholder-val="{{ false }}">\n          <div style="margin:0 0 18px">\n'
+            f'            <p style="{big}">Worth reporting, but it may stay up</p>\n'
+            f'            <p style="{small}">What you ticked is covered by Google’s rules, but Google has to be convinced. Report it with the clearest reason you have, and reply to it publicly while you wait.</p>\n'
+            '          </div>\n          </sc-if>\n'
+            '          <sc-if value="{{ vUnlikely }}" hint-placeholder-val="{{ false }}">\n          <div style="margin:0 0 18px">\n'
+            f'            <p style="{big}">This review will probably stay up</p>\n'
+            f'            <p style="{small}">Nothing you ticked breaks Google’s rules. A calm public reply and a steady flow of new reviews will do more for you than a report.</p>\n'
+            '          </div>\n          </sc-if>\n'
+            f'{fixes}'
+            '      </div>\n' + RR_FORM.replace('@BODY@', BODY).replace('@MUTED@', MUTED))
+
+
+RR_SCRIPT = '''class Component extends DCLogic {
+  state = { ticks: [@TICKS@], fName: "", fEmail: "", biz: "", review: "", sending: false, sent: false, formError: "" };
+
+  send() {
+    if (this.state.sending) return;
+    const ITEMS = @ITEMS@;
+    const name = this.state.fName.trim(), email = this.state.fEmail.trim(), biz = this.state.biz.trim(), review = this.state.review.trim();
+    let formError = "";
+    if (!name) formError = "name";
+    else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) formError = "email";
+    else if (!biz) formError = "biz";
+    else if (!review) formError = "review";
+    if (formError) { this.setState({ formError }); return; }
+    const ticked = ITEMS.filter((t, i) => this.state.ticks[i]).join("; ") || "Nothing ticked";
+    this.setState({ sending: true, formError: "" });
+    fetch("https://formspree.io/f/xkjrkqpo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name, email, business: biz, review, ticked, page: "Review removal checker", _subject: "Review removal help: " + biz })
+    }).then((r) => {
+      if (!r.ok) throw new Error("send failed");
+      this.setState({ sending: false, sent: true });
+    }).catch(() => {
+      this.setState({ sending: false, formError: "send" });
+    });
+  }
+
+  renderVals() {
+    const VERDICTS = @VERDICTS@;
+    const vals = {};
+    this.state.ticks.forEach((on, i) => {
+      vals["k" + i] = {
+        on,
+        bg: on ? "var(--color-accent)" : "transparent",
+        fg: on ? "var(--color-bg)" : "transparent",
+        border: on ? "var(--color-accent)" : "var(--color-divider)",
+        toggle: () => this.setState(s => {
+          const ticks = s.ticks.slice();
+          ticks[i] = !ticks[i];
+          return { ticks };
+        })
+      };
+    });
+    const count = (v) => this.state.ticks.filter((on, i) => on && VERDICTS[i] === v).length;
+    const likely = count("likely"), possible = count("possible"), unlikely = count("unlikely");
+    vals.none = likely + possible + unlikely === 0;
+    vals.vLikely = likely > 0;
+    vals.vPossible = likely === 0 && possible > 0;
+    vals.vUnlikely = likely === 0 && possible === 0 && unlikely > 0;
+    vals.likelyLine = likely === 1 ? "One thing you ticked is covered by Google’s review rules." : likely + " things you ticked are covered by Google’s review rules.";
+    const err = this.state.formError;
+    Object.assign(vals, {
+      fName: this.state.fName, fEmail: this.state.fEmail, biz: this.state.biz, review: this.state.review,
+      setName: (e) => this.setState({ fName: e.target.value }),
+      setEmail: (e) => this.setState({ fEmail: e.target.value }),
+      setBiz: (e) => this.setState({ biz: e.target.value }),
+      setReview: (e) => this.setState({ review: e.target.value }),
+      send: () => this.send(),
+      sending: this.state.sending, sent: this.state.sent, notSent: !this.state.sent,
+      hasError: !!err, errName: err === "name", errEmail: err === "email", errBiz: err === "biz", errReview: err === "review", errSend: err === "send"
+    });
+    return vals;
+  }
+}'''.replace('@TICKS@', ', '.join(['false'] * len(RR_ITEMS))).replace('@ITEMS@', json.dumps([it[0] for it in RR_ITEMS], ensure_ascii=False)).replace('@VERDICTS@', json.dumps([it[2] for it in RR_ITEMS]))
+
+GOOGLE_REVIEW_REMOVAL = 'https://support.google.com/business/answer/4596773'
+GOOGLE_REVIEW_POLICY = 'https://support.google.com/contributionpolicy/answer/7400114'
+GOOGLE_REVIEWS_TOOL = 'https://support.google.com/business/workflow/9945796'
+
+PAGES['google-review-removal'] = dict(
+    title='Google Review Removal: Will Google Take It Down? | Own Search',
+    desc='Will Google remove a bad review? Tick what is true of it to see which Google rule applies, what to gather and how to report and appeal. Free, no email needed.',
+    eyebrow='Free tool · no email needed', h1='Google review removal: check if Google will take a review down',
+    lead='Google only removes reviews that break its rules, not reviews that are just negative. Tick what is true of the review and the checker shows which rule applies, what to gather and how to report it.',
+    kind='Tool', tool='Google review removal checker', date='2026-12-15', updated='15 December 2026',
+    buttons=False, script=RR_SCRIPT,
+    body=lambda: (
+        review_removal_checker() +
+        h2('How to report a review to Google') +
+        p(f'These are the steps on Google’s {ext(GOOGLE_REVIEW_REMOVAL, "help page for reporting reviews")}, checked on 15 December 2026. Sign in to the Google account that manages your Business Profile first.') +
+        ul([f'<strong>Open the {ext(GOOGLE_REVIEWS_TOOL, "Reviews Management Tool")}</strong> and confirm the account, or switch to the one that manages the profile.',
+            '<strong>Select your business</strong>, then Continue, then Report a new review for removal.',
+            '<strong>Select Report next to the review</strong> and choose the reason that fits best.',
+            '<strong>Submit it.</strong> Report each review once. Reporting it again does not speed things up.'], ordered=True) +
+        p('You can also report a review from your Business Profile: select Read reviews, then the report icon next to the review.') +
+        h2('Checking on a report, and appealing') +
+        p('Go back to the Reviews Management Tool to see the status. Google says a decision typically takes several days. The status will say one of these:') +
+        ul(['<strong>Decision pending.</strong> Google has not looked at it yet.',
+            '<strong>Report reviewed – no policy violation.</strong> Google has decided to leave it up.',
+            '<strong>Escalated – check your email for updates.</strong> You appealed, and Google will email you the final decision.']) +
+        p('If Google leaves a review up, you get one appeal. In the Reviews Management Tool, choose to check the status of a review you reported before, then Appeal eligible reviews. You can appeal up to 10 reviews at a time. Add anything you did not include the first time: this is your last chance.') +
+        h2('Should you pay a review removal service?') +
+        p('Only Google can remove a review. A removal service reports it through the same tool you can use, against the same rules. A service that knows the rules well can word a report better, but nobody can promise a review will come down.') +
+        p('Be wary of anyone who guarantees removal, and never pay someone who contacts you out of the blue offering to take reviews down. That is the review extortion scam Google warns about on its help page.') +
+        h2('When the review is staying up') +
+        p('Most bad reviews come from real customers and stay. Reply calmly, once, with your side of it and an offer to put things right. People choosing between businesses read the reply as well as the review.') +
+        p('Then outweigh it. You can ask the customer to update the review once you have fixed the problem, but you cannot offer anything in return: Google bans incentives for changing or removing a negative review. Ask every customer for a review, and the bad one sinks under the new ones.')),
+    faqs=[('Can I delete a Google review myself?', 'No. Only the person who wrote a review can delete it. As the business, you can report it, and Google removes it if it breaks Google’s rules.'),
+          ('Will Google remove a review just because it is negative?', 'No. Google says only reviews that break its policies can be removed, and asks businesses not to report a review just because they disagree with it.'),
+          ('How long does Google take to decide on a reported review?', 'Google says it typically takes several days, and gives no fixed deadline. You can check the status in the Reviews Management Tool.'),
+          ('What if Google says there is no policy violation?', 'You can make a one-time appeal through the Reviews Management Tool, for up to 10 reviews at a time. Google emails you the result.'),
+          ('Can I offer a customer something to change a bad review?', 'No. Google does not allow businesses to offer payment, discounts or free goods or services for revising or removing a negative review.')])
+
+
+# The review tools link to each other as a small cluster, at the end of each tool's page.
+REVIEW_TOOLS = [
+    ('google-review-calculator', 'Google review calculator', 'how many 5-star reviews it takes to reach the rating you want.'),
+    ('google-review-qr-code-generator', 'Review QR code generator', 'a QR code and a printable card that take customers straight to your review box.'),
+    ('google-review-removal', 'Review removal checker', 'whether Google is likely to remove a review, and how to report it.'),
+]
+
+
+def review_cluster(current):
+    return h2('More free review tools') + ul([f'<a href="{s}.dc.html">{label}</a>: {d}' for s, label, d in REVIEW_TOOLS if s != current])
+
+
+for _slug, _label, _d in REVIEW_TOOLS:
+    PAGES[_slug]['body'] = (lambda body, slug: lambda: body() + review_cluster(slug))(PAGES[_slug]['body'], _slug)
+
+
 COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'
 MAIL = '<a href="mailto:hello@ownsearch.co.uk">hello@ownsearch.co.uk</a>'
 
 PAGES['privacy-policy'] = dict(
     title='Privacy Policy | Own Search',
     desc='How Own Search collects, uses and shares personal information, including audit requests and visitor analytics.',
-    eyebrow='Last updated 11 December 2026', h1='Privacy Policy',
+    eyebrow='Last updated 15 December 2026', h1='Privacy Policy',
     lead='This policy explains what information Own Search collects through ownsearch.co.uk and its services, how it is used and who it is shared with.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
         p(f'Own Search is owned and operated by {COMPANY}. “We”, “us” and “our” mean CAG Software Ltd. You can contact us at {MAIL}.') +
         h2('1. Information we collect') +
         ul(['<strong>Audit requests.</strong> When you ask for a free video audit we collect your name, your email address, your business name and town or Google Business Profile link, and what you would like us to look at.',
+            '<strong>Free tool requests.</strong> When you ask for help through the suspended profile checklist or the review removal checker, we collect your name, your email address, your business name and town or Google Business Profile link, what you ticked and anything you add, such as the review. When you download the printable review card we collect your name, your email address, your business name and your review link.',
             '<strong>Client information.</strong> If you become a client we collect the business details, contact details and billing details we need to do the work and invoice you. With your permission we are given access to accounts such as your Google Business Profile and website.',
             '<strong>Messages.</strong> If you phone or email us, we keep the details you give us so we can reply.',
             '<strong>Visitor analytics, with your consent.</strong> If you accept the banner on this site, three tools switch on. Gojiberry collects technical information such as your IP address, browser and device type and the pages you view, and uses it to identify which companies visit the site. Microsoft Clarity records how visitors use the site, such as the pages viewed, clicks, scrolling and mouse movement, and shows us this as heatmaps and session replays. Google Tag Manager loads Google Analytics, which records the pages you visit, how you arrived and how long you stay, using cookies and your IP address. Advertising cookies stay off. If you decline, none of them loads.',
             '<strong>Technical logs.</strong> The site is hosted on GitHub Pages, which records IP addresses in its server logs for security.']) +
         h2('2. How we use it') +
         ul(['To record and send the video audit you asked for.',
+            'To reply to help requests from the free tools, and to send the one follow-up email we say we will send when you download the printable review card.',
             'To provide the services you have bought, to invoice you and to give you support.',
             'To reply to your enquiries.',
             'To understand which companies visit the site and how the site is used, so we can improve it, where you have consented.']) +
         p('We rely on your consent for visitor analytics, on taking steps at your request and performing our contract with you for audits and client work, and on our legitimate interest in running and improving our business for everything else.') +
         h2('3. Sharing') +
         p('We do not sell, trade or rent your personal information. We share it only with the providers we rely on to run the site and deliver our services. Each handles it under its own privacy policy:') +
-        ul(['<strong>Formspree</strong>, which delivers the audit request form to us.',
+        ul(['<strong>Formspree</strong>, which delivers the audit request form and the free tool forms to us.',
             '<strong>Gojiberry</strong>, for visitor analytics, only if you accept.',
             f'<strong>Microsoft</strong>, which provides Clarity, only if you accept. See the {ext("https://www.microsoft.com/privacy/privacystatement", "Microsoft Privacy Statement")}.',
             f'<strong>Google</strong>, which provides Tag Manager and Analytics, only if you accept. See the {ext("https://policies.google.com/privacy", "Google Privacy Policy")}.',
@@ -1284,7 +1553,7 @@ PAGES['privacy-policy'] = dict(
         h2('4. Cookies and your privacy choices') +
         p('The site stores your answer to the analytics banner in your browser so that it does not ask again. Gojiberry, Microsoft Clarity and Google Analytics use cookies or similar technologies, and only run if you accept. You can change your answer at any time using the <a href="#privacy-choices" data-privacy-choices>Privacy choices</a> link at the bottom of every page.') +
         h2('5. How long we keep it') +
-        p('We keep audit requests and enquiries for as long as we need them to deal with your request and any work that follows. We keep client and billing records for as long as the law requires. You can ask us to delete your information at any time.') +
+        p('We keep audit requests, free tool requests and enquiries for as long as we need them to deal with your request and any work that follows. We keep client and billing records for as long as the law requires. You can ask us to delete your information at any time.') +
         h2('6. Your rights') +
         p(f'Under UK data protection law you can ask to see the personal information we hold about you, and ask us to correct it, delete it or stop using it. To do so, email {MAIL}. If you are unhappy with how we have handled your information you can complain to the Information Commissioner\'s Office at {ext("https://ico.org.uk", "ico.org.uk")}.') +
         h2('7. Children') +
