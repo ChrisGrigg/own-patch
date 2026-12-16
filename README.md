@@ -28,6 +28,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 - `google-business-profile-suspended.html` — free suspension checklist, served at `/google-business-profile-suspended`; built from `SUSP_ITEMS`, `suspension_checklist` and `SUSP_SCRIPT` in `tools/sitegen.py`
 - `google-review-qr-code-generator.html` — free QR code and printable card tool, served at `/google-review-qr-code-generator`; built from `QR_TOOL`, `review_qr_tool` and `QR_SCRIPT` in `tools/sitegen.py`, and uses `vendor/qrcode.js` (qrcode-generator 2.0.4, MIT)
 - `google-review-removal.html` — free review removal checker, served at `/google-review-removal`; built from `RR_ITEMS`, `review_removal_checker` and `RR_SCRIPT` in `tools/sitegen.py`. The three review tools link to each other through `REVIEW_TOOLS`
+- `customer-lifetime-value-calculator.html` — free customer value calculator, served at `/customer-lifetime-value-calculator`; built from `CLV_FIELDS`, `customer_value_tool` and `CLV_SCRIPT` in `tools/sitegen.py`. Its form is a video audit request
 - `privacy-policy.html`, `terms.html` — legal pages
 - `seo-services.html` — SEO services page (standard, non-local SEO)
 - `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers

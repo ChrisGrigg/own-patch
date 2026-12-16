@@ -8,7 +8,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 MAILTO = '<a href="mailto:hello@ownsearch.co.uk"'
-TODAY = '2026-12-15'
+TODAY = '2026-12-16'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -45,6 +45,7 @@ TOOLS = [  # slug, short label
     ('google-business-profile-suspended', 'Suspended profile checklist'),
     ('google-review-qr-code-generator', 'Review QR code generator'),
     ('google-review-removal', 'Review removal checker'),
+    ('customer-lifetime-value-calculator', 'Customer value calculator'),
 ]
 
 # Visitor tracking (Gojiberry, Microsoft Clarity and Google Tag Manager) loads only after the visitor accepts the banner.
@@ -426,7 +427,8 @@ PAGES['local-seo-cost'] = dict(
         h2('Contracts') +
         p('Many agencies ask for a six or twelve month minimum. Own Search does not: the monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.') +
         h2('Find out what yours needs') +
-        p('The <a href="free-local-seo-audit.dc.html">free video audit</a> shows what is wrong and what it would take to fix, before you spend anything.')),
+        p('The <a href="free-local-seo-audit.dc.html">free video audit</a> shows what is wrong and what it would take to fix, before you spend anything.') +
+        p('To see whether a monthly fee would pay for itself, the <a href="customer-lifetime-value-calculator.dc.html">customer value calculator</a> works out what one new customer is worth to you.')),
     faqs=[('Is local SEO a one-off cost or monthly?', 'Both exist. Fixing your Google Business Profile is a one-off job. Earning reviews, adding website pages and building links is ongoing, which is why most local SEO is charged monthly.'),
           ('Can I do local SEO myself for free?', 'Yes. A Google Business Profile is free and most of the basics need time, not money. Paying someone makes sense when you do not have the time or the profile is not improving.'),
           ('Is cheap local SEO worth it?', 'Be careful with very cheap monthly packages. Ask exactly what is done each month and how results are reported. Bought reviews or bulk low-quality links can get a profile suspended.')])
@@ -1514,6 +1516,234 @@ def review_cluster(current):
 
 for _slug, _label, _d in REVIEW_TOOLS:
     PAGES[_slug]['body'] = (lambda body, slug: lambda: body() + review_cluster(slug))(PAGES[_slug]['body'], _slug)
+
+
+# Customer value calculator. Inputs are typed by the visitor; nothing here is a promised result.
+CLV_CALLS = ['1', '2', '3', '5']
+
+CLV_TOOL = '''      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px clamp(24px,5vw,56px);align-items:start;margin:36px 0 12px">
+        <div style="display:grid;gap:22px">
+@FIELDS@          <div>
+            <span id="clv-calls-label" style="@LABEL@">If Google Maps brought you this many more calls a week</span>
+            <div class="seg" role="radiogroup" aria-labelledby="clv-calls-label" style="background:var(--band-white)">
+@CALLS@            </div>
+          </div>
+        </div>
+        <div aria-live="polite" style="background:var(--band-beige);border-left:4px solid var(--color-accent);padding:26px">
+          <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+          <p style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:0">{{ errorLine }}</p>
+          </sc-if>
+          <sc-if value="{{ showResult }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--color-accent);margin:0">{{ clv }}</p>
+            <p style="font-family:var(--font-heading);font-weight:800;font-size:20px;line-height:27px;letter-spacing:-0.01em;margin:12px 0 0">{{ clvLine }}</p>
+            <div style="margin-top:22px;border-bottom:1px solid var(--color-divider)">
+              <div style="@FACT@"><span style="@FLABEL@">{{ profitLabel }}</span><span style="@FVALUE@">{{ profit }}</span></div>
+              <div style="@FACT@"><span style="@FLABEL@">{{ callsLabel }}</span><span style="@FVALUE@">{{ callsValue }}</span></div>
+              <div style="@FACT@"><span style="@FLABEL@">Their first jobs alone, in that year</span><span style="@FVALUE@">{{ firstYear }}</span></div>
+              <div style="@FACT@"><span style="@FLABEL@">{{ spendLabel }}</span><span style="@FVALUE@">{{ spendValue }}</span></div>
+            </div>
+            <p style="font-size:14px;line-height:22px;margin:16px 0 0;color:@MUTED@">The extra calls are your own guess, not a forecast. Nobody can promise a number of calls from Google Maps.</p>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+      <div id="audit" style="scroll-margin-top:80px;background:var(--band-beige);padding:32px clamp(20px,4vw,36px) 34px;margin:40px 0 12px">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div role="status">
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:36px;letter-spacing:-0.015em;margin:0 0 14px">Got it. Your video audit is on its way.</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0;max-width:58ch;color:@BODY@">It arrives in your inbox within 72 hours. Your numbers from the calculator came with your request, so I can talk about what more calls would be worth to you.</p>
+        </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <h2 style="font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:36px;letter-spacing:-0.015em;margin:0 0 12px">Want to know how many calls you are missing?</h2>
+          <p style="font-size:16.5px;line-height:28px;margin:0 0 26px;max-width:58ch;color:@BODY@">Send your business name and town, and I will record a 3 to 5 minute video of your Google Business Profile: where you rank across your town, how you compare with the top three, and the fixes in the order to do them. It arrives within 72 hours. Your numbers above are sent with the request.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+            <label class="field"><span>Your name</span><input class="input" type="text" name="name" autocomplete="name" placeholder="Dan Whitfield" value="{{ fName }}" onChange="{{ setName }}" style="background:var(--band-white)" /></label>
+            <label class="field"><span>Your email</span><input class="input" type="email" name="email" autocomplete="email" placeholder="dan@whitfieldheating.co.uk" value="{{ fEmail }}" onChange="{{ setEmail }}" style="background:var(--band-white)" /></label>
+            <label class="field" style="grid-column:1/-1"><span>Your business name and town, or your Google Business Profile link</span><input class="input" type="text" placeholder="“Whitfield Heating, Stroud”" value="{{ biz }}" onChange="{{ setBiz }}" style="background:var(--band-white)" /></label>
+          </div>
+          <div style="margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" style="min-height:44px" disabled="{{ sending }}" onClick="{{ send }}">Get my free video audit</button>
+            <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:14px;font-weight:600">Sending…</span></sc-if>
+          </div>
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="font-size:15px;line-height:24px;margin:18px 0 0;padding:12px 16px;border:2px solid var(--color-accent-700);color:var(--color-accent-800);background:var(--color-accent-100)">
+            <sc-if value="{{ errName }}" hint-placeholder-val="{{ false }}"><span>Please add your name.</span></sc-if>
+            <sc-if value="{{ errEmail }}" hint-placeholder-val="{{ false }}"><span>Please add an email address so I know where to send the video.</span></sc-if>
+            <sc-if value="{{ errBiz }}" hint-placeholder-val="{{ false }}"><span>Please add your business name and town, or your Google Business Profile link.</span></sc-if>
+            <sc-if value="{{ errSend }}" hint-placeholder-val="{{ false }}"><span>Sorry, that did not send. Please try again, or email hello@ownsearch.co.uk.</span></sc-if>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+      </div>
+'''
+
+# id, label, hint, prefix/suffix shown in the label, inputmode, default
+CLV_FIELDS = [
+    ('job', 'Average value of a job (£)', 'What a typical customer pays you for one job', 'decimal', '350'),
+    ('per', 'Jobs per customer each year', 'A yearly boiler service is 1. A cleaner every four weeks is 13. A one-off job is 1.', 'decimal', '1'),
+    ('years', 'Years a customer stays with you', 'How long they keep coming back. Use 1 for one-off jobs.', 'decimal', '3'),
+    ('refs', 'Customers each one refers to you', 'Over those years. 0.5 means one referral for every two customers.', 'decimal', '0.5'),
+    ('margin', 'Profit margin (%)', 'What is left of a job’s price after materials, wages and running costs', 'decimal', '40'),
+    ('conv', 'Calls that turn into jobs (%)', 'Out of every 10 calls, how many become paid work', 'decimal', '50'),
+    ('spend', 'Monthly marketing cost to weigh up (£)', 'What you pay, or are thinking of paying, each month', 'decimal', '500'),
+]
+
+
+def customer_value_tool():
+    fields = ''.join(f'''          <div>
+            <label for="clv-{k}" style="{CALC_LABEL}">{esc(label)}</label>
+            <input id="clv-{k}" class="input" type="text" inputmode="{mode}" autocomplete="off" value="{{{{ {k} }}}}" onChange="{{{{ set_{k} }}}}" style="{CALC_INPUT}" />
+            <span style="{CALC_HINT}">{esc(hint)}</span>
+          </div>
+''' for k, label, hint, mode, _ in CLV_FIELDS)
+    calls = ''.join(f'              <label class="seg-opt" style="font-size:15px;padding:10px 12px"><input type="radio" name="clv-calls" checked="{{{{ cl{i} }}}}" onChange="{{{{ pc{i} }}}}" style="position:absolute;opacity:0" />{c}</label>\n'
+                    for i, c in enumerate(CLV_CALLS))
+    t = CLV_TOOL
+    for a, b in (('@FIELDS@', fields), ('@CALLS@', calls), ('@LABEL@', CALC_LABEL), ('@FACT@', CALC_FACT), ('@FLABEL@', CALC_FACT_LABEL),
+                 ('@FVALUE@', CALC_FACT_VALUE), ('@BODY@', BODY), ('@MUTED@', MUTED)):
+        t = t.replace(a, b)
+    return t
+
+
+CLV_SCRIPT = '''class Component extends DCLogic {
+  state = Object.assign(@DEFAULTS@, { calls: 1, fName: "", fEmail: "", biz: "", sending: false, sent: false, formError: "" });
+
+  // Every figure the page shows, or an error. Shared by the panel and the form.
+  figures() {
+    const CALLS = @CALLS@;
+    const n = (k) => parseFloat(String(this.state[k]).replace(/[£,%\\s]/g, ""));
+    const job = n("job"), per = n("per"), years = n("years"), refs = n("refs") || 0, margin = n("margin"), conv = n("conv"), spend = n("spend") || 0;
+    if (!(job > 0)) return { error: "Enter what a typical job is worth, in pounds." };
+    if (!(per > 0)) return { error: "Enter how many jobs a customer gives you each year. Use 1 for one-off jobs." };
+    if (!(years > 0)) return { error: "Enter how many years a customer stays with you. Use 1 for one-off jobs." };
+    if (refs < 0) return { error: "Referrals cannot be below 0." };
+    if (!(margin > 0 && margin <= 100)) return { error: "Enter your profit margin as a percentage between 1 and 100." };
+    if (!(conv > 0 && conv <= 100)) return { error: "Enter the share of calls that become jobs, between 1 and 100." };
+    const jobs = Math.max(1, per * years);
+    const clv = job * jobs * (1 + refs);
+    const profit = clv * margin / 100;
+    const calls = CALLS[this.state.calls];
+    const customers = calls * 52 * conv / 100;
+    return { job, per, years, refs, margin, conv, spend, calls, clv, profit, customers,
+             yearValue: customers * clv, yearProfit: customers * profit, firstYear: customers * job };
+  }
+
+  send() {
+    if (this.state.sending) return;
+    const f = this.figures();
+    const name = this.state.fName.trim(), email = this.state.fEmail.trim(), biz = this.state.biz.trim();
+    let formError = "";
+    if (!name) formError = "name";
+    else if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) formError = "email";
+    else if (!biz) formError = "biz";
+    if (formError) { this.setState({ formError }); return; }
+    const pounds = (x) => "£" + Math.round(x).toLocaleString("en-GB");
+    const numbers = f.error ? "Calculator not filled in" :
+      "Job " + pounds(f.job) + ", " + f.per + " a year for " + f.years + " years, " + f.refs + " referrals, " + f.margin + "% margin. " +
+      "Customer worth " + pounds(f.clv) + " (" + pounds(f.profit) + " profit). " + f.calls + " more calls a week at " + f.conv + "% = " + Math.round(f.customers) + " customers a year.";
+    this.setState({ sending: true, formError: "" });
+    fetch("https://formspree.io/f/xkjrkqpo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ name, email, business: biz, numbers, page: "Customer value calculator", _subject: "Free video audit request: " + biz })
+    }).then((r) => {
+      if (!r.ok) throw new Error("send failed");
+      this.setState({ sending: false, sent: true });
+    }).catch(() => {
+      this.setState({ sending: false, formError: "send" });
+    });
+  }
+
+  renderVals() {
+    const KEYS = @KEYS@;
+    const pounds = (x) => "£" + Math.round(x).toLocaleString("en-GB");
+    const plural = (x, w) => x.toLocaleString("en-GB") + " " + w + (x === 1 ? "" : "s");
+    const vals = {};
+    KEYS.forEach((k) => {
+      vals[k] = this.state[k];
+      vals["set_" + k] = (e) => this.setState({ [k]: e.target.value });
+    });
+    @CALL_IDX@.forEach((i) => {
+      vals["cl" + i] = this.state.calls === i;
+      vals["pc" + i] = () => this.setState({ calls: i });
+    });
+    const f = this.figures();
+    vals.showError = !!f.error;
+    vals.showResult = !f.error;
+    vals.errorLine = f.error || "";
+    if (!f.error) {
+      const yrs = f.years === 1 ? "a year" : f.years + " years";
+      vals.clv = pounds(f.clv);
+      vals.clvLine = "is what one new customer is worth to you over " + yrs + (f.refs > 0 ? ", including the customers they refer." : ".");
+      vals.profitLabel = "Your profit from that customer, at " + f.margin + "%";
+      vals.profit = pounds(f.profit);
+      const cust = Math.round(f.customers);
+      vals.callsLabel = "With " + plural(f.calls, "more call") + " a week, and " + f.conv + "% becoming jobs";
+      vals.callsValue = "About " + plural(cust, "new customer") + " a year, worth " + pounds(f.yearValue) + " over time (" + pounds(f.yearProfit) + " profit)";
+      vals.firstYear = pounds(f.firstYear);
+      if (f.spend > 0) {
+        const perMonth = f.spend / f.profit;
+        vals.spendLabel = "To pay for " + pounds(f.spend) + " a month in marketing";
+        const every = Math.floor(1 / perMonth);
+        vals.spendValue = every >= 2
+          ? "You need one new customer every " + every + " months"
+          : "You need about " + plural(Math.max(1, Math.ceil(perMonth)), "new customer") + " a month";
+      } else {
+        vals.spendLabel = "Monthly marketing cost";
+        vals.spendValue = "Add a monthly cost to see how many customers would pay for it";
+      }
+    }
+    const err = this.state.formError;
+    Object.assign(vals, {
+      fName: this.state.fName, fEmail: this.state.fEmail, biz: this.state.biz,
+      setName: (e) => this.setState({ fName: e.target.value }),
+      setEmail: (e) => this.setState({ fEmail: e.target.value }),
+      setBiz: (e) => this.setState({ biz: e.target.value }),
+      send: () => this.send(),
+      sending: this.state.sending, sent: this.state.sent, notSent: !this.state.sent,
+      hasError: !!err, errName: err === "name", errEmail: err === "email", errBiz: err === "biz", errSend: err === "send"
+    });
+    return vals;
+  }
+}'''.replace('@DEFAULTS@', json.dumps({k: d for k, _, _, _, d in CLV_FIELDS})).replace('@KEYS@', json.dumps([f[0] for f in CLV_FIELDS])) \
+    .replace('@CALLS@', json.dumps([int(c) for c in CLV_CALLS])).replace('@CALL_IDX@', json.dumps(list(range(len(CLV_CALLS)))))
+
+PAGES['customer-lifetime-value-calculator'] = dict(
+    title='Customer Lifetime Value Calculator for Trades | Own Search',
+    desc='Free customer lifetime value calculator for trades and local businesses. See what one new customer is worth, and what more calls a week would add up to.',
+    eyebrow='Free tool · no email needed', h1='Customer lifetime value calculator: what is one new customer worth?',
+    lead='A new customer is worth more than their first job. Put in your own figures to see what one customer is worth over the years, including the people they send your way, and what a few more calls a week would add up to.',
+    kind='Tool', tool='Customer lifetime value calculator', date='2026-12-16', updated='16 December 2026',
+    buttons=False, script=CLV_SCRIPT,
+    body=lambda: (
+        customer_value_tool() +
+        h2('How the calculator works') +
+        p('Customer lifetime value is what a customer pays you over the whole time they use you. The calculator multiplies the value of a job by the number of jobs a customer gives you each year and the number of years they stay. It then adds the customers they refer, assuming each referral is worth the same as the customer who sent them.') +
+        p('Profit is that figure multiplied by your margin. The extra calls are your own guess: the calculator turns them into customers using the share of calls that become jobs, and values each one at the same lifetime figure.') +
+        p('It is a rough guide. It leaves out price rises, customers who leave early and referrals from referrals. Change the inputs to see which ones move the answer most.') +
+        h2('Example figures for different trades') +
+        p('These are examples to show how the inputs change, not averages. Use your own records where you can.') +
+        ul(['<strong>A heating engineer</strong> might do an annual boiler service, so 1 job a year, for a customer who stays 5 years.',
+            '<strong>A window cleaner</strong> might visit every four weeks: 13 jobs a year, worth much less each.',
+            '<strong>An emergency plumber</strong> might see a customer once. Then most of the value is in that first job and the referrals.',
+            '<strong>A builder</strong> might do one large job and rarely see the customer again, so the job value carries everything.']) +
+        h2('What the number tells you about marketing') +
+        p('Your profit from one customer is the most you could spend to win a customer without losing money over time. You will want to spend well under it. Comparing it with a monthly marketing cost tells you how many new customers that cost has to bring in to pay for itself.') +
+        p(f'It also shows where the value is. If customers come back every year, keeping them and asking for referrals may be worth as much as finding new ones. If most of your work is one-off, every new call counts, and being in the top three on Google Maps matters more. The <a href="local-seo-cost.dc.html">guide to local SEO costs</a> explains what that work costs, and our own prices are on the {home_link("pricing", "price list")}.') +
+        h2('How to raise the value of a customer') +
+        ul(['<strong>Offer a service plan or a reminder.</strong> An annual service, a check-up or a seasonal reminder turns a one-off job into a repeat one.',
+            '<strong>Ask for referrals.</strong> Ask when the job is finished and the customer is happiest.',
+            '<strong>Ask for a review at the same time.</strong> The <a href="google-review-qr-code-generator.dc.html">review QR code generator</a> makes a card to leave with the customer.',
+            '<strong>Check your prices.</strong> A small rise on every job adds up across every year a customer stays.'])),
+    faqs=[('What is customer lifetime value?', 'It is the total a customer pays your business over the whole time they use you, not just their first job. Some versions also count the customers they refer.'),
+          ('How do you calculate customer lifetime value?', 'Multiply the value of a typical job by the number of jobs a customer gives you each year, then by the number of years they stay. Multiply by your margin to get profit instead of takings.'),
+          ('What is a good customer lifetime value?', 'There is no single good figure: it depends on your trade and your costs. What matters is that your profit from a customer is comfortably more than it costs you to win one.'),
+          ('Why use profit and not takings?', 'Takings include materials, wages and running costs. Profit is what is left to pay for marketing, so it is the fairer figure to compare against what you spend to win customers.'),
+          ('Does this calculator store my figures?', 'No. The figures stay in your browser unless you send the audit request form, which includes them so the video can talk about your numbers.')])
 
 
 COMPANY = 'CAG Software Ltd (company number 17370510), registered in England at 19 Lower Heyshott, Petersfield, Hants, GU31 4PZ'
