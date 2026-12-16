@@ -536,7 +536,7 @@ PAGES['google-my-business-is-now-google-business-profile'] = dict(
     lead="Google My Business (GMB) was renamed Google Business Profile on 4 November 2021. It's the same free listing on Google Search and Google Maps, and a profile set up under the old name carried straight over. This page explains what changed and what the old names mean now.",
     kind='Article', date='2026-12-01', modified='2026-12-11', updated='11 December 2026', faq_title='Frequently asked questions',
     body=lambda: (
-        p("We're Own Search, a local SEO agency that works with UK small businesses and trades. Plenty of our clients, suppliers and older guides still call it GMB, so here is what the change means in practice.") +
+        p("We're Own Search, a local SEO agency that works with UK small businesses and trades. Plenty of business owners, suppliers and older guides still call it GMB, so here is what the change means in practice.") +
         takeaways([('Same product:', 'Google My Business and Google Business Profile are one tool. “GMB” is just the old name.'),
                    ('Nothing to redo:', 'A profile claimed and verified under the old name kept its reviews, photos and verification.'),
                    ('No separate app:', 'The Google My Business app was retired in 2022. You edit the profile in Google Search or the Google Maps app.'),
@@ -1795,20 +1795,20 @@ PAGES['privacy-policy'] = dict(
 
 PAGES['terms'] = dict(
     title='Terms and Conditions | Own Search',
-    desc='The terms that apply to Own Search local SEO services: fees, cancellation, the 30-day guarantee, your responsibilities and liability.',
-    eyebrow='Last updated 8 December 2026', h1='Terms and Conditions',
+    desc='The terms that apply to Own Search local SEO and SEO services: fees, cancellation, the 30-day guarantee, your responsibilities and liability.',
+    eyebrow='Last updated 16 December 2026', h1='Terms and Conditions',
     lead='These terms apply when you use ownsearch.co.uk or buy services from Own Search.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
         p(f'Own Search is owned and operated by {COMPANY}. “We”, “us” and “our” mean CAG Software Ltd. You can contact us at {MAIL}.') +
         h2('1. The service') +
-        p('Own Search provides local SEO services for UK businesses: a free video audit of your Google Business Profile, a one-off profile setup, ongoing monthly local SEO and local websites. The current services and prices are shown on the <a href="' + HOME_DC + '" data-to="pricing">pricing section</a> of this site.') +
+        p('Own Search provides two services for UK businesses. Local SEO covers a free video audit of your Google Business Profile, a one-off profile setup, ongoing monthly local SEO and local websites. SEO services, for businesses that sell online or beyond one town, cover a free video audit of your website, a one-off SEO audit and fix plan, and ongoing monthly SEO. The current local SEO prices are shown on the <a href="' + HOME_DC + '" data-to="pricing">home page</a>, and the SEO services prices are on the <a href="seo-services.dc.html">SEO services page</a>.') +
         h2('2. Fees, cancellation and refunds') +
-        ul(['The video audit is free and carries no obligation.',
-            'The monthly plan is billed on a recurring monthly basis. There is no minimum term. You can cancel at any time, and cancellation takes effect at the end of the current billing period.',
-            'The monthly plan has a 30-day money-back guarantee: if you are not happy in your first 30 days, tell us within that time and we will refund your first payment in full.',
+        ul(['The video audits are free and carry no obligation.',
+            'Each monthly plan, for local SEO or SEO, is billed on a recurring monthly basis. There is no minimum term. You can cancel at any time, and cancellation takes effect at the end of the current billing period.',
+            'Each monthly plan has a 30-day money-back guarantee: if you are not happy in your first 30 days, tell us within that time and we will refund your first payment in full.',
             'Apart from that guarantee, we do not offer refunds for part of a billing period, except where the law requires.',
-            'The price and payment terms for one-off work, such as the profile setup or a website, are agreed in writing before the work starts.']) +
+            'The price and payment terms for one-off work, such as the profile setup, the SEO audit and fix plan or a website, are agreed in writing before the work starts.']) +
         h2('3. Results') +
         p('We will carry out the work with reasonable care and skill. Search rankings are decided by Google and other platforms, so we cannot and do not guarantee any ranking, position or number of enquiries. Timescales on this site are estimates.') +
         h2('4. Your responsibilities') +
@@ -1900,7 +1900,7 @@ def seo_landing():
                       ['The technical problems holding your site back', 'The searches you could be winning', 'How you compare with the sites above you', 'In your inbox within 72 hours'], True) +
              seo_card('One-off', 'SEO audit and fix plan', '£750', 'one-off', 'The full picture, and the most urgent problems fixed.',
                       ['Full technical, content and competitor audit', 'Keyword research for what you sell', 'A prioritised plan you can follow or hand over', 'The most urgent technical fixes made for you'], False) +
-             seo_card('Monthly', 'SEO growth', '£995', '/month', 'The ongoing work that moves you up the results and keeps you there.',
+             seo_card('Monthly', 'SEO growth', '£995', '/month', 'The ongoing work of moving up the results and holding your place.',
                       ['Technical fixes made in your site, not sent as a list', 'Two new or improved pages every month', 'Link outreach to relevant sites', 'AI search: structured data and clear answers', 'Plain-English monthly report: rankings, visitors, enquiries', 'Allow 6 to 12 months for full results. No contract: cancel any time', '30-day money-back guarantee'], True, accent=True))
 
     rows = row('01', 'A site Google can read', 'Slow pages, pages Google has not indexed, broken links, duplicate content and missing structured data. These hold back everything else, so they come first, and they are fixed in the code instead of being sent to your developer as a list.', first=True) + row('02', 'Pages that answer the search', 'We research what your customers type, who ranks for it now and which searches you can realistically win first. Then we write or improve the pages that answer them: service and product pages first, then guides and questions.') + row('03', 'Links you earn', 'Google still reads links from other sites as a vote of confidence. We find relevant sites and pitch them one by one.')

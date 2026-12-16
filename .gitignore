@@ -1,0 +1,4 @@
+# Local agent tooling: this repo is public and served from the root by GitHub Pages
+.claude/
+.agents/
+skills-lock.json
