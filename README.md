@@ -1,6 +1,6 @@
 # Own Search — landing page
 
-Static landing page for **ownsearch.co.uk**, exported from the Claude Design project and served with GitHub Pages.
+Static landing page for **ownsearch.co.uk**, originally exported from Claude Design and now edited in this repository. Served with GitHub Pages.
 
 ## Publish
 
@@ -22,7 +22,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 
 ## Files
 
-- `index.html` — the page (both the Home and Free video audit views)
+- `index.html` — the page (both the Home and Free video audit views). Edit it directly; it is the source
 - `seo-for-tradesmen.html`, `google-business-profile-optimisation.html`, `free-local-seo-audit.html`, `how-to-rank-higher-on-google-maps.html`, `local-seo-cost.html`, `best-value-local-seo-services.html`, `google-my-business-is-now-google-business-profile.html` — guide and blog pages, served without the `.html` (e.g. `/local-seo-cost`)
 - `google-review-calculator.html` — free tool, served at `/google-review-calculator`; its markup and logic live in `tools/sitegen.py` (`review_calculator`, `CALC_SCRIPT`)
 - `google-business-profile-suspended.html` — free suspension checklist, served at `/google-business-profile-suspended`; built from `SUSP_ITEMS`, `suspension_checklist` and `SUSP_SCRIPT` in `tools/sitegen.py`
@@ -33,7 +33,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 - `seo-services.html` — SEO services page (standard, non-local SEO)
 - `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers
 - `CNAME` — the custom domain
-- `tools/sitegen.py` — builds the guide pages and site head tags from the design's home page
+- `tools/sitegen.py` — builds the guide, tool and legal pages, the home footer links and `sitemap.xml`. Run `python3 tools/sitegen.py` from the repository root
 - `chris-grigg.jpg` — About section photo
 - `support.js`, `image-slot.js` — page runtime
 - `vendor/` — React 18.3.1 served locally (same files the runtime would fetch from unpkg)

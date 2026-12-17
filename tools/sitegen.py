@@ -1,7 +1,8 @@
-"""Builds the Own Search design pages (.dc.html) and the GitHub Pages site files.
+"""Builds the Own Search site files: guide, tool and legal pages, the home footer links and sitemap.xml.
 
-Usage: python3 sitegen.py <home.dc.html from the design> <design-out-dir> <repo-out-dir>
-Change URL when the custom domain goes live.
+Usage, from the repository root: python3 tools/sitegen.py
+index.html is the source of the home page; edit it directly. Other pages are built from PAGES.
+Internal links are written as <slug>.dc.html and rewritten to public paths by to_site().
 """
 import html, json, re, sys
 
@@ -2179,7 +2180,6 @@ def nav(landing=False):
 LOGO_NAV = '<img src="logo-horizontal.png" alt="Own Search" width="229" height="28" style="display:block;flex:none;height:clamp(22px,6vw,28px);width:auto;max-width:none">'
 LOGO_FOOT = '<img src="logo-horizontal.png" alt="Own Search" width="246" height="30" style="display:block;height:30px;width:auto">'
 ICONS = '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#D63A2F">\n'
-ICON_BLOCK = re.compile(r'(?:<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n)+<meta name="theme-color"[^>]*>\n')
 
 LEGAL_LINKS = ('<a href="privacy-policy.dc.html">Privacy</a> · <a href="terms.dc.html">Terms</a> · '
                '<a href="#privacy-choices" data-privacy-choices>Privacy choices</a>')
@@ -2355,67 +2355,24 @@ def one(s, old, new):
     return s.replace(old, new)
 
 
-def patch_home(home):
-    """Logo in the design home nav and footer (idempotent)."""
-    home = re.sub(r'(<span class="nav-brand"[^>]*>)Own Search(?:<span[^>]*>ownsearch\.co\.uk</span>)?(</span>)',
-                  lambda m: re.sub(r'style="[^"]*"', 'style="margin-right:auto;display:flex;align-items:center;flex:none"', m.group(1), count=1) + LOGO_NAV + m.group(2), home)
-    if LOGO_FOOT not in home:
-        home = re.sub(r'([ \t]*)<span( style="[^"]*")?>(?=Own Search · ownsearch\.co\.uk ·)',
-                      lambda m: f'{m.group(1)}<span style="flex:1 0 100%;margin:0 0 6px">{LOGO_FOOT}</span>\n' + m.group(0), home, count=1)
-    return home
+def refresh_home(home):
+    """Keep the home footer's Services, Guides and Free tools lines in step with PAGES.
+    index.html is the source of the home page: edit it directly."""
+    home, n = re.subn(r'    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Services:</strong>.*?</span>\n    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n',
+                      lambda m: f'    <span style="flex:1 0 100%">{services_line()}</span>\n    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n    <span style="flex:1 0 100%">{tools_line()}</span>\n', home, count=1)
+    assert n == 1, 'home footer link lines not found in index.html'
+    return to_site(home)
 
 
-def build_home(home):
-    """Home-page changes that belong in the design: guide links and opening at a #section."""
-    home = re.sub(r'(?:    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Services:</strong>.*?</span>\n)?    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Guides:</strong>.*?</span>\n(    <span style="flex:1 0 100%"><strong style="color:var\(--color-text\)">Free tools:</strong>.*?</span>\n)?',
-                  f'    <span style="flex:1 0 100%">{services_line()}</span>\n    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n    <span style="flex:1 0 100%">{tools_line()}</span>\n', home, flags=re.S)
-    home = home.replace('margin:0 0 18px">Pricing</span>\n    <h2 id="pricing-h"', 'margin:0 0 18px">Local SEO pricing</span>\n    <h2 id="pricing-h"')
-    home = home.replace('the price you see is the price you pay. Sell online or across the UK? See our <a href="seo-services.dc.html">SEO services for small businesses</a>.</p>',
-                        'the price you see is the price you pay.</p>\n    <p style="font-size:14.5px;line-height:24px;margin:12px 0 0;max-width:72ch;color:color-mix(in srgb,var(--color-text) 70%,transparent)">Prices for local SEO, for businesses with customers nearby, updated ' + PRICES_UPDATED + '. Sell online or across the UK? <a href="seo-services.dc.html">SEO services</a> are a separate service with their own prices.</p>')
-    if 'Sell online or across the UK?' not in home:
-        home = one(home, 'no VAT to add: the price you see is the price you pay.</p>', 'no VAT to add: the price you see is the price you pay. Sell online or across the UK? See our <a href="seo-services.dc.html">SEO services for small businesses</a>.</p>')
-    if 'Guides:' not in home:
-        home = one(home, '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between">\n',
-                   '  <footer style="padding:56px 0;font-size:13px;line-height:28px;color:color-mix(in srgb,var(--color-text) 70%,transparent);display:flex;gap:8px 28px;flex-wrap:wrap;justify-content:space-between">\n'
-                   f'    <span style="flex:1 0 100%"><strong style="color:var(--color-text)">Guides:</strong> {guide_links()}</span>\n')
-    if 'data-privacy-choices' not in home:
-        home = one(home, 'included with every package · Privacy · Terms</span>', 'included with every package · ' + LEGAL_LINKS + '</span>')
-    home = patch_home(home)
-    if 'componentDidMount' not in home:
-        home = one(home, '  get page() {', '''  componentDidMount() {
-    const id = (window.location.hash || "").slice(1);
-    if (id === "book" || id === "self-check") this.go("Audit", id);
-    else if (id === "audit") this.go("Audit");
-    else if (id === "pricing" || id === "about" || id === "faq") this.go("Home", id);
-  }
-
-  get page() {''')
-    return home
-
-
-def main(home_path, design_dir, repo_dir):
-    home = build_home(open(home_path).read())
+def main(repo_dir='.'):
+    index = f'{repo_dir}/index.html'
+    home = open(index).read()
+    open(index, 'w').write(refresh_home(home))
     helmet = home[home.index('<helmet>'):home.index('</helmet>') + len('</helmet>')].replace('<script src="./image-slot.js"></script>\n', '')
-    open(f'{design_dir}/{HOME_DC}', 'w').write(home)
-
-    # home page of the site keeps the head built earlier; only the body comes from the design
-    old_index = open(f'{repo_dir}/index.html').read()
-    old_head = old_index[old_index.index(VIEWPORT) + len(VIEWPORT):old_index.index('<script src="./support.js">')]
-    old_head = re.sub(r"<script>\n\(function\(\)\{\n  var KEY='os-consent'.*?</script>\n", '', old_head, flags=re.S)
-    old_head = one(old_head, RES, CONSENT + RES)
-    old_head = ICON_BLOCK.sub('', old_head)
-    old_head, _k = re.subn(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + ICONS, old_head, count=1)
-    assert _k == 1, 'canonical link not found in home head'
-    if '"logo":' not in old_head:
-        old_head = old_head.replace('"url":"https://ownsearch.co.uk/","description":"Local SEO services for UK',
-                                    '"url":"https://ownsearch.co.uk/","logo":"https://ownsearch.co.uk/icon-512.png","description":"Local SEO services for UK', 1)
-    open(f'{repo_dir}/index.html', 'w').write(to_site(one(home, VIEWPORT, VIEWPORT + old_head)))
 
     urls = [URL]
     for slug, pg in PAGES.items():
-        dc = page_dc(slug, pg, helmet)
-        open(f'{design_dir}/{slug}.dc.html', 'w').write(dc)
-        site = to_site(dc)
+        site = to_site(page_dc(slug, pg, helmet))
         site = one(site, '<script src="./support.js"></script>\n</head>', head(pg['title'], pg['desc'], URL + slug, page_ld(slug, pg)) + '<script src="./support.js"></script>\n</head>')
         open(f'{repo_dir}/{slug}.html', 'w').write(site)
         urls.append(URL + slug)
@@ -2425,4 +2382,4 @@ def main(home_path, design_dir, repo_dir):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:2])

@@ -17,21 +17,15 @@ Own Search is a static UK local-SEO marketing site served by GitHub Pages at `ht
 
 Use Python 3 directly; no dependency installation or package manifest is required.
 
-The generator usage is:
+Run the generator from the repository root:
 
 ```bash
-python3 tools/sitegen.py <home.dc.html> <design-output-directory> <repository-directory>
-```
-
-For example, from the repository root:
-
-```bash
-python3 tools/sitegen.py "Own Patch Landing.dc.html" ../design-output .
+python3 tools/sitegen.py
 ```
 
 The generator:
 
-- Rebuilds `index.html`.
+- Updates the Services, Guides and Free tools links in the `index.html` footer.
 - Rebuilds each entry in `PAGES`.
 - Rewrites `.dc.html` navigation links to public site paths.
 - Rebuilds `sitemap.xml`.
@@ -71,7 +65,7 @@ Then open `http://localhost:8000/`. This repository has no test suite or linter 
 
 Guides are generated from the `PAGES` dictionary in `tools/sitegen.py`. Add or change guide content there, not only in the generated `*.html` file.
 
-The home page body is taken from the supplied design HTML; `tools/sitegen.py` merges it with existing SEO metadata and consent tracking. The generator deliberately preserves the existing index head and replaces or regenerates page bodies.
+`index.html` is the source of the home page: edit it directly. The generator only rewrites its footer link lines, and copies its `<helmet>` styles into the generated pages.
 
 Before accepting generated output, check:
 
