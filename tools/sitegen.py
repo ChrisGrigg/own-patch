@@ -2340,7 +2340,9 @@ def head(title, desc, url, ld):
             '<meta name="robots" content="index, follow, max-image-preview:large">\n'
             '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
-            f'<meta property="og:image" content="{URL}honey-and-pearls-shopfront.jpg">\n<meta name="twitter:card" content="summary">\n'
+            f'<meta property="og:image" content="{URL}og-image.png">\n<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Own Search: own your local search on Google Maps. Start with a free 3 to 5 minute video audit.">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
             f'<script type="application/ld+json">{j}</script>\n{CONSENT}{HASH_SCROLL}{RES}')
 
 
