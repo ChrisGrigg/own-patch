@@ -1752,8 +1752,8 @@ MAIL = '<a href="mailto:hello@ownsearch.co.uk">hello@ownsearch.co.uk</a>'
 
 PAGES['privacy-policy'] = dict(
     title='Privacy Policy | Own Search',
-    desc='How Own Search collects, uses and shares personal information, including audit requests and visitor analytics.',
-    eyebrow='Last updated 15 December 2026', h1='Privacy Policy',
+    desc='How Own Search collects, uses and shares personal information, including audit requests, businesses we contact and visitor analytics.',
+    eyebrow='Last updated 18 December 2026', h1='Privacy Policy',
     lead='This policy explains what information Own Search collects through ownsearch.co.uk and its services, how it is used and who it is shared with.',
     kind='Legal', legal=True, faqs=[],
     body=lambda: (
@@ -1763,6 +1763,7 @@ PAGES['privacy-policy'] = dict(
             '<strong>Free tool requests.</strong> When you ask for help through the suspended profile checklist or the review removal checker, we collect your name, your email address, your business name and town or Google Business Profile link, what you ticked and anything you add, such as the review. When you download the printable review card we collect your name, your email address, your business name and your review link.',
             '<strong>Client information.</strong> If you become a client we collect the business details, contact details and billing details we need to do the work and invoice you. With your permission we are given access to accounts such as your Google Business Profile and website.',
             '<strong>Messages.</strong> If you phone or email us, we keep the details you give us so we can reply.',
+            '<strong>Businesses we contact.</strong> We sometimes contact local businesses that we think could benefit from a free video audit. For this we use information the business has made public: its name, the name of the owner or main contact, its business phone number, email address or website contact form, its address or service area, what its Google Business Profile and website show, and whether it is a limited company. We get this from Google Maps and Google Business Profiles, the business’s own website and Companies House. We also keep a record of when and how we contacted the business, any reply, and whether it asked us not to contact it again.',
             '<strong>Visitor analytics, with your consent.</strong> If you accept the banner on this site, three tools switch on. Gojiberry collects technical information such as your IP address, browser and device type and the pages you view, and uses it to identify which companies visit the site. Microsoft Clarity records how visitors use the site, such as the pages viewed, clicks, scrolling and mouse movement, and shows us this as heatmaps and session replays. Google Tag Manager loads Google Analytics, which records the pages you visit, how you arrived and how long you stay, using cookies and your IP address. Advertising cookies stay off. If you decline, none of them loads.',
             '<strong>Technical logs.</strong> The site is hosted on GitHub Pages, which records IP addresses in its server logs for security.']) +
         h2('2. How we use it') +
@@ -1770,8 +1771,9 @@ PAGES['privacy-policy'] = dict(
             'To reply to help requests from the free tools, and to send the one follow-up email we say we will send when you download the printable review card.',
             'To provide the services you have bought, to invoice you and to give you support.',
             'To reply to your enquiries.',
+            'To offer a free video audit to businesses we think could benefit from one, and to keep track of who we have contacted, so that we do not contact anyone too often or after they have asked us to stop.',
             'To understand which companies visit the site and how the site is used, so we can improve it, where you have consented.']) +
-        p('We rely on your consent for visitor analytics, on taking steps at your request and performing our contract with you for audits and client work, and on our legitimate interest in running and improving our business for everything else.') +
+        p('We rely on your consent for visitor analytics, on taking steps at your request and performing our contract with you for audits and client work, and on our legitimate interest in running and improving our business for everything else, including contacting businesses about our services. We only send marketing emails or texts to sole traders and partnerships if they have agreed to receive them, as the Privacy and Electronic Communications Regulations require, and we check the Telephone Preference Service before phoning one. Every message we send says who we are and how to stop hearing from us.') +
         h2('3. Sharing') +
         p('We do not sell, trade or rent your personal information. We share it only with the providers we rely on to run the site and deliver our services. Each handles it under its own privacy policy:') +
         ul(['<strong>Formspree</strong>, which delivers the audit request form and the free tool forms to us.',
@@ -1784,9 +1786,9 @@ PAGES['privacy-policy'] = dict(
         h2('4. Cookies and your privacy choices') +
         p('The site stores your answer to the analytics banner in your browser so that it does not ask again. Gojiberry, Microsoft Clarity and Google Analytics use cookies or similar technologies, and only run if you accept. You can change your answer at any time using the <a href="#privacy-choices" data-privacy-choices>Privacy choices</a> link at the bottom of every page.') +
         h2('5. How long we keep it') +
-        p('We keep audit requests, free tool requests and enquiries for as long as we need them to deal with your request and any work that follows. We keep client and billing records for as long as the law requires. You can ask us to delete your information at any time.') +
+        p('We keep audit requests, free tool requests and enquiries for as long as we need them to deal with your request and any work that follows. We keep records of businesses we have contacted for up to 12 months after our last contact, unless the business becomes a client. If you ask us not to contact you again, we keep your business name and contact details on a do-not-contact list, only so that we can respect that request. We keep client and billing records for as long as the law requires. You can ask us to delete your information at any time.') +
         h2('6. Your rights') +
-        p(f'Under UK data protection law you can ask to see the personal information we hold about you, and ask us to correct it, delete it or stop using it. To do so, email {MAIL}. If you are unhappy with how we have handled your information you can complain to the Information Commissioner\'s Office at {ext("https://ico.org.uk", "ico.org.uk")}.') +
+        p(f'Under UK data protection law you can ask to see the personal information we hold about you, and ask us to correct it, delete it or stop using it. You can also tell us at any time to stop contacting you about our services, and we will. To do any of these, email {MAIL}. If you are unhappy with how we have handled your information you can complain to the Information Commissioner\'s Office at {ext("https://ico.org.uk", "ico.org.uk")}.') +
         h2('7. Children') +
         p('Our services are for businesses. They are not intended for anyone under 13, and we do not knowingly collect information from children.') +
         h2('8. Changes to this policy') +
