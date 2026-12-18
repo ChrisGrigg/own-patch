@@ -2,3 +2,9 @@
 .claude/
 .agents/
 skills-lock.json
+
+# Local working files: kept on this machine, not published
+CLAUDE.md
+reports/
+drafts/
+skills/
