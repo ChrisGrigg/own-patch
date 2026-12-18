@@ -36,7 +36,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 - `og-image.png`, `og-image-seo-services.png` — social share images, drawn by `tools/og_image.py`
 - `tools/sitegen.py` — builds the guide, tool and legal pages, the home footer links and `sitemap.xml`. Run `python3 tools/sitegen.py` from the repository root
 - `chris-grigg.jpg` — About section photo
-- `support.js`, `image-slot.js` — page runtime
+- `support.js` — page runtime
 - `vendor/` — React 18.3.1 served locally (same files the runtime would fetch from unpkg)
 - `_ds/` — design-system styles
 - `.nojekyll` — serve files as-is (needed for the `_ds` folder)

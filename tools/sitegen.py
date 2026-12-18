@@ -9,7 +9,7 @@ import html, json, re, sys
 URL = 'https://ownsearch.co.uk/'
 HOME_DC = 'Own Patch Landing.dc.html'
 MAILTO = '<a href="mailto:hello@ownsearch.co.uk"'
-TODAY = '2026-12-16'
+TODAY = '2026-12-18'
 RES = ('<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js",'
        '"https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>\n')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -160,7 +160,7 @@ def faq_block(faqs, title='Common questions'):
 PAGES = {}
 
 PAGES['seo-for-tradesmen'] = dict(
-    title='SEO for Tradesmen UK | More Calls from Google Maps | Own Search',
+    title='SEO for Tradesmen: More Calls from Google Maps | Own Search',
     desc='SEO for tradesmen in the UK: get into the Google Maps top three for your trade in your town. One trade per town. Start with a free video audit.',
     eyebrow='Local SEO for trades', h1='SEO for tradesmen: get the calls from Google Maps',
     lead='When someone searches “plumber near me” or “electrician in” your town, Google shows three businesses on a map before anything else. SEO for tradesmen is the work of becoming one of those three.',
@@ -170,15 +170,16 @@ PAGES['seo-for-tradesmen'] = dict(
         p('Most people looking for a trade do not scroll. They search on their phone, look at the three businesses on the map, check the reviews and ring one. If you are not in that group of three, a better website will not win you the call.') +
         p('That makes your Google Business Profile the most important thing you own online. It is free from Google, and most trades have one that is half filled in, with the wrong category and reviews from years ago.') +
         h2('What SEO for a trade involves') +
-        ul(['<strong>The right category.</strong> “Boiler repair service” and “plumber” appear for different searches. The primary category decides which ones you are eligible for.',
-            '<strong>Recent reviews.</strong> A steady flow of new reviews does more than a large number of old ones.',
+        ul([f'<strong>The right category.</strong> “Boiler repair service” and “plumber” appear for different searches. The primary category decides which ones you are eligible for. The <a href="{GBP}#category">guide to choosing a primary category</a> explains how to pick it.',
+            '<strong>Recent reviews.</strong> A steady flow of new reviews does more than a large number of old ones. The <a href="google-review-calculator.dc.html">Google review calculator</a> shows how many you need to lift your rating.',
             '<strong>A page for each town and service.</strong> One “areas covered” list does not rank. A real page for each town you work in does.',
             '<strong>Matching details everywhere.</strong> Your name, address and phone number should be identical on Google, Bing, Yell, Facebook and your own site.',
             '<strong>Local links and listings.</strong> Trade bodies, suppliers and local directories that mention you.']) +
+        p('The <a href="how-to-rank-higher-on-google-maps.dc.html">guide to ranking higher on Google Maps</a> puts these in the order to do them.') +
         h2('One trade per town') +
         p('Own Search works with one business per trade in each town. If you are the heating engineer we work with in your town, we will not take on another one there. Only three businesses fit in the map pack, so working for two competitors would mean working against one of them.') +
         h2('Which trades this suits') +
-        p('Any trade that travels to its customers: plumbers, heating engineers, electricians, roofers, builders, locksmiths, landscapers, decorators, drainage, pest control and similar. Sole traders and firms are treated the same way by Google Maps, because it ranks the profile and not the size of the business.') +
+        p('Any trade that travels to its customers: plumbers, heating engineers, electricians, roofers, builders, locksmiths, landscapers, decorators, drainage, pest control and similar. Sole traders and firms are treated the same way by Google Maps, because it ranks the profile and not the size of the business. The guide to <a href="seo-for-plumbers.dc.html">SEO for plumbers</a> shows what the work looks like for one trade.') +
         h2('What it costs') +
         p(f'The video audit is free. The one-off profile setup and the monthly plan are on the {home_link("pricing", "local SEO price list")}, with no contract and a 30-day money-back guarantee. The guide to <a href="local-seo-cost.dc.html">what local SEO costs</a> compares them with other UK agencies.') +
         h2('Who does the work') +
@@ -188,7 +189,7 @@ PAGES['seo-for-tradesmen'] = dict(
           ('Is SEO better than paying for leads?', 'They work differently. Lead sites and directories charge for each lead or a membership, and the customer often sees other trades alongside you. Calls from Google Maps come to you directly and do not carry a cost per lead. Many trades use both.')])
 
 PAGES['seo-for-plumbers'] = dict(
-    title='SEO for Plumbers: How UK Plumbers Get More Google Maps Calls | Own Search',
+    title='SEO for Plumbers: More Calls from Google Maps | Own Search',
     desc='SEO for plumbers in the UK: improve your Google Business Profile, reviews, service pages and local rankings to generate more qualified Map Pack calls.',
     eyebrow='Local SEO for plumbers', h1='SEO for plumbers: how to get more Google Maps calls',
     lead='SEO for plumbers is the work of making a plumbing business easier for Google and nearby customers to understand. It starts with accurate profile information, genuine reviews, clear service pages and a way to measure calls rather than only rankings.',
@@ -199,7 +200,7 @@ PAGES['seo-for-plumbers'] = dict(
         p('Before spending on new content or directory listings, check for mismatches. A profile set to “plumbing” but a website only for bathroom installations creates mixed signals. Outdated hours or an address that does not match other listings can also create confusion.') +
         h2('1. Choose the primary plumbing category carefully') +
         p('For most plumbing businesses, the primary Google Business Profile category is <strong>Plumber</strong>. Add secondary categories only for real services, such as Emergency Plumber, Drainage Service, Boiler Repair Service or Water Damage Restoration Service.') +
-        p('Do not add categories simply to appear for every possible search. Reinforce the category with a complete service list and real pages on the website. A category helps establish relevance; it does not guarantee a ranking.') +
+        p(f'Do not add categories simply to appear for every possible search. Reinforce the category with a complete service list and real pages on the website. A category helps establish relevance; it does not guarantee a ranking. The <a href="{GBP}#category">Google Business Profile guide</a> covers choosing and changing categories.') +
         h2('2. Complete the profile around customer decisions') +
         ul(['<strong>Opening and emergency hours:</strong> keep them accurate and update them for holidays.',
             '<strong>Service area:</strong> list only the towns and postcode areas you genuinely cover.',
@@ -219,7 +220,7 @@ PAGES['seo-for-plumbers'] = dict(
         p('A location page should explain the services available in that area, the postcode coverage and the useful local details a customer needs. It should not be a repeated generic paragraph with only the town name changed.') +
         p('If a plumber has limited service-area coverage, a clear coverage section on the homepage and main service pages may be enough. If the business has real references or experience in several towns, dedicated pages can support local relevance.') +
         h2('5. Use a consistent review process') +
-        p('Recent, genuine reviews support prominence and help customers make a decision. Request feedback after real jobs, ask all suitable customers in the same way and give them a simple route to leave their own review.') +
+        p('Recent, genuine reviews support prominence and help customers make a decision. Request feedback after real jobs, ask all suitable customers in the same way and give them a simple route to leave their own review. The free <a href="google-review-qr-code-generator.dc.html">review QR code generator</a> turns your review link into a code for invoices, cards and the van.') +
         p('Do not offer incentives for positive reviews, filter out unhappy customers or create fake feedback. A review system should make honest requesting faster, not turn artificial reviews into customer evidence.') +
         p('A good process asks at a sensible time, leaves the review wording to the customer and replies to relevant positive or negative feedback promptly.') +
         h2('6. Keep business details consistent') +
@@ -252,7 +253,8 @@ PAGES['seo-for-plumbers'] = dict(
         h2('Is SEO better than Google Ads for plumbers?') +
         p('They solve different problems. Ads can create calls while the campaign is running. Local SEO takes longer to build but can create durable Map and organic visibility. Many plumbing businesses use both according to season, urgency and budget.') +
         h2('Where to start') +
-        p(f'The free <a href="free-local-seo-audit.dc.html">local SEO audit</a> can show whether category selection, reviews, service pages or listing data is holding the profile back. It gives a specific order of work without requiring a purchase first.')),
+        p(f'The free <a href="free-local-seo-audit.dc.html">local SEO audit</a> can show whether category selection, reviews, service pages or listing data is holding the profile back. It gives a specific order of work without requiring a purchase first.') +
+        p('For other trades, <a href="seo-for-tradesmen.dc.html">SEO for tradesmen</a> covers the same ground more generally.')),
         faqs=[
             ('How long does SEO take for a plumber?', 'Allow around three months for meaningful movement, but this varies with competition, location and the state of the current profile.'),
             ('How many reviews does a plumber need?', 'There is no universal number. Compare relevant competitors and build a steady flow of genuine reviews rather than manufacturing a sudden increase.'),
@@ -333,6 +335,7 @@ PAGES['google-business-profile-optimisation'] = dict(
             '<strong>Edits made mid-verification:</strong> they can invalidate a postcard code.']) +
         h2('What the Own Search setup covers') +
         p('The one-off Profile & reviews setup covers your Google Business Profile optimisation (categories, services, service area and photos) and cleaning up duplicate and wrong listings. It is done once, properly, so that any monthly work has something to build on.') +
+        p('If you would rather not keep the profile up to date yourself, ongoing Google Business Profile management (what many people still call Google My Business management) is part of the monthly local SEO plan: posts, photos, Q&amp;A and correcting unwanted edits, alongside reviews, website pages and listings.') +
         p(f'It starts with a <a href="free-local-seo-audit.dc.html">free video audit</a>, so you see what is wrong before you pay for anything. The price is on the {home_link("pricing", "local SEO price list")}, updated {PRICES_UPDATED}, with no VAT to add.') +
         h2('Doing it yourself') +
         p(f'You can do all of this yourself for free. The <a href="how-to-rank-higher-on-google-maps.dc.html">guide to ranking higher on Google Maps</a> puts it in order, and the {home_link("self-check", "free 5-point check")} shows where you stand in a couple of minutes.')),
@@ -386,7 +389,7 @@ PAGES['how-to-rank-higher-on-google-maps'] = dict(
         h2('How Google decides who ranks') +
         p('Google says local results are based mainly on three things: relevance (how well your profile matches the search), distance (how far you are from the person searching) and prominence (how well known your business is, including reviews and links). You cannot change distance, so the work is on relevance and prominence.') +
         h2('The seven steps') +
-        ul(['<strong>Claim and verify your profile.</strong> An unverified profile will not rank. Check there is only one for your business.',
+        ul([f'<strong>Claim and verify your profile.</strong> An unverified profile will not rank. Check there is only one for your business. The <a href="{GBP}#claim">Google Business Profile guide</a> shows how to claim and verify it.',
             '<strong>Choose the right primary category.</strong> Pick the most specific category that matches your main service, and add secondary categories for the rest.',
             '<strong>Complete every section.</strong> Services, service area or address, opening hours, description, and photos of real work.',
             '<strong>Ask every customer for a review.</strong> New reviews, arriving regularly, count for more than a large number of old ones. Reply to them. The <a href="google-review-calculator.dc.html">Google review calculator</a> shows how many you need to lift your rating.',
@@ -397,6 +400,7 @@ PAGES['how-to-rank-higher-on-google-maps'] = dict(
         p('Searching from your own premises is misleading, because Google favours whatever is closest. Check on a phone, off your wifi, from a couple of miles away in different directions. Ranking at your front door is not the same as ranking across your town.') +
         h2('How long it takes') +
         p('Profile fixes tend to show first. Reviews, website pages and links build over months, so allow around three months to see the full benefit.') +
+        p('If you travel to your customers, <a href="seo-for-tradesmen.dc.html">SEO for tradesmen</a> explains how these steps apply to a trade.') +
         h2('Want someone to look at yours?') +
         p(f'The <a href="free-local-seo-audit.dc.html">free video audit</a> shows where you rank across your town and which of these steps would help most. For a quick self-assessment, use the {home_link("self-check", "5-point check")}.')),
     faqs=[('Can I pay Google to rank higher on Maps?', 'Not in the normal results. Google sells adverts that appear on Maps and are labelled as sponsored, but the unpaid ranking cannot be bought.'),
@@ -425,6 +429,7 @@ PAGES['local-seo-cost'] = dict(
             'A plain-English report showing your map rankings and the calls they produce.',
             'A named person who does the work and answers your questions.',
             'Honest timescales: local SEO takes around three months to show its full benefit.']) +
+        p('Which services are worth paying for first, and in what order, is covered in <a href="best-value-local-seo-services.dc.html">which local SEO services offer the best value</a>.') +
         h2('Contracts') +
         p('Many agencies ask for a six or twelve month minimum. Own Search does not: the monthly plan runs month to month, you can cancel at any time, and it comes with a 30-day money-back guarantee.') +
         h2('Find out what yours needs') +
@@ -569,7 +574,7 @@ PAGES['google-my-business-is-now-google-business-profile'] = dict(
             f'<a href="{GBP}#mistakes">The most common profile mistakes</a>']) +
         h2('Where Own Search can help') +
         p("Our <a href=\"free-local-seo-audit.dc.html\">free, 3 to 5 minute video audit</a> looks at your Google Business Profile, recorded personally and delivered within 72 hours. It compares your visibility across town with the top three competitors, checks your categories, services and reviews, and gives you the fixes in the order to do them.") +
-        p(f"There's no contract and no lock-in. You can take the list and do the work yourself, or ask us about local SEO support, which also carries no long-term contract. To request yours, {home_link('book', 'get your free video audit')}.")),
+        p(f"There's no contract and no lock-in. You can take the list and do the work yourself, or ask us about <a href=\"{GBP}\">Google Business Profile management</a> and local SEO support, which also carry no long-term contract. To request yours, {home_link('book', 'get your free video audit')}.")),
     faqs=[('Is Google My Business still available?', 'Not under that name. Google renamed it Google Business Profile in November 2021 and retired the Google My Business app in 2022. You manage the same profile in Google Search or the Google Maps app.'),
           ('Do I need to verify my profile again because of the rename?', 'No. A profile that was claimed and verified as Google My Business stayed claimed and verified when the name changed.'),
           ('What is Business Profile Manager?', 'It is the renamed Google My Business dashboard. Google keeps it for businesses that manage many locations. A single-location business can manage its profile in Search or Maps instead.'),
@@ -939,7 +944,7 @@ GOOGLE_SUSPENDED = 'https://support.google.com/business/answer/4569145'
 GOOGLE_GUIDELINES = 'https://support.google.com/business/answer/3038177'
 
 PAGES['google-business-profile-suspended'] = dict(
-    title='Google Business Profile Suspended? Fix and Appeal Checklist | Own Search',
+    title='Google Business Profile Suspended? Fix & Appeal Checklist',
     desc='Google Business Profile suspended? Tick what applies to your profile to see what to fix, what proof to gather and how to appeal. Free, no email needed.',
     eyebrow='Free tool · no email needed', h1='Google Business Profile suspended: what to fix before you appeal',
     lead='Tick what is true of your profile and the checklist shows what to fix and what proof to gather. Do this before you appeal: an appeal goes better when the problem is already put right.',
@@ -958,10 +963,10 @@ PAGES['google-business-profile-suspended'] = dict(
             '<strong>Submit the appeal and add your evidence</strong> when you are asked for it.',
             '<strong>Wait for the email.</strong> Google says it reviews most appeals within three to five days.',
             f'<strong>If the appeal is not approved</strong>, you can {ext("https://support.google.com/business/contact/local_appeals", "ask Google for an additional review")} and add anything you left out the first time.'], ordered=True) +
-        p('Do not set up a new profile to get round the suspension. Google allows one profile per business, and a second one is likely to be suspended as well.') +
+        p(f'Do not set up a new profile to get round the suspension. Google allows one profile per business, and a second one is likely to be suspended as well. Once the profile is back, the <a href="{GBP}#mistakes">most common profile mistakes</a> are worth checking so it stays that way.') +
         h2('What the suspension reasons mean') +
         p(f'Google does not publish exactly what each reason covers. The appeals tool links to the policy involved, and the rules themselves are in Google’s {ext(GOOGLE_GUIDELINES, "guidelines for representing your business")}. This is how local SEO specialists usually read the three most common reasons:') +
-        ul(['<strong>Deceptive content.</strong> The profile does not match the real business. Check the name, the address, the category and whether the business is eligible for a profile at all.',
+        ul([f'<strong>Deceptive content.</strong> The profile does not match the real business. Check the name, the address, the category and whether the business is <a href="{GBP}#eligibility">eligible for a profile</a> at all.',
             '<strong>Suspicious activity.</strong> This is usually about the account or recent changes: several edits to core details in a short time, or a problem with the account of someone who manages the profile.',
             '<strong>Quality issues.</strong> The broadest of the three. Work through the whole checklist above.']) +
         h2('Suspended after changing your address') +
@@ -1224,7 +1229,7 @@ QR_SCRIPT = '''class Component extends DCLogic {
 GOOGLE_REVIEW_LINK = 'https://support.google.com/business/answer/16816815'
 
 PAGES['google-review-qr-code-generator'] = dict(
-    title='Google Review QR Code Generator: Free Printable Card | Own Search',
+    title='Free Google Review QR Code Generator + Printable Card',
     desc='Free Google review QR code generator. Paste your review link to get a QR code and a print-ready card for your counter, van or invoices. Works on a phone.',
     eyebrow='Free tool · the QR code needs no email', h1='Google review QR code generator: make a code and a printable card',
     lead='Paste your Google review link and get a QR code your customers can scan to leave a review. The code is free to download with no email. The A6 card with your business name on it is free too: it asks for your name and email, and I send one follow-up email.',
@@ -1942,7 +1947,7 @@ def seo_landing():
         <p style="font-size:13px;line-height:20px;margin:10px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)">Free. No card, no call booked. Customers nearby? <a href="{HOME_DC}" data-to="">Local SEO</a> for Google Maps is a separate service with its own prices.</p>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-top:32px">
-        <img src="chris-grigg.jpg" alt="Chris Grigg" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--band-white);box-shadow:0 2px 8px rgba(0,0,0,0.15)">
+        <img src="chris-grigg-112.jpg" alt="Chris Grigg" width="56" height="56" style="flex:none;width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--band-white);box-shadow:0 2px 8px rgba(0,0,0,0.15)">
         <span style="display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px"><span style="font-weight:600">Run by Chris Grigg. I record every audit video myself</span><span style="color:{MUTED}">Software engineer · Entrepreneur · Founder of Reviews Pro AI · <a href="#about">About me</a></span></span>
       </div>
     </div>
@@ -2001,7 +2006,7 @@ def seo_landing():
       <th scope="col" style="text-align:left;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:10px 12px 10px 0;border-bottom:2px solid var(--color-divider)">SEO</th></tr></thead><tbody>
       {table_rows}
     </tbody></table></div>
-    <p style="font-size:15.5px;line-height:28px;margin:24px 0 0;max-width:64ch;color:{BODY}">If your customers are nearby, start with <a href="{HOME_DC}" data-to="">local SEO</a>. Many businesses need some of both, and the free audit will tell you which matters more.</p>
+    <p style="font-size:15.5px;line-height:28px;margin:24px 0 0;max-width:64ch;color:{BODY}">If your customers are nearby, start with <a href="{HOME_DC}" data-to="">local SEO</a>; the guide to <a href="local-seo-cost.dc.html">what local SEO costs</a> explains that side. Many businesses need some of both, and the free audit will tell you which matters more.</p>
   </section>
 </div>
 
@@ -2043,7 +2048,7 @@ def seo_landing():
           <label class="field" style="grid-column:1/-1"><span>Your website address</span><input class="input" type="text" name="website" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" value="{{{{ site }}}}" onChange="{{{{ setSite }}}}" style="background:var(--band-white)" /></label>
         </div>
         <div style="margin-top:28px">
-          <span id="seo-focus-label" style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 60%,transparent);margin-bottom:10px">What should we dig into hardest?</span>
+          <span id="seo-focus-label" style="display:block;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 75%,transparent);margin-bottom:10px">What should we dig into hardest?</span>
           <div class="seg" role="radiogroup" aria-labelledby="seo-focus-label" style="background:var(--band-white)">
             <label class="seg-opt"><input type="radio" name="seo-focus" checked="{{{{ focus0 }}}}" onChange="{{{{ pick0 }}}}" style="position:absolute;opacity:0" />Technical problems</label>
             <label class="seg-opt"><input type="radio" name="seo-focus" checked="{{{{ focus1 }}}}" onChange="{{{{ pick1 }}}}" style="position:absolute;opacity:0" />Content and keywords</label>
@@ -2178,8 +2183,9 @@ def nav(landing=False):
             '  </div>\n</nav>\n')
 
 
-LOGO_NAV = '<img src="logo-horizontal.png" alt="Own Search" width="229" height="28" style="display:block;flex:none;height:clamp(22px,6vw,28px);width:auto;max-width:none">'
-LOGO_FOOT = '<img src="logo-horizontal.png" alt="Own Search" width="246" height="30" style="display:block;height:30px;width:auto">'
+LOGO_NAV = '<img src="logo-horizontal-492.webp" alt="Own Search" width="229" height="28" style="display:block;flex:none;height:clamp(22px,6vw,28px);width:auto;max-width:none">'
+LOGO_FOOT = '<img src="logo-horizontal-492.webp" alt="Own Search" width="246" height="30" style="display:block;height:30px;width:auto">'
+FONT_PRELOAD = '<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
 ICONS = '<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#D63A2F">\n'
 
 LEGAL_LINKS = ('<a href="privacy-policy.dc.html">Privacy</a> · <a href="terms.dc.html">Terms</a> · '
@@ -2251,7 +2257,9 @@ def page_dc(slug, pg, helmet):
 <div style="max-width:100%">
 
 {nav(landing=True)}
+<main>
 {pg["landing"]()}
+</main>
 {footer(slug, band=False)}
 </div>
 
@@ -2276,6 +2284,7 @@ def page_dc(slug, pg, helmet):
 <div style="max-width:100%">
 
 {nav()}
+<main>
 <div style="background:var(--band-beige)">
   <header style="max-width:820px;margin:0 auto;padding:clamp(40px,6vw,84px) clamp(20px,5vw,72px) 56px">
     <p style="font-size:13px;line-height:20px;margin:0 0 28px;color:{MUTED}">{crumbs}</p>
@@ -2289,6 +2298,7 @@ def page_dc(slug, pg, helmet):
   <article style="max-width:820px;margin:0 auto;padding:20px clamp(20px,5vw,72px) 72px">
 {pg["body"]()}{TAIL}  </article>
 </div>
+</main>
 
 {footer(slug)}
 </div>
@@ -2337,7 +2347,7 @@ HASH_SCROLL = ("<script>window.addEventListener('load',function(){var id=decodeU
 def head(title, desc, url, ld, image=('og-image.png', 'Own Search: own your local search on Google Maps. Start with a free 3 to 5 minute video audit.')):
     j = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     t, d, alt = html.escape(title), html.escape(desc), html.escape(image[1])
-    return (f'<meta name="description" content="{d}">\n<link rel="canonical" href="{url}">\n{ICONS}'
+    return (f'<meta name="description" content="{d}">\n<link rel="canonical" href="{url}">\n{FONT_PRELOAD}{ICONS}'
             '<meta name="robots" content="index, follow, max-image-preview:large">\n'
             '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
@@ -2371,7 +2381,7 @@ def main(repo_dir='.'):
     index = f'{repo_dir}/index.html'
     home = open(index).read()
     open(index, 'w').write(refresh_home(home))
-    helmet = home[home.index('<helmet>'):home.index('</helmet>') + len('</helmet>')].replace('<script src="./image-slot.js"></script>\n', '')
+    helmet = home[home.index('<helmet>'):home.index('</helmet>') + len('</helmet>')]
 
     urls = [URL]
     for slug, pg in PAGES.items():

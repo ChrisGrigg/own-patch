@@ -7,7 +7,6 @@ Own Search is a static UK local-SEO marketing site served by GitHub Pages at `ht
 - `index.html` and the guide `*.html` files are deployable static pages.
 - `_ds/modernist-abbf273d-f924-4d00-8533-49cf0260f37c/` contains the design-system assets loaded by the pages.
 - `support.js` adapts the design document runtime to the exported HTML.
-- `image-slot.js` provides the editable image-slot web component.
 - `tools/sitegen.py` is the source generator for the home page and guide pages.
 - `vendor/` contains the locally served React and React DOM bundles used instead of CDN imports.
 - `CNAME` contains the custom-domain configuration.
@@ -40,7 +39,6 @@ Check individual JavaScript files directly:
 
 ```bash
 node --check support.js
-node --check image-slot.js
 ```
 
 To preview the static site, serve the repository root:
