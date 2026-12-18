@@ -2155,6 +2155,7 @@ SEO_SCRIPT = r"""class Component extends DCLogic {
 PAGES['seo-services'] = dict(
     title='SEO Services for Small Businesses UK | Own Search',
     desc='SEO services for UK small businesses, done by a software engineer: technical fixes, content and links. Free video audit, then from £750. No contract.',
+    og_image=('og-image-seo-services.png', 'Own Search: SEO services, done by an engineer. Start with a free 3 to 5 minute video audit of your website.'),
     eyebrow='SEO services · UK', h1='SEO services, done by an engineer',
     lead='SEO for small businesses that sell online or beyond one town.',
     kind='Service', service='SEO services for small businesses', updated=PRICES_UPDATED,
@@ -2333,15 +2334,15 @@ HASH_SCROLL = ("<script>window.addEventListener('load',function(){var id=decodeU
                "var n=0;(function go(){var e=document.getElementById(id);if(e)e.scrollIntoView();else if(n++<60)setTimeout(go,50)})()});</script>\n")
 
 
-def head(title, desc, url, ld):
+def head(title, desc, url, ld, image=('og-image.png', 'Own Search: own your local search on Google Maps. Start with a free 3 to 5 minute video audit.')):
     j = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    t, d = html.escape(title), html.escape(desc)
+    t, d, alt = html.escape(title), html.escape(desc), html.escape(image[1])
     return (f'<meta name="description" content="{d}">\n<link rel="canonical" href="{url}">\n{ICONS}'
             '<meta name="robots" content="index, follow, max-image-preview:large">\n'
             '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Own Search">\n<meta property="og:locale" content="en_GB">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n'
-            f'<meta property="og:image" content="{URL}og-image.png">\n<meta property="og:image:width" content="1200">\n'
-            '<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Own Search: own your local search on Google Maps. Start with a free 3 to 5 minute video audit.">\n'
+            f'<meta property="og:image" content="{URL}{image[0]}">\n<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{alt}">\n'
             '<meta name="twitter:card" content="summary_large_image">\n'
             f'<script type="application/ld+json">{j}</script>\n{CONSENT}{HASH_SCROLL}{RES}')
 
@@ -2375,7 +2376,7 @@ def main(repo_dir='.'):
     urls = [URL]
     for slug, pg in PAGES.items():
         site = to_site(page_dc(slug, pg, helmet))
-        site = one(site, '<script src="./support.js"></script>\n</head>', head(pg['title'], pg['desc'], URL + slug, page_ld(slug, pg)) + '<script src="./support.js"></script>\n</head>')
+        site = one(site, '<script src="./support.js"></script>\n</head>', head(pg['title'], pg['desc'], URL + slug, page_ld(slug, pg), *([pg['og_image']] if 'og_image' in pg else [])) + '<script src="./support.js"></script>\n</head>')
         open(f'{repo_dir}/{slug}.html', 'w').write(site)
         urls.append(URL + slug)
         print(slug, len(pg['title']), len(pg['desc']))

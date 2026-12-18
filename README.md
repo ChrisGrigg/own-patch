@@ -33,6 +33,7 @@ Then in the repo: Settings, Pages, tick **Enforce HTTPS** once the certificate i
 - `seo-services.html` — SEO services page (standard, non-local SEO)
 - `sitemap.xml`, `robots.txt` — for Google Search Console and crawlers
 - `CNAME` — the custom domain
+- `og-image.png`, `og-image-seo-services.png` — social share images, drawn by `tools/og_image.py`
 - `tools/sitegen.py` — builds the guide, tool and legal pages, the home footer links and `sitemap.xml`. Run `python3 tools/sitegen.py` from the repository root
 - `chris-grigg.jpg` — About section photo
 - `support.js`, `image-slot.js` — page runtime
